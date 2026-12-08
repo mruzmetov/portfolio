@@ -16,7 +16,8 @@ const Header = () => {
           <p className='max-w-2xl mx-auto font-ovo'>
             I am a full-stack developer from Khorezm, Uzbekistan. I work as a 
             freelancer with 3 years of experience developing and delivering 
-            software products for clients across various industries.
+            software products for clients across various industries. I build
+            React web apps, REST APIs and Telegram bots.
           </p>
           <div className='flex flex-col sm:flex-row items-center gap-4 mt-4'>
             <a href='#contact' 
