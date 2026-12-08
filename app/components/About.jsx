@@ -1,4 +1,4 @@
-import { assets, infoList, toolsData } from '@/assets/assets'
+import { assets, infoList, skillsData, toolsData } from '@/assets/assets'
 import Image from 'next/image'
 import React from 'react'
 
@@ -33,6 +33,23 @@ const About = () => {
                     </li>
                   ))}
                 </ul>
+
+                <h4 className='my-6 text-gray-700 font-Ovo'>Skills</h4>
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 max-w-2xl'>
+                  {skillsData.map(({group, items})=>(
+                    <div key={group}>
+                      <p className='text-sm font-semibold text-gray-700 mb-2'>{group}</p>
+                      <ul className='flex flex-wrap gap-2'>
+                        {items.map((item)=>(
+                          <li key={item} className='text-sm leading-6 px-3 py-0.5 border-[0.5px] border-gray-400
+                          rounded-full text-gray-600 hover:bg-lightHover duration-500'>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
 
                 <h4 className='my-6 text-gray-700 font-Ovo'>Tools I use</h4>
                 <ul className='flex items-center gap-3 sm:gap-5'>

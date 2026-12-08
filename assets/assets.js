@@ -1,3 +1,4 @@
+import { FiCloud, FiMonitor, FiSend, FiServer } from 'react-icons/fi';
 import user_image from './user-image.png';
 import code_icon from './code-icon.png';
 import code_icon_dark from './code-icon-dark.png';
@@ -105,11 +106,42 @@ export const workData = [
   },
 ];
 
+export const fiverrProfile = 'https://www.fiverr.com/duradgor1';
+
 export const serviceData = [
-    { icon: assets.web_icon, title: 'Web design', description: 'Web development is the process of building, programming...', link: '' },
-    { icon: assets.mobile_icon, title: 'Mobile app', description: 'Mobile app development involves creating software for mobile devices...', link: '' },
-    { icon: assets.ui_icon, title: 'UI/UX design', description: 'UI/UX design focuses on creating a seamless user experience...', link: '' },
-    { icon: assets.graphics_icon, title: 'Graphics design', description: 'Creative design solutions to enhance visual communication...', link: '' },
+    {
+        icon: FiMonitor,
+        title: 'React web apps',
+        description: 'Landing pages, dashboards and full frontends with React, Vite and Tailwind CSS, including login with Clerk or OTP.',
+        link: 'https://www.fiverr.com/duradgor1/build-a-responsive-react-web-app-with-tailwind-css'
+    },
+    {
+        icon: FiServer,
+        title: 'REST APIs & backend',
+        description: 'Fast, secure APIs with Node.js (Express or Hono) and PostgreSQL, deployed to Cloudflare or a VPS.',
+        link: 'https://www.fiverr.com/duradgor1/build-a-rest-api-backend-with-node-js-and-postgresql'
+    },
+    {
+        icon: FiSend,
+        title: 'Telegram bots',
+        description: 'Custom bots in Python with aiogram: orders, bookings, forms, admin tools and payments.',
+        link: 'https://www.fiverr.com/duradgor1/build-a-custom-telegram-bot-in-python-with-aiogram'
+    },
+    {
+        icon: FiCloud,
+        title: 'Deployment & servers',
+        description: 'Linux servers, domains and SSL, Cloudflare and VPS setup, so your project runs 24/7.',
+        link: ''
+    },
+]
+
+export const skillsData = [
+    { group: 'Frontend', items: ['React', 'Vite', 'Next.js', 'Tailwind CSS', 'HTML & CSS', 'JavaScript'] },
+    { group: 'Backend', items: ['Node.js', 'Express', 'Hono', 'REST API', 'Python'] },
+    { group: 'Databases', items: ['PostgreSQL (Neon)', 'MongoDB', 'SQLite'] },
+    { group: 'Auth', items: ['Clerk', 'OTP', 'JWT'] },
+    { group: 'Bots', items: ['aiogram', 'Telegram Bot API'] },
+    { group: 'DevOps', items: ['Cloudflare', 'Vercel', 'Linux', 'Git & GitHub'] },
 ]
 
 export const infoList = [
@@ -117,7 +149,7 @@ export const infoList = [
         icon: assets.code_icon, 
         iconDark: assets.code_icon_dark, 
         title: 'Languages', 
-        description: 'HTML, CSS, JavaScript React Js, Next Js, Python,' 
+        description: 'JavaScript, Python, HTML & CSS, React, Next.js, Node.js'
     },
     { 
         icon: assets.edu_icon, 
