@@ -1,0 +1,1505 @@
+/* Klasslar faqat src/ dan olinadi (_v1-zaxira va design/ skanerlanmaydi) */
+@import "tailwindcss" source(".");
+
+/* ===========================================================================
+   Dizayn tokenlari (design/spec.md v2, 1-bo'lim).
+   data-theme index.html dagi inline skript orqali React yuklanishidan oldin qo'yiladi.
+   Sukut — qorong'i; tizim mavzusiga qaralmaydi.
+   =========================================================================== */
+:root,
+[data-theme="dark"] {
+  --c-bg: #0b0b10;
+  --c-surface: #15151d;
+  --c-surface-2: #1e1e29;
+  --c-border: #262633;
+  --c-border-strong: #3a3a4c;
+  --c-text: #f4f2f8;
+  --c-muted: #8e8c9e;
+  --c-accent: #ff7a2e;
+  --c-accent-ink: #ff7a2e;
+  --c-accent-2: #8b5cf6;
+  --c-accent-2-ink: #a78bfa;
+  --c-on-accent: #0b0b10;
+  --c-online: #3ddc84;
+  --c-danger: #ff7a8a;
+  --c-focus: #a78bfa;
+
+  /* Gradient: aynan 3 ta to'xtash nuqtasi (in oklch ishlatilmaydi) */
+  --grad-accent: linear-gradient(120deg, #ff7a2e 0%, #e8508a 50%, #8b5cf6 100%);
+  --grad-accent-y: linear-gradient(180deg, #ff7a2e 0%, #e8508a 50%, #8b5cf6 100%);
+  --grad-text: linear-gradient(100deg, #ff7a2e 0%, #e8508a 50%, #a78bfa 100%);
+  --grad-stop-1: #ff7a2e;
+  --grad-stop-2: #e8508a;
+  --grad-stop-3: #8b5cf6;
+
+  /* Atrof nuri (sahifa foni) */
+  --glow-1: rgb(255 122 46 / 0.16);
+  --glow-2: rgb(139 92 246 / 0.18);
+  /* Karta burchagidagi nur — muted matn ostida 12% dan oshmaydi */
+  --tint-1: rgb(255 122 46 / 0.12);
+  --tint-2: rgb(139 92 246 / 0.12);
+  --tint-3: rgb(232 80 138 / 0.1);
+  --tint-1-soft: rgb(255 122 46 / 0.1);
+  --tint-2-soft: rgb(139 92 246 / 0.1);
+  --tint-online: rgb(61 220 132 / 0.08);
+
+  --spot-fill: rgb(255 122 46 / 0.1);
+  --spot-border-1: rgb(255 122 46 / 0.9);
+  --spot-border-2: rgb(139 92 246 / 0.6);
+
+  --c-glass: rgb(21 21 29 / 0.78);
+  --c-glass-solid: rgb(21 21 29 / 0.94);
+  --c-glass-2: rgb(30 30 41 / 0.6);
+  --c-glass-2-solid: rgb(30 30 41 / 0.94);
+  --c-glass-border: rgb(255 255 255 / 0.08);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
+
+  --header-bg: rgb(21 21 29 / 0.72);
+  --header-bg-scrolled: rgb(21 21 29 / 0.86);
+  --header-bg-solid: rgb(21 21 29 / 0.96);
+  --overlay: rgb(11 11 16 / 0.6);
+  --selection: rgb(139 92 246 / 0.35);
+
+  /* Constellation (canvas) — "R G B" ko'rinishida, JS o'qiydi */
+  --particle-1: 255 122 46;
+  --particle-2: 167 139 250;
+  --particle-3: 232 80 138;
+  --particle-alpha: 0.6;
+  --particle-line: 0.18;
+  --particle-cursor: 0.45;
+
+  --shadow-card: var(--glass-highlight), 0 12px 32px -20px rgb(0 0 0 / 0.7);
+  --shadow-card-hover: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  --shadow-glow: 0 16px 40px -16px rgb(255 122 46 / 0.45), 0 16px 48px -20px rgb(139 92 246 / 0.45);
+
+  /* Rasm placeholder'lari (neytral gradient) */
+  --ph-l1: 0.42;
+  --ph-l2: 0.25;
+  --ph-l3: 0.33;
+  --ph-l4: 0.17;
+  --ph-c: 0.035;
+  --grid-line: rgb(244 242 248 / 0.06);
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-bg: #f4f3f7;
+  --c-surface: #ffffff;
+  --c-surface-2: #eeedf3;
+  --c-border: #e3e1ea;
+  --c-border-strong: #c9c6d4;
+  --c-text: #121118;
+  --c-muted: #5e5b6b;
+  --c-accent: #ff7a2e;
+  /* #FF7A2E oq fonda 2.6:1 — matn va ikonka uchun to'qroq tus */
+  --c-accent-ink: #b13b0b;
+  --c-accent-2: #8b5cf6;
+  --c-accent-2-ink: #6d28d9;
+  --c-on-accent: #0b0b10;
+  --c-online: #15803d;
+  --c-danger: #b42318;
+  --c-focus: #6d28d9;
+
+  --grad-text: linear-gradient(100deg, #b13b0b 0%, #b4236a 50%, #6d28d9 100%);
+
+  --glow-1: rgb(255 122 46 / 0.1);
+  --glow-2: rgb(139 92 246 / 0.1);
+  --tint-1: rgb(255 122 46 / 0.1);
+  --tint-2: rgb(139 92 246 / 0.1);
+  --tint-3: rgb(232 80 138 / 0.08);
+  --tint-1-soft: rgb(255 122 46 / 0.08);
+  --tint-2-soft: rgb(139 92 246 / 0.08);
+  --tint-online: rgb(61 220 132 / 0.08);
+
+  --spot-fill: rgb(255 122 46 / 0.07);
+  --spot-border-1: rgb(255 122 46 / 0.75);
+  --spot-border-2: rgb(139 92 246 / 0.5);
+
+  --c-glass: rgb(255 255 255 / 0.76);
+  --c-glass-solid: rgb(255 255 255 / 0.94);
+  --c-glass-2: rgb(255 255 255 / 0.62);
+  --c-glass-2-solid: rgb(255 255 255 / 0.94);
+  --c-glass-border: rgb(18 17 24 / 0.08);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
+
+  --header-bg: rgb(255 255 255 / 0.72);
+  --header-bg-scrolled: rgb(255 255 255 / 0.88);
+  --header-bg-solid: rgb(255 255 255 / 0.96);
+  --overlay: rgb(18 17 24 / 0.25);
+  --selection: rgb(139 92 246 / 0.22);
+
+  --particle-1: 194 65 12;
+  --particle-2: 109 40 217;
+  --particle-3: 180 35 106;
+  --particle-alpha: 0.45;
+  --particle-line: 0.14;
+  --particle-cursor: 0.35;
+
+  --shadow-card: 0 1px 2px rgb(18 17 24 / 0.04), 0 8px 24px -16px rgb(18 17 24 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(18 17 24 / 0.05), 0 20px 40px -20px rgb(18 17 24 / 0.18);
+  --shadow-glow: 0 16px 40px -16px rgb(255 122 46 / 0.4), 0 16px 48px -20px rgb(139 92 246 / 0.4);
+
+  --ph-l1: 0.97;
+  --ph-l2: 0.9;
+  --ph-l3: 0.86;
+  --ph-l4: 0.8;
+  --ph-c: 0.03;
+  --grid-line: rgb(18 17 24 / 0.06);
+
+  color-scheme: light;
+}
+
+/* O'lcham tokenlari (mavzuga bog'liq emas): ≤767 / ≥768 / ≥1024 / ≥1440 */
+:root {
+  --r-card: 20px;
+  --r-card-lg: 20px;
+  --r-tile: 14px;
+  --r-media: calc(var(--r-card) - 8px);
+  --r-input: 14px;
+  --r-pill: 999px;
+
+  --shell-pad: 16px;
+  --bento-gap: 12px;
+  --card-pad: 20px;
+  --card-pad-sm: 20px;
+  --block-space: 48px;
+  --block-head-gap: 20px;
+  --hero-top: 88px;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --r-card: 24px;
+    --r-card-lg: 24px;
+    --r-tile: 16px;
+    --shell-pad: 24px;
+    --bento-gap: 16px;
+    --card-pad: 24px;
+    --card-pad-sm: 20px;
+    --block-space: 64px;
+    --block-head-gap: 24px;
+    --hero-top: 96px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --r-card-lg: 28px;
+    --shell-pad: 32px;
+    --card-pad: 28px;
+    --card-pad-sm: 24px;
+    --block-space: 80px;
+    --block-head-gap: 32px;
+    --hero-top: 104px;
+  }
+}
+
+@media (width >= 90rem) {
+  :root {
+    --shell-pad: 40px;
+    --bento-gap: 20px;
+    --card-pad: 32px;
+    --block-space: 96px;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-border: var(--c-border);
+  --color-border-strong: var(--c-border-strong);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-2: var(--c-accent-2);
+  --color-accent-2-ink: var(--c-accent-2-ink);
+  --color-on-accent: var(--c-on-accent);
+  --color-online: var(--c-online);
+  --color-danger: var(--c-danger);
+  --color-focus: var(--c-focus);
+  --color-glass: var(--c-glass);
+  --color-glass-2: var(--c-glass-2);
+  --color-glass-border: var(--c-glass-border);
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --breakpoint-hd: 90rem;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ===========================================================================
+   Asos
+   =========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  /* Matn rangi o'zgarmaydi — faqat fon */
+  ::selection {
+    background-color: var(--selection);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 3px;
+  }
+
+  /* Dasturiy fokus qabul qiladigan katta bloklar (bo'limlar, main) uchun ramka kerak emas */
+  [data-focus-target]:focus {
+    outline: none;
+  }
+
+  section[id],
+  [data-anchor] {
+    scroll-margin-top: 88px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ===========================================================================
+   Maket va tipografika utility'lari
+   =========================================================================== */
+@utility shell {
+  width: min(100% - 2 * var(--shell-pad), 1320px);
+  margin-inline: auto;
+}
+
+@utility block-space {
+  padding-block: var(--block-space);
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility text-display {
+  font-weight: 600;
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@utility text-h-project {
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+@utility text-h-contact {
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@utility text-h2 {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@utility text-h2-card {
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@utility text-title-lg {
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+@utility text-title {
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+@utility text-role {
+  font-weight: 500;
+  font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.625rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@utility text-body-lg {
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+@utility text-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@utility text-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Statistika va soat: kartadagi o'ram (container) kengligiga nisbatan */
+@utility text-stat {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 11cqi, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-clock {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 19cqi, 2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-gradient {
+  color: var(--c-accent-ink);
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    background-image: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* ===========================================================================
+   Bento grid: 2 / 4 / 6 ustun. Joylashuv grid-template-areas bilan,
+   elementlarga grid-area inline beriladi. Nomli zonaga tushmagan element
+   sukut bo'yicha span 2 (≥1024: span 2 / span 2).
+   =========================================================================== */
+@utility bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--bento-gap);
+
+  & > * {
+    min-width: 0;
+    grid-column: span 2;
+  }
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(160px, auto);
+  }
+
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(168px, auto);
+
+    & > * {
+      grid-row: span 2;
+    }
+  }
+
+  @media (width >= 90rem) {
+    grid-auto-rows: minmax(184px, auto);
+  }
+}
+
+@utility bento-hero {
+  grid-template-areas: "intro intro" "photo clock" "photo status" "stats stats" "project project" "stack stack" "cta cta";
+
+  @media (width >= 48rem) {
+    grid-template-areas:
+      "intro intro intro intro"
+      "photo photo clock status"
+      "photo photo stats stats"
+      "project project stack stack"
+      "project project cta cta";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas:
+      "intro intro intro intro photo photo"
+      "intro intro intro intro photo photo"
+      "project project clock status stats stats"
+      "project project stack stack cta cta";
+  }
+}
+
+@utility bento-projects {
+  /* 3 ta loyiha: mobil — ustma-ust; planshet va desktop — p1 to'liq kenglikda, ostida p2|p3
+     (p1 media 16:9 skrinshot — tor-baland kartada haddan tashqari kesilib qolmasin) */
+  grid-template-areas: "p1 p1" "p2 p2" "p3 p3";
+
+  @media (width >= 48rem) {
+    grid-template-areas:
+      "p1 p1 p1 p1"
+      "p1 p1 p1 p1"
+      "p2 p2 p3 p3"
+      "p2 p2 p3 p3";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas:
+      "p1 p1 p1 p1 p1 p1"
+      "p1 p1 p1 p1 p1 p1"
+      "p2 p2 p2 p3 p3 p3"
+      "p2 p2 p2 p3 p3 p3";
+  }
+}
+
+@utility bento-about {
+  grid-template-areas: "bio bio" "now now";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "bio bio bio bio" "now now now now";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas: "bio bio bio now now now";
+  }
+}
+
+@utility bento-skills {
+  grid-template-areas: "fe fe" "be be" "tools tools";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "fe fe fe fe" "be be tools tools";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas: "fe fe be be tools tools";
+  }
+}
+
+@utility bento-experience {
+  grid-template-areas: "exp exp" "proc proc";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "exp exp exp exp" "proc proc proc proc";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas: "exp exp exp exp proc proc";
+  }
+}
+
+@utility bento-faq {
+  grid-template-areas: "faq faq" "ask ask";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "faq faq faq faq" "ask ask ask ask";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas: "faq faq faq faq ask ask";
+  }
+}
+
+@utility bento-contact {
+  grid-template-areas: "head head" "email email" "soc soc" "form form";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "head head head head" "email email soc soc" "form form form form";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas:
+      "head head head form form form"
+      "email email email form form form"
+      "soc soc soc form form form";
+  }
+}
+
+@utility bento-project {
+  grid-template-areas: "title title" "meta meta" "cover cover" "problem problem" "solution solution" "result result";
+
+  @media (width >= 48rem) {
+    grid-template-areas:
+      "title title title title"
+      "meta meta meta meta"
+      "cover cover cover cover"
+      "problem problem solution solution"
+      "result result result result";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas:
+      "title title title title meta meta"
+      "cover cover cover cover cover cover"
+      "problem problem solution solution result result";
+  }
+}
+
+@utility bento-project-end {
+  grid-template-areas: "links links" "next next";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "links links next next";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas: "links links next next next next";
+  }
+}
+
+@utility bento-project-end-solo {
+  grid-template-areas: "next next";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "next next next next";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas: "next next next next next next";
+  }
+}
+
+/* ===========================================================================
+   Komponentlar
+   =========================================================================== */
+@layer components {
+  /* ---- Karta (BentoCard) --------------------------------------------------- */
+  .card {
+    --card-r: var(--r-card);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: var(--card-pad);
+    border: 1px solid var(--c-border);
+    border-radius: var(--card-r);
+    background-color: var(--c-surface);
+    box-shadow: var(--shadow-card);
+    color: var(--c-text);
+  }
+
+  .card-lg {
+    --card-r: var(--r-card-lg);
+  }
+
+  .card-pad-sm {
+    padding: var(--card-pad-sm);
+  }
+
+  .card-inset {
+    padding: 8px;
+  }
+
+  .card-glass {
+    background-color: var(--c-glass-solid);
+    border-color: var(--c-glass-border);
+    box-shadow: var(--glass-highlight), var(--shadow-card);
+  }
+
+  .card-accent {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--c-surface), var(--c-surface)) padding-box,
+      var(--grad-accent) border-box;
+  }
+
+  .card-gradient {
+    border: 0;
+    background-image: var(--grad-accent);
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+    color: var(--c-on-accent);
+  }
+
+  .card-media {
+    padding: 0;
+  }
+
+  /* Media kartada rasm ichki o'ramda kesiladi — karta o'zi overflow olmaydi (chegara nuri ko'rinadi) */
+  .card-media-fill {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: calc(var(--card-r) - 1px);
+  }
+
+  /* Burchak nuri (karta ichida, kontent ostida) */
+  .card-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-out-expo);
+  }
+
+  /* Interaktiv karta hover'ida paydo bo'ladigan gradient chegara */
+  .card-ring {
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--grad-accent);
+    -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    -webkit-mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-out-expo);
+  }
+
+  /* Interaktiv karta (butunligicha havola). Ko'tarilish CSS `translate` bilan —
+     Framer'ning tilt transform'i bilan to'qnashmaydi. */
+  .card-link {
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      translate 0.3s var(--ease-out-expo),
+      scale 0.1s ease-out,
+      border-color 0.3s var(--ease-out-expo),
+      box-shadow 0.3s var(--ease-out-expo);
+  }
+
+  .card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0px), var(--spot-fill), transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-out-expo);
+  }
+
+  .card-link:focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 3px;
+  }
+
+  .card-link:focus-visible {
+    translate: 0 -4px;
+    border-color: var(--c-border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .card-link:focus-visible::after,
+  .card-link:focus-visible .card-ring {
+    opacity: 1;
+  }
+
+  /* Ikki nur yig'indisi 12% dan oshmasin: hover/focus'da burchak nuri o'chadi */
+  .card-link:focus-visible .card-glow {
+    opacity: 0;
+  }
+
+  .card-link:active {
+    translate: 0 -1px;
+    scale: 0.99;
+    transition-duration: 0.1s;
+  }
+
+  /* Spotlight chegara nuri (faqat aniq pointer) */
+  @media (hover: hover) and (pointer: fine) {
+    [data-bento-card]::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      padding: 1px;
+      border-radius: inherit;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 0px),
+        var(--spot-border-1),
+        var(--spot-border-2) 35%,
+        transparent 70%
+      );
+      -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+      -webkit-mask-clip: content-box, border-box;
+      -webkit-mask-composite: xor;
+      mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+      mask-clip: content-box, border-box;
+      mask-composite: exclude;
+      opacity: calc(var(--spot-on, 0) * 0.6);
+      pointer-events: none;
+      transition: opacity 0.2s linear;
+    }
+
+    .card-link:hover {
+      translate: 0 -4px;
+      border-color: var(--c-border-strong);
+      box-shadow: var(--shadow-card-hover);
+      will-change: transform;
+    }
+
+    .card-link:hover::before,
+    .card-link:hover::after,
+    .card-link:hover .card-ring {
+      opacity: 1;
+    }
+
+    .card-link:hover .card-glow {
+      opacity: 0;
+    }
+
+    .card-link:hover .media-zoom {
+      scale: 1.05;
+    }
+
+    .card-link:hover .arrow-disc::before {
+      opacity: 1;
+    }
+
+    .card-link:hover .arrow-disc {
+      color: var(--c-on-accent);
+    }
+
+    .card-link:hover .arrow-disc svg {
+      translate: 2px -2px;
+    }
+  }
+
+  .card-link:focus-visible::before {
+    --mx: 50%;
+    --my: 0px;
+    opacity: 1;
+  }
+
+  .card-link:focus-visible .media-zoom {
+    scale: 1.05;
+  }
+
+  .card-link:focus-visible .arrow-disc::before {
+    opacity: 1;
+  }
+
+  .card-link:focus-visible .arrow-disc {
+    color: var(--c-on-accent);
+  }
+
+  .card-link:focus-visible .arrow-disc svg {
+    translate: 2px -2px;
+  }
+
+  /* Gradient CTA kartasi: spotlight yo'q */
+  .card-gradient.card-link::before,
+  .card-gradient.card-link::after {
+    display: none;
+  }
+
+  .card-gradient.card-link {
+    transition:
+      background-position 0.5s var(--ease-out-expo),
+      translate 0.3s var(--ease-out-expo),
+      box-shadow 0.3s var(--ease-out-expo),
+      scale 0.1s ease-out;
+  }
+
+  .card-gradient.card-link:focus-visible {
+    background-position: 100% 50%;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .card-gradient.card-link:active {
+    translate: 0 -1px;
+    scale: 0.985;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-gradient.card-link:hover {
+      background-position: 100% 50%;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-gradient.card-link:hover .cta-arrow svg {
+      rotate: 0deg;
+    }
+  }
+
+  .card-gradient.card-link:focus-visible .cta-arrow svg {
+    rotate: 0deg;
+  }
+
+  .cta-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: var(--r-pill);
+    background-color: #0b0b10;
+    color: #f4f2f8;
+  }
+
+  .cta-arrow svg {
+    rotate: -45deg;
+    transition: rotate 0.3s var(--ease-out-expo);
+  }
+
+  /* Rasm hover'da kattalashadi (karta boshqaradi) */
+  .media-zoom {
+    transition: scale 0.6s var(--ease-out-expo);
+  }
+
+  /* Strelkali aylana (interaktiv kartalarda) */
+  .arrow-disc {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: var(--r-pill);
+    background-color: var(--c-surface-2);
+    color: var(--c-text);
+    transition: color 0.3s var(--ease-out-expo);
+  }
+
+  .arrow-disc-lg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .arrow-disc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--grad-accent);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out-expo);
+  }
+
+  .arrow-disc svg {
+    transition: translate 0.3s var(--ease-out-expo);
+  }
+
+  /* ---- Shisha (≥768 va qo'llab-quvvatlansa) -------------------------------- */
+  @media (width >= 48rem) {
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .card-glass {
+        background-color: var(--c-glass);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        backdrop-filter: blur(14px) saturate(140%);
+      }
+
+      .glass-2 {
+        background-color: var(--c-glass-2);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      .chip-glass {
+        background-color: color-mix(in srgb, var(--c-bg) 70%, transparent);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+    }
+  }
+
+  .glass-2 {
+    background-color: var(--c-glass-2-solid);
+    border: 1px solid var(--c-glass-border);
+  }
+
+  /* ---- PillButton ---------------------------------------------------------- */
+  .pill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding-left: 20px;
+    padding-right: 6px;
+    border-radius: var(--r-pill);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-position 0.5s var(--ease-out-expo),
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.5s var(--ease-out-expo),
+      scale 0.15s ease-out;
+  }
+
+  .pill-sm {
+    min-height: 44px;
+    padding-left: 18px;
+  }
+
+  .pill-primary {
+    background-image: var(--grad-accent);
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+    color: var(--c-on-accent);
+  }
+
+  .pill-outline {
+    border: 1px solid var(--c-border-strong);
+    background-color: transparent;
+    color: var(--c-text);
+  }
+
+  .pill-disc {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--r-pill);
+    transition: background-color 0.2s;
+  }
+
+  .pill-sm .pill-disc {
+    width: 32px;
+    height: 32px;
+  }
+
+  .pill-primary .pill-disc {
+    background-color: #0b0b10;
+    color: #f4f2f8;
+  }
+
+  .pill-outline .pill-disc {
+    background-color: var(--c-surface-2);
+    color: var(--c-text);
+  }
+
+  /* Strelka almashuvi: birinchisi o'ngga chiqib ketadi, ikkinchisi chapdan kiradi */
+  .pill-arrow {
+    transition: translate 0.5s var(--ease-out-expo);
+  }
+
+  .pill-arrow-in {
+    position: absolute;
+    translate: -180% 0;
+  }
+
+  .pill:focus-visible.pill-primary {
+    background-position: 100% 50%;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .pill:focus-visible.pill-outline {
+    background-color: var(--c-surface-2);
+    border-color: var(--c-muted);
+  }
+
+  .pill:focus-visible .pill-arrow-out {
+    translate: 180% 0;
+  }
+
+  .pill:focus-visible .pill-arrow-in {
+    translate: 0 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pill-primary:not(:disabled):hover {
+      background-position: 100% 50%;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .pill-outline:not(:disabled):hover {
+      background-color: var(--c-surface-2);
+      border-color: var(--c-muted);
+    }
+
+    .pill-outline:not(:disabled):hover .pill-disc {
+      background-color: var(--c-border);
+    }
+
+    .pill:not(:disabled):hover .pill-arrow-out {
+      translate: 180% 0;
+    }
+
+    .pill:not(:disabled):hover .pill-arrow-in {
+      translate: 0 0;
+    }
+  }
+
+  .pill:not(:disabled):active {
+    scale: 0.98;
+  }
+
+  .pill:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ---- IconButton ---------------------------------------------------------- */
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-pill);
+    background-color: transparent;
+    color: var(--c-text);
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      scale 0.15s ease-out;
+  }
+
+  .icon-btn-card {
+    background-color: var(--c-surface-2);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:not(:disabled):hover {
+      background-color: var(--c-surface-2);
+      border-color: var(--c-border-strong);
+    }
+  }
+
+  .icon-btn:not(:disabled):active {
+    scale: 0.94;
+  }
+
+  .icon-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ---- Chip ---------------------------------------------------------------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding-inline: 10px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-pill);
+    background-color: var(--c-surface-2);
+    color: var(--c-text);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .chip-md {
+    min-height: 32px;
+    padding-inline: 12px;
+  }
+
+  .chip-eyebrow {
+    gap: 8px;
+    color: var(--c-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .chip-glass {
+    border-color: var(--c-glass-border);
+    background-color: color-mix(in srgb, var(--c-bg) 94%, transparent);
+    color: var(--c-text);
+  }
+
+  .grad-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: var(--r-pill);
+    background-image: var(--grad-accent);
+  }
+
+  /* ---- Input / Textarea ---------------------------------------------------- */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--c-muted);
+    border-radius: var(--r-input);
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color 0.15s;
+  }
+
+  .field::placeholder {
+    color: var(--c-muted);
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .field:hover {
+      border-color: var(--c-text);
+    }
+  }
+
+  .field:focus-visible {
+    border-color: var(--c-accent-2-ink);
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--c-danger);
+  }
+
+  .field:disabled {
+    opacity: 0.5;
+  }
+
+  textarea.field {
+    min-height: 144px;
+    resize: vertical;
+  }
+
+  /* ---- Havolalar ----------------------------------------------------------- */
+  .text-link {
+    color: var(--c-text);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--c-border-strong);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s;
+  }
+
+  @media (hover: hover) {
+    .text-link:hover {
+      text-decoration-color: var(--c-accent-ink);
+    }
+  }
+
+  .nudge {
+    transition: translate 0.3s var(--ease-out-expo);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group\/row:hover .nudge-x {
+      translate: 2px 0;
+    }
+
+    .group\/row:hover .nudge-ur {
+      translate: 2px -2px;
+    }
+  }
+
+  /* ---- Header -------------------------------------------------------------- */
+  .site-header {
+    position: fixed;
+    top: 12px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    width: min(100% - 2 * var(--shell-pad), 1320px);
+    height: 56px;
+    margin-inline: auto;
+    border: 1px solid var(--c-glass-border);
+    border-radius: var(--r-pill);
+    background-color: var(--header-bg-solid);
+    color: var(--c-text);
+    transition:
+      background-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .site-header[data-scrolled="true"] {
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (width >= 48rem) {
+    .site-header {
+      top: 16px;
+    }
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .site-header {
+        background-color: var(--header-bg);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+        backdrop-filter: blur(16px) saturate(150%);
+      }
+
+      .site-header[data-scrolled="true"] {
+        background-color: var(--header-bg-scrolled);
+      }
+
+      .menu-overlay {
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+    }
+  }
+
+  .menu-overlay {
+    background-color: var(--overlay);
+  }
+
+  /* ---- Rasm placeholder'lari: neytral gradient ----------------------------- */
+  .ph {
+    --h: 30;
+    position: relative;
+    background:
+      radial-gradient(110% 80% at 12% 8%, oklch(var(--ph-l1) var(--ph-c) var(--h) / 0.95), transparent 62%),
+      radial-gradient(90% 85% at 92% 100%, oklch(var(--ph-l3) var(--ph-c) calc(var(--h) + 40)), transparent 68%),
+      linear-gradient(
+        155deg,
+        oklch(var(--ph-l2) calc(var(--ph-c) * 0.6) var(--h)),
+        oklch(var(--ph-l4) calc(var(--ph-c) * 0.6) calc(var(--h) + 24))
+      );
+  }
+
+  .ph::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%);
+  }
+
+  /* ---- Fon: atrof nuri va constellation ------------------------------------ */
+  .page-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 15% 0%, var(--glow-1), transparent 70%),
+      radial-gradient(55% 50% at 90% 10%, var(--glow-2), transparent 70%);
+  }
+
+  .constellation {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+
+  .constellation-footer {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+    mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  }
+
+  /* ---- Marquee (texnologiyalar kartasi) ------------------------------------ */
+  .marquee-row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-x 40s linear infinite;
+  }
+
+  .marquee-track-reverse {
+    animation-duration: 46s;
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  .marquee[data-paused="true"] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---- Online nuqta pulse halqasi ------------------------------------------ */
+  .pulse-ring {
+    animation: pulse-ring 2.4s var(--ease-out-expo) both;
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ===========================================================================
+   prefers-reduced-motion: lift, scale, siljish va doimiy harakat o'chadi;
+   rang, chegara va nur qoladi.
+   =========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .card-link:hover,
+  .card-link:focus-visible,
+  .card-link:active,
+  .card-gradient.card-link:active {
+    translate: none;
+    scale: none;
+  }
+
+  .card-link .media-zoom,
+  .card-link:hover .media-zoom,
+  .card-link:focus-visible .media-zoom {
+    scale: none;
+  }
+
+  .card-link:hover .arrow-disc svg,
+  .card-link:focus-visible .arrow-disc svg,
+  .group\/row:hover .nudge-x,
+  .group\/row:hover .nudge-ur {
+    translate: none;
+  }
+
+  .pill:not(:disabled):active,
+  .icon-btn:not(:disabled):active {
+    scale: none;
+  }
+
+  .pill-arrow-out,
+  .pill:hover .pill-arrow-out,
+  .pill:focus-visible .pill-arrow-out {
+    translate: none !important;
+  }
+
+  .pill-arrow-in {
+    display: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .marquee-row {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+
+  .pulse-ring {
+    display: none;
+  }
+}
+
+/* ===========================================================================
+   forced-colors (Windows yuqori kontrast)
+   =========================================================================== */
+@media (forced-colors: active) {
+  .card,
+  .card-link,
+  .card-accent,
+  .card-gradient,
+  .glass-2,
+  .chip {
+    border: 1px solid CanvasText;
+  }
+
+  .card-accent {
+    background: Canvas;
+  }
+
+  .card-gradient,
+  .pill-primary,
+  .arrow-disc::before,
+  .grad-dot,
+  .card-ring,
+  .card-glow,
+  .page-glow::before {
+    background-image: none;
+  }
+
+  .pill {
+    border: 1px solid ButtonText;
+  }
+
+  .constellation {
+    display: none;
+  }
+}
+
+/* Mavzu almashayotgan kadrda barcha o'tishlar o'chiriladi (src/hooks/useTheme.tsx) */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}

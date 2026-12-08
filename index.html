@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- %SEO_*% belgilari build vaqtida src/data/content.ts (seo) dan to'ldiriladi — vite.config.ts ga qarang -->
+<html lang="%SEO_LANG%" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B10" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Mavzuni React yuklanishidan oldin qo'yish (miltillashsiz).
+         Sukut: doim qorong'i. Tizim mavzusi (prefers-color-scheme) tekshirilmaydi —
+         faqat foydalanuvchi almashtirgich orqali tanlagan qiymat (localStorage) ishlatiladi. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        try {
+          var stored = window.localStorage.getItem('mr-theme');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+        } catch (e) {}
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F3F7' : '#0B0B10');
+      })();
+    </script>
+
+    <title>%SEO_TITLE%</title>
+    <meta name="description" content="%SEO_DESCRIPTION%" />
+    <meta name="author" content="%SEO_SITE_NAME%" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="%SEO_OG_TYPE%" />
+    <meta property="og:site_name" content="%SEO_SITE_NAME%" />
+    <meta property="og:title" content="%SEO_OG_TITLE%" />
+    <meta property="og:description" content="%SEO_OG_DESCRIPTION%" />
+    <meta property="og:locale" content="%SEO_OG_LOCALE%" />
+    <!-- Domen: ruzmetov.uz (eski repo README'dagi jonli manzil) -->
+    <meta property="og:url" content="https://ruzmetov.uz/" />
+    <meta property="og:image" content="https://ruzmetov.uz/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="canonical" href="https://ruzmetov.uz/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ruzmetov.uz/og-image.jpg" />
+    <meta name="twitter:title" content="%SEO_OG_TITLE%" />
+    <meta name="twitter:description" content="%SEO_OG_DESCRIPTION%" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Geist (400/500/600) va Geist Mono (400/500) — SIL OFL 1.1 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <noscript>%SEO_NOSCRIPT%</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
