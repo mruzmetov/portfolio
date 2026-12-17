@@ -1,9 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BentoCard } from '../components/ui/BentoCard';
 import { BentoGrid } from '../components/ui/BentoGrid';
 import { Chip } from '../components/ui/Chip';
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitHub } from '../components/ui/Icons';
+import { Lightbox } from '../components/ui/Lightbox';
 import { Media } from '../components/ui/Media';
 import { PillButton } from '../components/ui/PillButton';
 import { projectPage, projects, sections, seo, ui } from '../data/content';
@@ -25,6 +27,7 @@ function ProjectDetail({ index }: { index: number }) {
   const reduce = useReducedMotion();
   const hasLinks = Boolean(project.links.live || project.links.github);
   const galleryCount = project.gallery.length;
+  const [zoomed, setZoomed] = useState<number | null>(null);
 
   useDocumentMeta(fillTemplate(seo.titleTemplate, { title: project.title }), project.summary);
 
@@ -92,7 +95,7 @@ function ProjectDetail({ index }: { index: number }) {
 
           <BentoCard area="cover" tone="media" size="lg" pad="none" className="aspect-[16/9] lg:aspect-[2/1]">
             <div className="card-media-fill">
-              <Media asset={project.cover} fill priority sizes="(min-width: 1440px) 1320px, 100vw" />
+              <Media asset={project.cover} fill priority parallax sizes="(min-width: 1440px) 1320px, 100vw" />
             </div>
           </BentoCard>
 
@@ -133,27 +136,35 @@ function ProjectDetail({ index }: { index: number }) {
                   whileInView="visible"
                   viewport={viewportOnce}
                 >
-                  <div
+                  <button
+                    type="button"
+                    aria-label={`${t.lightbox.open}: ${image.alt}`}
+                    disabled={!image.src}
+                    onClick={() => setZoomed(i)}
                     className={cn(
-                      'card card-media card-lg',
+                      'gallery-btn card card-media card-lg block w-full',
                       wide ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[4/3] md:aspect-[16/10]',
                     )}
                   >
-                    <div className="card-media-fill">
+                    <span className="card-media-fill block">
                       <Media
                         asset={image}
                         fill
+                        decorative
+                        parallax
                         caption={`${ui.imagePlaceholder} · ${pad2(i + 1)}`}
                         sizes={wide ? '(min-width: 1440px) 1320px, 100vw' : '(min-width: 768px) 50vw, 100vw'}
                       />
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 </motion.li>
               );
             })}
           </ul>
         </section>
       )}
+
+      <Lightbox images={project.gallery} index={zoomed} onIndex={setZoomed} onClose={() => setZoomed(null)} />
 
       {/* 3-grid: havolalar + keyingi loyiha */}
       <div className="shell pt-(--block-space)">

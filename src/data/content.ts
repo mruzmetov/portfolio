@@ -329,6 +329,13 @@ export const projectPage = {
   github: 'GitHub',
   next: 'Keyingi loyiha',
   counterSeparator: '/',
+  lightbox: {
+    label: 'Galereya rasmi',
+    open: 'Rasmni kattalashtirish',
+    close: 'Yopish',
+    prev: 'Oldingi rasm',
+    next: 'Keyingi rasm',
+  },
   notFound: {
     code: '404',
     title: 'Loyiha topilmadi',
