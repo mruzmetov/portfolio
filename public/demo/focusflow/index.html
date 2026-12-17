@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusFlow — Build better habits (demo)</title>
+<meta name="description" content="Demo landing page for a fictional habit-tracking app. Built by Mohirbek Ruzmetov.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="../fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#f7f5ff;--paper:#fff;--ink:#17132b;--muted:#6a6682;--line:#e6e1f7;--vio:#6d4aff;--vio-d:#5233d6;--soft:#ece7ff;--mint:#2fc58a;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.04}
+.wrap{width:min(100% - 40px,1200px);margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--vio-d);font-size:13px;font-weight:700}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--vio);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgb(109 74 255/.18)}}
+:focus-visible{outline:2px solid var(--vio);outline-offset:3px;border-radius:8px}
+
+header{position:sticky;top:14px;z-index:30;margin-top:14px}
+.nav{display:flex;align-items:center;gap:32px;height:64px;padding:0 10px 0 22px;border-radius:999px;background:rgb(255 255 255/.78);backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 12px 36px rgb(60 40 160/.08)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}
+.logo i{width:26px;height:26px;border-radius:9px;background:conic-gradient(from 210deg,var(--vio),#b79bff,var(--vio))}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 22px;border-radius:999px;background:var(--vio);color:#fff;font-weight:700;font-size:15px;transition:transform .3s var(--ease),box-shadow .3s,background .2s}
+.btn:hover{background:var(--vio-d);transform:translateY(-2px);box-shadow:0 14px 30px rgb(109 74 255/.35)}
+.btn.dark{background:var(--ink)}
+.btn.dark:hover{background:#000;box-shadow:0 14px 30px rgb(23 19 43/.3)}
+.btn.out{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:72px 0 96px}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.blob.a{width:460px;height:460px;right:-80px;top:20px;background:#c9b8ff}
+.blob.b{width:320px;height:320px;left:-120px;bottom:0;background:#ffd6f0;animation-delay:-6s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.12)}}
+.hero h1{font-size:clamp(42px,6.2vw,84px);margin:22px 0}
+.hero h1 span{background:linear-gradient(100deg,var(--vio),#b06bff 60%,#ff7ac3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;color:var(--muted);max-width:48ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 18px}
+.fine{font-size:13px;color:var(--muted)}
+.proof{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:14px;color:var(--muted)}
+.faces{display:flex}
+.faces i{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;background:linear-gradient(135deg,#b79bff,#6d4aff)}
+.faces i:nth-child(2){background:linear-gradient(135deg,#ffc2e4,#ff7ac3)}
+.faces i:nth-child(3){background:linear-gradient(135deg,#9df0cd,#2fc58a)}
+.faces i:first-child{margin:0}
+
+.stage{position:relative;display:grid;place-items:center;min-height:620px}
+.week{display:flex;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid rgb(255 255 255/.18);font-size:11px;text-align:center;opacity:.9}
+.week i{display:block;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;background:rgb(255 255 255/.16)}
+.week .ok i{background:#fff}
+.week .now i{box-shadow:0 0 0 2px #fff}
+.photo{position:absolute;overflow:hidden;border-radius:28px;box-shadow:0 30px 60px rgb(60 40 160/.18)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.one{width:230px;height:290px;left:0;top:30px;rotate:-6deg;animation:bob 7s ease-in-out infinite}
+.photo.two{width:210px;height:250px;right:0;bottom:36px;rotate:5deg;animation:bob 8s -3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.phone{position:relative;z-index:2;width:300px;padding:12px;border-radius:46px;background:#15112a;box-shadow:0 50px 90px rgb(60 40 160/.35),inset 0 0 0 2px #2d2750}
+.screen{border-radius:36px;background:linear-gradient(170deg,#7a5bff,#5a36e8);color:#fff;padding:22px 18px 22px}
+.notch{width:96px;height:24px;border-radius:14px;background:#15112a;margin:-10px auto 16px}
+.screen small{opacity:.8;font-size:12px}
+.screen h3{font-size:22px;margin:2px 0 18px}
+.ring{position:relative;width:132px;height:132px;margin:0 auto 20px}
+.ring svg{width:100%;height:100%;rotate:-90deg}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .t{stroke:rgb(255 255 255/.2)}
+.ring .v{stroke:#fff;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1s var(--ease)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:30px;font-weight:800;line-height:1}
+.habit{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;margin-top:8px;border-radius:14px;background:rgb(255 255 255/.14);color:#fff;font-size:13px;font-weight:600;text-align:left;transition:background .25s,transform .25s var(--ease)}
+.habit:hover{background:rgb(255 255 255/.22);transform:translateX(3px)}
+.habit i{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgb(255 255 255/.7);display:grid;place-items:center;font-style:normal;font-size:12px;color:transparent;transition:background .25s,color .25s,transform .4s var(--ease)}
+.habit[aria-pressed=true] i{background:#fff;color:var(--vio);box-shadow:none;transform:scale(1.1)}
+.habit[aria-pressed=true] span{opacity:.7;text-decoration:line-through}
+.habit em{margin-left:auto;font-style:normal;font-weight:500;opacity:.75;font-size:11px}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:var(--paper);box-shadow:0 20px 44px rgb(60 40 160/.18);font-size:13px;font-weight:700;animation:bob 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--muted)}
+.chip span{font-size:22px}
+.chip.s{left:-6px;bottom:120px}
+.chip.r{right:-10px;top:96px;animation-delay:-2s}
+
+section{padding:104px 0}
+.head{max-width:640px;margin:0 auto 48px;text-align:center}
+.head h2{font-size:clamp(34px,4.6vw,58px);margin:18px 0 14px}
+.head p{color:var(--muted);font-size:17px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;border-radius:28px;background:var(--paper);box-shadow:0 0 0 1px var(--line);padding:28px;min-height:300px;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s}
+.tile:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 30px 60px rgb(60 40 160/.12)}
+.tile h3{font-size:24px;margin-bottom:8px}
+.tile p{color:var(--muted);max-width:38ch}
+.t1{grid-column:span 4;color:#fff;justify-content:flex-end;min-height:380px}
+.t1 img,.t4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform 1.4s var(--ease)}
+.tile:hover>img{transform:scale(1.06)}
+.t1::after,.t4::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgb(23 19 43/.82))}
+.t1>*,.t4>*{position:relative;z-index:1}
+.t1 p,.t4 p{color:rgb(255 255 255/.85)}
+.t2{grid-column:span 2;background:var(--vio);color:#fff}
+.t2 p{color:rgb(255 255 255/.82)}
+.streak{display:flex;gap:7px;margin-top:auto}
+.streak i{flex:1;height:64px;border-radius:10px;background:rgb(255 255 255/.18);transform-origin:bottom;transform:scaleY(.25);transition:transform .9s var(--ease),background .4s;transition-delay:calc(var(--i)*70ms)}
+.in .streak i{transform:scaleY(var(--h));background:#fff}
+.t3{grid-column:span 2}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:auto}
+.bars i{flex:1;border-radius:8px 8px 3px 3px;background:var(--soft);height:8%;transition:height 1s var(--ease);transition-delay:calc(var(--i)*80ms)}
+.in .bars i{height:var(--h)}
+.bars i.hot{background:var(--vio)}
+.t4{grid-column:span 2;color:#fff;justify-content:flex-end}
+.t5{grid-column:span 2}
+.remind{margin-top:auto;display:grid;gap:8px}
+.remind div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:600;transform:translateX(30px);opacity:0;transition:transform .7s var(--ease),opacity .6s;transition-delay:calc(var(--i)*140ms)}
+.in .remind div{transform:none;opacity:1}
+.remind small{margin-left:auto;color:var(--muted);font-weight:500}
+
+/* how */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.how-photo{aspect-ratio:5/5.4;border-radius:32px;overflow:hidden}
+.how-photo img{width:100%;height:115%;object-fit:cover}
+.stepper{display:grid;gap:14px}
+.st{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:22px;border-radius:22px;transition:background .3s,box-shadow .3s}
+.st:hover{background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.st b{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--soft);color:var(--vio-d);font-size:18px}
+.st h3{font-size:21px;margin-bottom:4px}
+.st p{color:var(--muted)}
+
+/* pricing */
+.toggle{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--line);margin-top:22px}
+.toggle button{height:40px;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted);transition:background .3s,color .3s}
+.toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+.toggle em{font-style:normal;color:var(--mint);margin-left:4px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:32px;border-radius:28px;background:var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease)}
+.plan:hover{transform:translateY(-6px)}
+.plan.pro{background:var(--ink);color:#fff;box-shadow:0 30px 70px rgb(23 19 43/.3)}
+.plan small{font-weight:700;color:var(--vio);letter-spacing:.04em}
+.plan.pro small{color:#b79bff}
+.price{display:flex;align-items:baseline;gap:6px;margin:14px 0 6px;font-size:54px;font-weight:800;letter-spacing:-.04em}
+.price span{font-size:15px;font-weight:500;letter-spacing:0;opacity:.6}
+.plan p{color:var(--muted);font-size:15px}
+.plan.pro p{color:#b8b3d2}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:15px}
+.plan li::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:10px;border-radius:50%;background:var(--soft);color:var(--vio-d);font-size:11px;font-weight:800}
+.plan.pro li::before{background:var(--vio);color:#fff}
+.plan .btn{margin-top:auto}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:10px}
+.q{border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.q button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:20px 24px;text-align:left;font-weight:700;font-size:17px}
+.q button i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--vio-d);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease)}
+.q.on button i{transform:rotate(45deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.q.on .a{grid-template-rows:1fr}
+.a div{overflow:hidden}
+.a p{padding:0 24px 22px;color:var(--muted)}
+
+.final{position:relative;overflow:hidden;margin-bottom:40px;padding:72px 40px;border-radius:36px;text-align:center;color:#fff;background:linear-gradient(120deg,#5a36e8,#8b5cff 55%,#c26bff)}
+.final h2{font-size:clamp(34px,5vw,64px);margin-bottom:14px}
+.final p{opacity:.88;margin-bottom:28px}
+.final .btn{background:#fff;color:var(--ink)}
+footer{padding:26px 0 34px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .links{display:none}
+  .nav .btn{margin-left:auto}
+  .hero,.how{grid-template-columns:1fr}
+  .hero{padding-top:44px;text-align:center}
+  .hero p{margin-inline:auto}
+  .cta,.proof{justify-content:center}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .t1{grid-column:span 2}.t2,.t3,.t4,.t5{grid-column:span 1}
+  .plans{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+  section{padding:72px 0}
+}
+@media (max-width:600px){
+  .bento{grid-template-columns:1fr}
+  .t1,.t2,.t3,.t4,.t5{grid-column:auto}
+  .stage{min-height:600px;overflow:clip;margin-inline:-20px;padding-inline:20px}
+  .photo.one{left:0!important}.photo.two{right:0!important}.chip.s{left:8px!important}.chip.r{right:8px!important}
+  .photo.one{width:150px;height:190px;left:-18px}
+  .photo.two{width:140px;height:170px;right:-18px}
+  .phone{width:270px}
+  .chip.s{left:-4px}.chip.r{right:-4px}
+  .final{padding:52px 24px;border-radius:28px}
+  .nav{padding-left:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .js [data-r]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="nav">
+  <a href="#top" class="logo"><i></i>FocusFlow</a>
+  <nav class="links" aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a href="#pricing" class="btn dark">Get the app</a>
+</div></div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <i class="blob a"></i><i class="blob b"></i>
+  <div>
+    <span class="kicker" data-r><i></i>Habit tracker for people who follow through</span>
+    <h1 data-r style="--d:.08s">Build better habits, <span>one day at a time.</span></h1>
+    <p data-r style="--d:.16s">FocusFlow turns good intentions into daily streaks. Set a goal, get smart reminders, and watch small wins stack up into real change.</p>
+    <div class="cta" data-r style="--d:.24s"><a class="btn" href="#pricing">Start free <span aria-hidden="true">→</span></a><a class="btn out" href="#how">See how it works</a></div>
+    <p class="fine" data-r style="--d:.3s">Free to start. No credit card required.</p>
+    <div class="proof" data-r style="--d:.36s"><span class="faces"><i></i><i></i><i></i></span><span><b style="color:var(--ink)">4.8 ★</b> · loved by 40,000+ early risers</span></div>
+  </div>
+  <div class="stage" data-r style="--d:.15s">
+    <div class="photo one"><img src="img/coffee.webp" alt="A hand holding a steaming cup of coffee outdoors" width="1000" height="1498"></div>
+    <div class="photo two"><img src="img/breakfast.webp" alt="A fruit and yogurt bowl beside a cup of coffee" width="1000" height="1500"></div>
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <small>Good morning, Sam</small><h3>Today’s focus</h3>
+        <div class="ring"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="54"/><circle class="v" id="ringV" cx="60" cy="60" r="54"/></svg><div><b id="pct">0%</b><small id="done">0 of 4 done</small></div></div>
+        <div id="habits">
+          <button class="habit" aria-pressed="true"><i>✓</i><span>Morning run</span><em>12 day streak</em></button>
+          <button class="habit" aria-pressed="true"><i>✓</i><span>Read 20 pages</span><em>8 day streak</em></button>
+          <button class="habit" aria-pressed="true"><i>✓</i><span>Drink water</span><em>29 day streak</em></button>
+          <button class="habit" aria-pressed="false"><i>✓</i><span>Meditate</span><em>Reminder 9 PM</em></button>
+        </div>
+        <div class="week" aria-hidden="true"><span class="ok"><i></i>M</span><span class="ok"><i></i>T</span><span class="ok"><i></i>W</span><span class="ok"><i></i>T</span><span class="now"><i></i>F</span><span><i></i>S</span><span><i></i>S</span></div>
+      </div>
+    </div>
+    <div class="chip s"><span>🔥</span><div>29 day streak<small>Your best so far</small></div></div>
+    <div class="chip r"><span>🎯</span><div>Goal reached<small>Read 20 pages</small></div></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head" data-r><span class="kicker"><i></i>Features</span><h2>Everything you need, nothing you’ll ignore</h2><p>Five simple tools that make showing up the easy part.</p></div>
+    <div class="bento">
+      <article class="tile t1" data-r><img src="img/journal.webp" alt="A person writing a daily plan in a notebook next to a cup of coffee" loading="lazy"><h3>Plan the day in a minute</h3><p>Pick up to five habits. FocusFlow lines them up around the time you actually have.</p></article>
+      <article class="tile t2" data-r style="--d:.08s"><h3>Streaks that stick</h3><p>Miss a day? A streak freeze keeps your progress safe.</p><div class="streak"><i style="--i:0;--h:.5"></i><i style="--i:1;--h:.65"></i><i style="--i:2;--h:.55"></i><i style="--i:3;--h:.8"></i><i style="--i:4;--h:.7"></i><i style="--i:5;--h:.9"></i><i style="--i:6;--h:1"></i></div></article>
+      <article class="tile t3" data-r><h3>Weekly insights</h3><p>See which days work for you — and which need a smaller goal.</p><div class="bars"><i style="--i:0;--h:45%"></i><i style="--i:1;--h:70%"></i><i style="--i:2;--h:55%"></i><i class="hot" style="--i:3;--h:96%"></i><i style="--i:4;--h:62%"></i><i style="--i:5;--h:38%"></i><i style="--i:6;--h:78%"></i></div></article>
+      <article class="tile t4" data-r style="--d:.08s"><img src="img/read.webp" alt="A person holding a mug and reading a magazine at a wooden table" loading="lazy"><h3>Focus mode</h3><p>One habit on screen. Everything else waits.</p></article>
+      <article class="tile t5" data-r style="--d:.16s"><h3>Smart reminders</h3><p>Nudges that arrive when you are most likely to act.</p><div class="remind"><div style="--i:0">🏃 Morning run<small>7:00</small></div><div style="--i:1">💧 Drink water<small>11:30</small></div><div style="--i:2">🧘 Meditate<small>21:00</small></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap how">
+    <div class="how-photo" data-r><img data-p=".1" src="img/plan.webp" alt="A hand holding coffee beside an open notebook and pen on a green blanket" loading="lazy"></div>
+    <div>
+      <span class="kicker" data-r><i></i>How it works</span>
+      <h2 data-r style="--d:.08s;font-size:clamp(34px,4.4vw,54px);margin:18px 0 26px">Three steps. Then just repeat.</h2>
+      <div class="stepper">
+        <div class="st" data-r><b>1</b><div><h3>Choose a habit</h3><p>Start with one. Tiny is fine — “two pages” beats “read more”.</p></div></div>
+        <div class="st" data-r style="--d:.08s"><b>2</b><div><h3>Check in daily</h3><p>One tap when it is done. Your ring fills, your streak grows.</p></div></div>
+        <div class="st" data-r style="--d:.16s"><b>3</b><div><h3>Review the week</h3><p>Every Sunday, a short summary shows what to keep and what to shrink.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" data-r><span class="kicker"><i></i>Pricing</span><h2>Simple plans, cancel anytime</h2>
+      <div class="toggle" id="bill" role="group" aria-label="Billing period"><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly<em>−20%</em></button></div></div>
+    <div class="plans">
+      <div class="plan" data-r><small>STARTER</small><div class="price">$0<span>forever</span></div><p>For building your first habit.</p><ul><li>Up to 3 habits</li><li>Daily reminders</li><li>7-day history</li></ul><a class="btn out" href="#top">Start free</a></div>
+      <div class="plan pro" data-r style="--d:.08s"><small>PLUS · MOST POPULAR</small><div class="price">$<b data-m="6" data-y="4.8">6</b><span>/ month</span></div><p>For people with a routine to protect.</p><ul><li>Unlimited habits</li><li>Streak freezes</li><li>Weekly insights</li><li>Focus mode</li></ul><a class="btn" href="#top">Try Plus free for 14 days</a></div>
+      <div class="plan" data-r style="--d:.16s"><small>FAMILY</small><div class="price">$<b data-m="10" data-y="8">10</b><span>/ month</span></div><p>Up to five people, shared goals.</p><ul><li>Everything in Plus</li><li>Shared challenges</li><li>One simple bill</li></ul><a class="btn out" href="#top">Choose Family</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" data-r><span class="kicker"><i></i>FAQ</span><h2>Questions, answered</h2></div>
+    <div class="faq" id="faqList" data-r>
+      <div class="q on"><button aria-expanded="true">Is FocusFlow really free?<i>+</i></button><div class="a"><div><p>Yes. The Starter plan is free forever with up to three habits. Upgrade only if you need more.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">What happens if I miss a day?<i>+</i></button><div class="a"><div><p>Nothing dramatic. On Plus, a streak freeze covers you automatically; on Starter, your streak restarts and your history stays.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Does it work offline?<i>+</i></button><div class="a"><div><p>Check-ins are saved on your phone and synced the next time you are online.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Can I cancel anytime?<i>+</i></button><div class="a"><div><p>Yes, in two taps from Settings. You keep Plus until the end of the period you paid for.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="final" data-r><h2>Your next streak starts today.</h2><p>Two minutes to set up. One tap a day to keep going.</p><a class="btn" href="#pricing">Get FocusFlow free</a></div></div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 FocusFlow — a fictional app. Demo landing page by <a href="/">Mohirbek Ruzmetov</a>.</span><span>App, prices and numbers are made up · Photos: <a href="../CREDITS.md">Unsplash</a></span></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* interactive phone */
+const habits=[...document.querySelectorAll('.habit')];
+function ring(){const n=habits.filter(h=>h.getAttribute('aria-pressed')==='true').length,k=n/habits.length;
+ $('#ringV').style.strokeDashoffset=339.3*(1-k);$('#pct').textContent=Math.round(k*100)+'%';$('#done').textContent=`${n} of ${habits.length} done`}
+habits.forEach(h=>h.onclick=()=>{h.setAttribute('aria-pressed',h.getAttribute('aria-pressed')!=='true');ring()});
+setTimeout(ring,still?0:600);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+/* billing toggle with number tween */
+$('#bill').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;[...$('#bill').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.price b').forEach(el=>{const from=+el.textContent,to=+el.dataset[b.dataset.b];if(still){el.textContent=to;return}let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/500),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=k<1?v.toFixed(1):String(to);k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)})};
+/* faq */
+const qs=[...document.querySelectorAll('.q')];qs.forEach(q=>q.querySelector('button').onclick=()=>{const on=!q.classList.contains('on');qs.forEach(x=>{x.classList.remove('on');x.querySelector('button').setAttribute('aria-expanded',false)});if(on){q.classList.add('on');q.querySelector('button').setAttribute('aria-expanded',true)}});
+/* parallax */
+if(!still){const ps=[...document.querySelectorAll('[data-p]')];let tick;const move=()=>{tick=0;ps.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.translate=`0 ${(-k*+el.dataset.p*100-6).toFixed(2)}%`})};addEventListener('scroll',()=>{tick||(tick=requestAnimationFrame(move))},{passive:true});move()}
+</script>
+</body>
+</html>

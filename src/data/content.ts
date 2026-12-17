@@ -243,8 +243,8 @@ export const projectsUi = {
   previewLabel: 'Tanlangan loyiha rasmi',
 };
 
-// Loyihalar — `upwork-demos/` dagi 3 ta haqiqiy demo sayt. Brendlar to'qima, har biri "Demo" deb belgilangan.
-// Rasmlar: public/images/loyihalar/<slug>/. TODO: o'zgartiring — saytlar joylangach links.live qo'shing.
+// Loyihalar — 3 ta demo sayt, kodi public/demo/<slug>/ da (statik HTML/CSS/JS). Brendlar to'qima, har biri "Demo" deb belgilangan.
+// Rasmlar: public/images/loyihalar/<slug>/ — demo saytlarning skrinshotlari. Fotosuratlar manbasi: public/demo/CREDITS.md.
 export const projects: Project[] = [
   {
     slug: 'terra-bloom',
@@ -265,8 +265,9 @@ export const projects: Project[] = [
       { alt: 'Terra & Bloom: mahsulotlar katalogi va filtrlar', hue: 30, src: '/images/loyihalar/terra-bloom/galereya-1.webp', width: 1600, height: 800, position: '0% 0%' },
       { alt: 'Terra & Bloom: ochiq savat va buyurtma summasi', hue: 24, src: '/images/loyihalar/terra-bloom/galereya-2.webp', width: 1600, height: 1000, position: '0% 0%' },
       { alt: 'Terra & Bloom: admin paneldagi mahsulotlar ro’yxati', hue: 36, src: '/images/loyihalar/terra-bloom/galereya-3.webp', width: 1600, height: 1000 },
+      { alt: 'Terra & Bloom: telefondagi ko’rinish', hue: 28, src: '/images/loyihalar/terra-bloom/galereya-4.webp', width: 1600, height: 1000 },
     ],
-    links: {},
+    links: { live: '/demo/terra-bloom/index.html' },
   },
   {
     slug: 'atelier-nord',
@@ -288,7 +289,7 @@ export const projects: Project[] = [
       { alt: 'Atelier Nord: xizmatlar bo’limi', hue: 165, src: '/images/loyihalar/atelier-nord/galereya-2.webp', width: 1600, height: 1000, position: '0% 0%' },
       { alt: 'Atelier Nord: telefondagi ko’rinish', hue: 180, src: '/images/loyihalar/atelier-nord/galereya-3.webp', width: 1600, height: 1000 },
     ],
-    links: {},
+    links: { live: '/demo/atelier-nord/index.html' },
   },
   {
     slug: 'focusflow',
@@ -310,7 +311,7 @@ export const projects: Project[] = [
       { alt: 'FocusFlow: tariflar bo’limi', hue: 260, src: '/images/loyihalar/focusflow/galereya-2.webp', width: 1600, height: 1000, position: '0% 0%' },
       { alt: 'FocusFlow: telefondagi ko’rinish', hue: 265, src: '/images/loyihalar/focusflow/galereya-3.webp', width: 1600, height: 1000 },
     ],
-    links: {},
+    links: { live: '/demo/focusflow/index.html' },
   },
 ];
 

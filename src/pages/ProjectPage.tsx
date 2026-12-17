@@ -11,7 +11,7 @@ import { PillButton } from '../components/ui/PillButton';
 import { projectPage, projects, sections, seo, ui } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { EASE, revealItem, revealItemReduced, viewportOnce } from '../lib/motion';
-import { cn, fillTemplate, pad2 } from '../lib/utils';
+import { cn, fillTemplate, isExternal, pad2 } from '../lib/utils';
 import { NotFoundView } from './NotFoundPage';
 
 const STORY_KEYS = ['problem', 'solution', 'result'] as const;
@@ -176,7 +176,12 @@ function ProjectDetail({ index }: { index: number }) {
               </h2>
               <div className="mt-auto flex flex-col items-start gap-3">
                 {project.links.live && (
-                  <PillButton href={project.links.live} icon={ArrowUpRight} srHint={ui.externalHint} fullWidthMobile>
+                  <PillButton
+                    href={project.links.live}
+                    icon={ArrowUpRight}
+                    srHint={isExternal(project.links.live) ? ui.externalHint : undefined}
+                    fullWidthMobile
+                  >
                     {t.live}
                   </PillButton>
                 )}
