@@ -12,7 +12,7 @@ Xorazmdagi full-stack dasturchi va Roadme.dev asoschisi Mohirbek Ruzmetovning sh
 
 - **Bosh ekran:** Bento uslubidagi kartalar, portret, mahalliy vaqt va qisqa raqamlar.
 - **Loyihalar:** 3 ta demo sayt, har biriga alohida sahifa (vazifa, yechim, natija va galereya):
-  - Terra & Bloom — onlayn do'kon, Fastify va Prisma'dagi API, admin panel;
+  - Terra & Bloom — onlayn do'kon (frontend demo): katalog, filtrlar, savat;
   - Atelier Nord — biznes-sayt;
   - FocusFlow — landing page.
 - **Boshqa bo'limlar:** Men haqimda va "Hozir", ko'nikmalar, tajriba, ish jarayoni, savol-javob va aloqa.

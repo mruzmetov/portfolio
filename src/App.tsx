@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { ScrollManager } from './components/layout/ScrollManager';
+import { ScrollProgress } from './components/layout/ScrollProgress';
 import { SkipLink } from './components/layout/SkipLink';
 import { ThemeProvider } from './hooks/useTheme';
 import { HomePage } from './pages/HomePage';
@@ -18,6 +19,7 @@ export default function App() {
       {/* reducedMotion="user": prefers-reduced-motion yoqilganda transform animatsiyalar o'chadi, fade qoladi */}
       <MotionConfig reducedMotion="user">
         <ScrollManager />
+        <ScrollProgress />
         <div className="relative flex min-h-svh flex-col overflow-x-clip">
           <SkipLink />
           <Header />

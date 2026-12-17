@@ -243,30 +243,30 @@ export const projectsUi = {
   previewLabel: 'Tanlangan loyiha rasmi',
 };
 
-// Loyihalar — `upwork-demos/` dagi 3 ta haqiqiy demo sayt. Brendlar to'qima, har biri "Demo" deb belgilangan.
-// Rasmlar: public/images/loyihalar/<slug>/. TODO: o'zgartiring — saytlar joylangach links.live qo'shing.
+// Loyihalar — 3 ta demo sayt, kodi public/demo/<slug>/ da (statik HTML/CSS/JS). Brendlar to'qima, har biri "Demo" deb belgilangan.
+// Rasmlar: public/images/loyihalar/<slug>/ — demo saytlarning skrinshotlari. Fotosuratlar manbasi: public/demo/CREDITS.md.
 export const projects: Project[] = [
   {
     slug: 'terra-bloom',
     title: 'Terra & Bloom',
     type: 'Onlayn do’kon · Demo',
     year: '2026',
-    role: 'Full-stack dasturchi',
-    tech: ['JavaScript', 'HTML va CSS', 'Node.js', 'Fastify', 'Prisma', 'SQLite'],
-    summary: 'Qo’lda yasalgan sham brendi uchun demo onlayn do’kon: katalog, savat, buyurtma va admin panel.',
+    role: 'Frontend dasturchi',
+    tech: ['HTML va CSS', 'JavaScript', 'localStorage', 'Responsive dizayn'],
+    summary: 'Qo’lda yasalgan sham brendi uchun demo onlayn do’kon: katalog, filtrlar va ishlaydigan savat.',
     problem:
-      'Demo vazifa: kichik brend mahsulotlarini onlayn sotishi kerak. Mahsulotlar, narxlar va qoldiqlar bitta joyda yuritilishi, buyurtmalar esa yo’qolmasligi kerak.',
+      'Demo vazifa: kichik brend mahsulotlarini onlayn ko’rsatishi kerak. Xaridor kerakli mahsulotni tez topishi, savatga qo’shishi va jami summani doim ko’rib turishi kerak.',
     solution:
-      'Do’kon sahifasini oddiy JavaScript’da yozdim: mahsulotlar API’dan yuklanadi, savat brauzerda saqlanadi. Orqa qismi — Fastify va Prisma’dagi REST API: buyurtma summasi serverda hisoblanadi, qoldiq tekshiriladi. Mahsulot va buyurtmalarni boshqarish uchun token bilan kiriladigan admin panel qo’shdim.',
+      'Do’kon sahifasini oddiy JavaScript’da yozdim: mahsulotlar toifalar bo’yicha filtrlanadi, savat yon panelda ochiladi va brauzerda (localStorage) saqlanadi. Miqdor o’zgarsa, jami summa va bepul yetkazishgacha qolgan summa darhol yangilanadi.',
     result:
-      'Mahsulotni tanlashdan buyurtmagacha bo’lgan butun jarayon ishlaydi. Brend va mahsulotlar to’qima, to’lov demo rejimida — haqiqiy mijoz va ko’rsatkichlar yo’q.',
+      'Mahsulotni tanlashdan savatgacha bo’lgan jarayon ishlaydi. Brend va mahsulotlar to’qima, to’lov o’chirilgan — bu faqat frontend demo, server qismi yo’q.',
     cover: { alt: 'Terra & Bloom: do’konning bosh sahifasi', hue: 28, src: '/images/loyihalar/terra-bloom/muqova.webp', width: 1600, height: 900, position: '0% 0%' },
     gallery: [
       { alt: 'Terra & Bloom: mahsulotlar katalogi va filtrlar', hue: 30, src: '/images/loyihalar/terra-bloom/galereya-1.webp', width: 1600, height: 800, position: '0% 0%' },
       { alt: 'Terra & Bloom: ochiq savat va buyurtma summasi', hue: 24, src: '/images/loyihalar/terra-bloom/galereya-2.webp', width: 1600, height: 1000, position: '0% 0%' },
-      { alt: 'Terra & Bloom: admin paneldagi mahsulotlar ro’yxati', hue: 36, src: '/images/loyihalar/terra-bloom/galereya-3.webp', width: 1600, height: 1000 },
+      { alt: 'Terra & Bloom: telefondagi ko’rinish', hue: 28, src: '/images/loyihalar/terra-bloom/galereya-3.webp', width: 1600, height: 1000 },
     ],
-    links: {},
+    links: { live: '/demo/terra-bloom/index.html' },
   },
   {
     slug: 'atelier-nord',
@@ -288,7 +288,7 @@ export const projects: Project[] = [
       { alt: 'Atelier Nord: xizmatlar bo’limi', hue: 165, src: '/images/loyihalar/atelier-nord/galereya-2.webp', width: 1600, height: 1000, position: '0% 0%' },
       { alt: 'Atelier Nord: telefondagi ko’rinish', hue: 180, src: '/images/loyihalar/atelier-nord/galereya-3.webp', width: 1600, height: 1000 },
     ],
-    links: {},
+    links: { live: '/demo/atelier-nord/index.html' },
   },
   {
     slug: 'focusflow',
@@ -310,7 +310,7 @@ export const projects: Project[] = [
       { alt: 'FocusFlow: tariflar bo’limi', hue: 260, src: '/images/loyihalar/focusflow/galereya-2.webp', width: 1600, height: 1000, position: '0% 0%' },
       { alt: 'FocusFlow: telefondagi ko’rinish', hue: 265, src: '/images/loyihalar/focusflow/galereya-3.webp', width: 1600, height: 1000 },
     ],
-    links: {},
+    links: { live: '/demo/focusflow/index.html' },
   },
 ];
 
@@ -329,6 +329,13 @@ export const projectPage = {
   github: 'GitHub',
   next: 'Keyingi loyiha',
   counterSeparator: '/',
+  lightbox: {
+    label: 'Galereya rasmi',
+    open: 'Rasmni kattalashtirish',
+    close: 'Yopish',
+    prev: 'Oldingi rasm',
+    next: 'Keyingi rasm',
+  },
   notFound: {
     code: '404',
     title: 'Loyiha topilmadi',
