@@ -251,21 +251,20 @@ export const projects: Project[] = [
     title: 'Terra & Bloom',
     type: 'Onlayn do’kon · Demo',
     year: '2026',
-    role: 'Full-stack dasturchi',
-    tech: ['JavaScript', 'HTML va CSS', 'Node.js', 'Fastify', 'Prisma', 'SQLite'],
-    summary: 'Qo’lda yasalgan sham brendi uchun demo onlayn do’kon: katalog, savat, buyurtma va admin panel.',
+    role: 'Frontend dasturchi',
+    tech: ['HTML va CSS', 'JavaScript', 'localStorage', 'Responsive dizayn'],
+    summary: 'Qo’lda yasalgan sham brendi uchun demo onlayn do’kon: katalog, filtrlar va ishlaydigan savat.',
     problem:
-      'Demo vazifa: kichik brend mahsulotlarini onlayn sotishi kerak. Mahsulotlar, narxlar va qoldiqlar bitta joyda yuritilishi, buyurtmalar esa yo’qolmasligi kerak.',
+      'Demo vazifa: kichik brend mahsulotlarini onlayn ko’rsatishi kerak. Xaridor kerakli mahsulotni tez topishi, savatga qo’shishi va jami summani doim ko’rib turishi kerak.',
     solution:
-      'Do’kon sahifasini oddiy JavaScript’da yozdim: mahsulotlar API’dan yuklanadi, savat brauzerda saqlanadi. Orqa qismi — Fastify va Prisma’dagi REST API: buyurtma summasi serverda hisoblanadi, qoldiq tekshiriladi. Mahsulot va buyurtmalarni boshqarish uchun token bilan kiriladigan admin panel qo’shdim.',
+      'Do’kon sahifasini oddiy JavaScript’da yozdim: mahsulotlar toifalar bo’yicha filtrlanadi, savat yon panelda ochiladi va brauzerda (localStorage) saqlanadi. Miqdor o’zgarsa, jami summa va bepul yetkazishgacha qolgan summa darhol yangilanadi.',
     result:
-      'Mahsulotni tanlashdan buyurtmagacha bo’lgan butun jarayon ishlaydi. Brend va mahsulotlar to’qima, to’lov demo rejimida — haqiqiy mijoz va ko’rsatkichlar yo’q.',
+      'Mahsulotni tanlashdan savatgacha bo’lgan jarayon ishlaydi. Brend va mahsulotlar to’qima, to’lov o’chirilgan — bu faqat frontend demo, server qismi yo’q.',
     cover: { alt: 'Terra & Bloom: do’konning bosh sahifasi', hue: 28, src: '/images/loyihalar/terra-bloom/muqova.webp', width: 1600, height: 900, position: '0% 0%' },
     gallery: [
       { alt: 'Terra & Bloom: mahsulotlar katalogi va filtrlar', hue: 30, src: '/images/loyihalar/terra-bloom/galereya-1.webp', width: 1600, height: 800, position: '0% 0%' },
       { alt: 'Terra & Bloom: ochiq savat va buyurtma summasi', hue: 24, src: '/images/loyihalar/terra-bloom/galereya-2.webp', width: 1600, height: 1000, position: '0% 0%' },
-      { alt: 'Terra & Bloom: admin paneldagi mahsulotlar ro’yxati', hue: 36, src: '/images/loyihalar/terra-bloom/galereya-3.webp', width: 1600, height: 1000 },
-      { alt: 'Terra & Bloom: telefondagi ko’rinish', hue: 28, src: '/images/loyihalar/terra-bloom/galereya-4.webp', width: 1600, height: 1000 },
+      { alt: 'Terra & Bloom: telefondagi ko’rinish', hue: 28, src: '/images/loyihalar/terra-bloom/galereya-3.webp', width: 1600, height: 1000 },
     ],
     links: { live: '/demo/terra-bloom/index.html' },
   },
