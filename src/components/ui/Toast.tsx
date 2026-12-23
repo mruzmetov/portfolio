@@ -1,5 +1,6 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, Check } from './Icons';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 type ToastProps = { message: string | null; tone?: 'success' | 'error' };
 

@@ -1,33 +1,28 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useLayoutEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from 'react';
 
 export type Theme = 'dark' | 'light';
 
 const STORAGE_KEY = 'mr-theme';
 
-type ThemeContextValue = {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  toggleTheme: () => void;
-};
+type ThemeContextValue = { theme: Theme; toggleTheme: () => void };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-/**
- * index.html dagi inline skript qo'ygan boshlang'ich mavzuni o'qiydi.
- * Sukut — doim qorong'i: tizim mavzusi (prefers-color-scheme) hisobga olinmaydi,
- * faqat foydalanuvchining localStorage'dagi tanlovi.
+/*
+ * Mavzuning yagona manbasi — <html data-theme>. Uni React yuklanishidan oldin index.html dagi inline skript qo'yadi:
+ * sukut — yorug', qorong'i faqat foydalanuvchi o'zi tanlagan bo'lsa (localStorage). Tizim mavzusiga qaralmaydi.
  */
-function readInitialTheme(): Theme {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
+
+const getTheme = (): Theme => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+const getServerTheme = (): Theme => 'light';
 
 /**
  * Mavzuni bir zumda va izchil almashtiradi. Almashish kadrida barcha CSS o'tishlari (transition)
@@ -36,45 +31,30 @@ function readInitialTheme(): Theme {
  */
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  const changed = root.getAttribute('data-theme') !== theme;
-  if (changed) root.classList.add('theme-switching');
+  root.classList.add('theme-switching');
   root.setAttribute('data-theme', theme);
   root.style.colorScheme = theme;
   // getComputedStyle — yangi ranglarni o'tishlarsiz darhol hisoblashga majburlaydi
   const bg = getComputedStyle(root).getPropertyValue('--c-bg').trim();
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta && bg) meta.setAttribute('content', bg);
-  if (changed) {
-    void document.body.offsetHeight;
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => root.classList.remove('theme-switching'));
-    });
+  void document.body.offsetHeight;
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => root.classList.remove('theme-switching'));
+  });
+  try {
+    window.localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // localStorage yopiq bo'lsa, tanlov shu sahifa yopilguncha saqlanadi
   }
+  listeners.forEach((listener) => listener());
 }
 
+const toggleTheme = () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(readInitialTheme);
-
-  // useLayoutEffect: DOM'dagi mavzu React yangilagan elementlar (masalan, ikon, canvas) bilan bir kadrda almashadi
-  useLayoutEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
-
-  const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // localStorage yopiq bo'lsa ham mavzu React holatida saqlanadi
-    }
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  }, [theme, setTheme]);
-
-  const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme, setTheme, toggleTheme]);
-
+  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 

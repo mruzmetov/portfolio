@@ -1,13 +1,14 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, type RefObject } from 'react';
 import { contacts, nav, ui } from '../../data/content';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { EASE } from '../../lib/motion';
 import { cn } from '../../lib/utils';
 import { contactIcons } from '../ui/contactIcons';
 import { IconButton } from '../ui/IconButton';
 import { ArrowRight, ArrowUpRight, Close } from '../ui/Icons';
 import { SectionLink } from '../ui/SectionLink';
-import { OnlineStatus, TashkentClock } from '../ui/Status';
+import { AvailabilityStatus, TashkentClock } from '../ui/Status';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { Logo } from './Logo';
 
@@ -168,7 +169,7 @@ export function MobileMenu({ open, onClose, activeId, returnFocusRef }: MobileMe
             {/* 4. Holat + soat | mavzu */}
             <div className="grid shrink-0 grid-cols-2 gap-2">
               <div className="flex min-h-14 flex-col justify-center gap-1 rounded-(--r-tile) bg-surface-2 px-4 py-2">
-                <OnlineStatus />
+                <AvailabilityStatus />
                 <TashkentClock />
               </div>
               <ThemeToggle withLabel />

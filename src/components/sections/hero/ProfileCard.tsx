@@ -1,7 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { Fragment } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { contacts, hero, nav, profile, sections, ui } from '../../../data/content';
-import { EASE } from '../../../lib/motion';
 import { isExternal } from '../../../lib/utils';
 import { Avatar } from '../../ui/Avatar';
 import { BentoCard } from '../../ui/BentoCard';
@@ -11,9 +9,8 @@ import { IconButton } from '../../ui/IconButton';
 import { PillButton } from '../../ui/PillButton';
 import { RoleRotator } from '../../ui/RoleRotator';
 
-/** h1: har bir so'z alohida qatorda, niqob ichidan ko'tariladi (stagger .08s, .15s dan) */
+/** h1: har bir so'z alohida qatorda, niqob ichidan ko'tariladi (CSS .name-word, stagger .08s) */
 function KineticName() {
-  const reduce = useReducedMotion();
   const words = profile.fullName.split(' ');
 
   return (
@@ -21,14 +18,9 @@ function KineticName() {
       {words.map((word, i) => (
         <Fragment key={`${word}-${i}`}>
           <span className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
-            <motion.span
-              className="block"
-              initial={reduce ? false : { y: '105%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.15 + i * 0.08 }}
-            >
+            <span className="name-word block" style={{ '--i': i } as CSSProperties}>
               {word}
-            </motion.span>
+            </span>
           </span>
           {i < words.length - 1 && ' '}
         </Fragment>

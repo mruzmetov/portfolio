@@ -1,23 +1,30 @@
 import { MotionConfig } from 'framer-motion';
-import { lazy, Suspense } from 'react';
+import { Suspense, type ComponentType } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { ScrollManager } from './components/layout/ScrollManager';
+import { ScrollProgress } from './components/layout/ScrollProgress';
 import { SkipLink } from './components/layout/SkipLink';
+import { projectPath } from './data/content';
+import { useMarkLoaded } from './hooks/useReveal';
 import { ThemeProvider } from './hooks/useTheme';
 import { HomePage } from './pages/HomePage';
 
-// Loyiha va "topilmadi" sahifalari alohida bo'lak sifatida kerak bo'lganda yuklanadi
-const ProjectPage = lazy(() => import('./pages/ProjectPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+type AppProps = {
+  /** Brauzerda — alohida bo'lak (lazy), serverda va shu sahifaning o'zi ochilganda — tayyor komponent */
+  ProjectPage: ComponentType;
+  NotFoundPage: ComponentType;
+};
 
-export default function App() {
+export default function App({ ProjectPage, NotFoundPage }: AppProps) {
+  useMarkLoaded();
   return (
     <ThemeProvider>
       {/* reducedMotion="user": prefers-reduced-motion yoqilganda transform animatsiyalar o'chadi, fade qoladi */}
       <MotionConfig reducedMotion="user">
         <ScrollManager />
+        <ScrollProgress />
         <div className="relative flex min-h-svh flex-col overflow-x-clip">
           <SkipLink />
           <Header />
@@ -25,7 +32,7 @@ export default function App() {
             <Suspense fallback={<div className="min-h-svh" />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/loyiha/:slug" element={<ProjectPage />} />
+                <Route path={projectPath(':slug')} element={<ProjectPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { sections, skills, skillsUi } from '../../data/content';
 import { BentoCard, type CardGlow, type CardTone } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
@@ -14,13 +14,6 @@ const LOOKS: Array<{ tone: CardTone; glow?: CardGlow[] }> = [
 ];
 
 export function Skills() {
-  const reduce = useReducedMotion();
-  // Chiplar karta ko'ringanda navbat bilan chiqadi (variant kartadan meros)
-  const list = { hidden: {}, visible: { transition: reduce ? {} : { staggerChildren: 0.03, delayChildren: 0.15 } } };
-  const item = reduce
-    ? { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.2 } } }
-    : { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } };
-
   return (
     <BlockSection meta={sections.skills} intro={skillsUi.intro}>
       <BentoGrid className="bento-skills">
@@ -32,13 +25,14 @@ export function Skills() {
                 <h3 className="text-title">{group.title}</h3>
                 <Chip className="shrink-0">{`${group.items.length} ${skillsUi.countSuffix}`}</Chip>
               </div>
-              <motion.ul variants={list} className="flex flex-wrap gap-2">
-                {group.items.map((skill) => (
-                  <motion.li key={skill} variants={item}>
+              {/* Chiplar karta ochilganda navbat bilan chiqadi (index.css) */}
+              <ul className="chip-stagger flex flex-wrap gap-2">
+                {group.items.map((skill, n) => (
+                  <li key={skill} style={{ '--i': n } as CSSProperties}>
                     <Chip size="md">{skill}</Chip>
-                  </motion.li>
+                  </li>
                 ))}
-              </motion.ul>
+              </ul>
             </BentoCard>
           );
         })}

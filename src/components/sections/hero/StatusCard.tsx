@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { profile, ui } from '../../../data/content';
+import { profile } from '../../../data/content';
 import { BentoCard } from '../../ui/BentoCard';
 import { OnlineDot } from '../../ui/Status';
 
-/** Online kartasi (1×1): yashil nuqta, "Online" va qisqa izoh; hover'da pulse bir marta qayta o'ynaydi */
+/** Holat kartasi (1×1): yashil nuqta, yangi loyihalarga ochiqlik; hover'da pulse bir marta qayta o'ynaydi */
 export function StatusCard() {
   const [replay, setReplay] = useState(0);
 
@@ -18,9 +18,9 @@ export function StatusCard() {
         if (event.pointerType === 'mouse') setReplay((n) => n + 1);
       }}
     >
-      <p className="text-title flex items-center gap-2.5">
+      <p className="text-title flex items-center gap-2.5 lg:max-xl:gap-1.5 lg:max-xl:text-[16px]">
         <OnlineDot size={12} replay={replay} />
-        {ui.online}
+        {profile.statusTitle}
       </p>
       <p className="text-small text-text">{profile.statusNote}</p>
     </BentoCard>

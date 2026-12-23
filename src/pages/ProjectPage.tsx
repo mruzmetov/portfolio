@@ -1,15 +1,16 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BentoCard } from '../components/ui/BentoCard';
 import { BentoGrid } from '../components/ui/BentoGrid';
 import { Chip } from '../components/ui/Chip';
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitHub } from '../components/ui/Icons';
+import { Lightbox } from '../components/ui/Lightbox';
 import { Media } from '../components/ui/Media';
 import { PillButton } from '../components/ui/PillButton';
-import { projectPage, projects, sections, seo, ui } from '../data/content';
+import { projectPage, projectPath, projects, sections, seo, ui } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { EASE, revealItem, revealItemReduced, viewportOnce } from '../lib/motion';
-import { cn, fillTemplate, pad2 } from '../lib/utils';
+import { useReveal } from '../hooks/useReveal';
+import { cn, fillTemplate, isExternal, pad2 } from '../lib/utils';
 import { NotFoundView } from './NotFoundPage';
 
 const STORY_KEYS = ['problem', 'solution', 'result'] as const;
@@ -22,22 +23,19 @@ function ProjectDetail({ index }: { index: number }) {
   const t = projectPage;
   const sep = t.counterSeparator;
   const total = pad2(projects.length);
-  const reduce = useReducedMotion();
+  const galleryRef = useRef<HTMLUListElement>(null);
+  useReveal(galleryRef);
   const hasLinks = Boolean(project.links.live || project.links.github);
   const galleryCount = project.gallery.length;
+  const [zoomed, setZoomed] = useState<number | null>(null);
 
-  useDocumentMeta(fillTemplate(seo.titleTemplate, { title: project.title }), project.summary);
+  useDocumentMeta(fillTemplate(seo.titleTemplate, { title: project.title }), project.summary, projectPath(project.slug));
 
   return (
     <article aria-labelledby="loyiha-sarlavha" className="page-glow relative isolate pt-(--hero-top)">
       <div className="shell">
         {/* Orqaga havola va hisoblagich */}
-        <motion.div
-          className="mb-(--block-head-gap) flex items-center justify-between gap-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, ease: EASE }}
-        >
+        <div className="fade-in mb-(--block-head-gap) flex items-center justify-between gap-4">
           <Link
             to={backTo}
             className="group/row inline-flex min-h-11 items-center gap-3 rounded-full border border-border-strong py-1.5 pl-1.5 pr-5 text-[15px] font-medium text-text transition-colors hover:bg-surface-2"
@@ -50,13 +48,13 @@ function ProjectDetail({ index }: { index: number }) {
           <p className="label-mono text-muted">
             {pad2(index + 1)} {sep} {total}
           </p>
-        </motion.div>
+        </div>
 
         {/* 1-grid: sarlavha, meta, muqova, muammo / yechim / natija */}
         <BentoGrid reveal="mount" className="bento-project">
           <BentoCard area="title" size="lg" glow={[{ color: 'orange', at: 'tl' }]} className="gap-5">
             <div className="flex flex-wrap gap-2">
-              <Chip>{t.label}</Chip>
+              <Chip>{project.demo ? t.demoLabel : t.label}</Chip>
               <Chip>{project.type}</Chip>
             </div>
             <h1 id="loyiha-sarlavha" className="text-h-project">
@@ -121,39 +119,39 @@ function ProjectDetail({ index }: { index: number }) {
             </h2>
             <p className="label-mono text-muted">{pad2(galleryCount)}</p>
           </div>
-          <ul className="grid gap-(--bento-gap) md:grid-cols-2">
+          <ul ref={galleryRef} className="grid gap-(--bento-gap) md:grid-cols-2">
             {project.gallery.map((image, i) => {
               const wide = i === 0 && galleryCount % 2 === 1;
               return (
-                <motion.li
-                  key={image.alt}
-                  className={cn(wide && 'md:col-span-2')}
-                  variants={reduce ? revealItemReduced : revealItem}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={viewportOnce}
-                >
-                  <div
+                <li key={image.alt} className={wide ? 'md:col-span-2' : undefined}>
+                  <button
+                    type="button"
+                    aria-label={`${t.lightbox.open}: ${image.alt}`}
+                    disabled={!image.src}
+                    onClick={() => setZoomed(i)}
                     className={cn(
-                      'card card-media card-lg',
-                      wide ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[4/3] md:aspect-[16/10]',
+                      'gallery-btn card card-media card-lg block w-full',
+                      wide ? 'aspect-[16/9] lg:aspect-[2/1]' : 'aspect-[16/10]',
                     )}
                   >
-                    <div className="card-media-fill">
+                    <span className="card-media-fill block">
                       <Media
                         asset={image}
                         fill
+                        decorative
                         caption={`${ui.imagePlaceholder} · ${pad2(i + 1)}`}
                         sizes={wide ? '(min-width: 1440px) 1320px, 100vw' : '(min-width: 768px) 50vw, 100vw'}
                       />
-                    </div>
-                  </div>
-                </motion.li>
+                    </span>
+                  </button>
+                </li>
               );
             })}
           </ul>
         </section>
       )}
+
+      <Lightbox images={project.gallery} index={zoomed} onIndex={setZoomed} onClose={() => setZoomed(null)} />
 
       {/* 3-grid: havolalar + keyingi loyiha */}
       <div className="shell pt-(--block-space)">
@@ -165,7 +163,12 @@ function ProjectDetail({ index }: { index: number }) {
               </h2>
               <div className="mt-auto flex flex-col items-start gap-3">
                 {project.links.live && (
-                  <PillButton href={project.links.live} icon={ArrowUpRight} srHint={ui.externalHint} fullWidthMobile>
+                  <PillButton
+                    href={project.links.live}
+                    icon={ArrowUpRight}
+                    srHint={isExternal(project.links.live) ? ui.externalHint : undefined}
+                    fullWidthMobile
+                  >
                     {t.live}
                   </PillButton>
                 )}
@@ -184,7 +187,7 @@ function ProjectDetail({ index }: { index: number }) {
             </BentoCard>
           )}
 
-          <BentoCard as="nav" area="next" aria-label={t.next} to={`/loyiha/${next.slug}`} className="flex-row gap-5">
+          <BentoCard as="nav" area="next" aria-label={t.next} to={projectPath(next.slug)} className="flex-row gap-5">
             <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
               <p className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
                 <span>{t.next}</span>

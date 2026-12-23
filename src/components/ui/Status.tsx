@@ -1,5 +1,6 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ui } from '../../data/content';
+import { AnimatePresence, motion } from 'framer-motion';
+import { profile } from '../../data/content';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useTashkentTime } from '../../hooks/useTashkentTime';
 import { EASE } from '../../lib/motion';
 import { cn } from '../../lib/utils';
@@ -13,7 +14,7 @@ type OnlineDotProps = {
 };
 
 /**
- * Online-yashil nuqta. Pulse halqasi (scale 1 → 2.6, opacity .5 → 0) mount paytida 2 marta o'ynaydi,
+ * Yashil holat nuqtasi. Pulse halqasi (scale 1 → 2.6, opacity .5 → 0) mount paytida 2 marta o'ynaydi,
  * keyin statik qoladi (WCAG 2.2.2: 5 soniyadan kam). reduced-motion'da halqa yo'q.
  */
 export function OnlineDot({ className, size = 10, replay = 0 }: OnlineDotProps) {
@@ -33,12 +34,12 @@ export function OnlineDot({ className, size = 10, replay = 0 }: OnlineDotProps) 
   );
 }
 
-/** "Online" holati: nuqta + matn */
-export function OnlineStatus({ className }: { className?: string }) {
+/** Loyihalarga ochiqlik holati: nuqta + matn */
+export function AvailabilityStatus({ className }: { className?: string }) {
   return (
     <span className={cn('label-mono inline-flex items-center gap-2 text-text', className)}>
       <OnlineDot />
-      <span>{ui.online}</span>
+      <span>{profile.statusShort}</span>
     </span>
   );
 }

@@ -120,8 +120,8 @@ export function Contact() {
 
         <BentoCard area="soc" className="gap-4">
           <p className="label-mono text-muted">{contact.socialsLabel}</p>
-          {/* 4 ta tarmoq: lg dan kichikda ro’yxat, lg+ da 2×2 (768 da karta yarim kenglikda) */}
-          <ul className="grid gap-2 lg:grid-cols-2">
+          {/* lg dan kichikda ro'yxat, lg+ da to'liq kenglikdagi kartada 3 ustun */}
+          <ul className="grid gap-2 lg:grid-cols-3">
             {socials.map((link) => {
               const Icon = contactIcons[link.id];
               return (

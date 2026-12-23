@@ -1,57 +1,57 @@
-import { defineConfig, type Plugin } from 'vite';
-import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { seo } from './src/data/content.ts';
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
 
-const escapeHtml = (value: string) =>
-  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/**
- * index.html dagi `%SEO_*%` belgilarini src/data/content.ts dagi `seo` qiymatlari bilan almashtiradi.
- * Shunda SEO matnlari ham yagona manbada (content.ts) turadi.
- */
-function htmlSeo(): Plugin {
-  const values: Record<string, string> = {
-    SEO_LANG: seo.lang,
-    SEO_TITLE: seo.title,
-    SEO_DESCRIPTION: seo.description,
-    SEO_OG_TITLE: seo.ogTitle,
-    SEO_OG_DESCRIPTION: seo.ogDescription,
-    SEO_OG_LOCALE: seo.ogLocale,
-    SEO_OG_TYPE: seo.ogType,
-    SEO_SITE_NAME: seo.siteName,
-    SEO_NOSCRIPT: seo.noscript,
-  };
-
+/** Inglizcha build (`--mode en`): `src/data/content.ts` o'rniga `content.en.ts` olinadi */
+function contentLanguage(lang: string): Plugin {
   return {
-    name: 'html-seo-from-content',
+    name: 'content-language',
+    enforce: 'pre',
+    async resolveId(source, importer, options) {
+      if (lang !== 'en' || !source.endsWith('data/content')) return null;
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+      return resolved?.id.endsWith('content.ts') ? resolved.id.replace(/content\.ts$/, 'content.en.ts') : null;
+    },
+  };
+}
+
+/** index.html: til va (faqat dev'da) bosh sahifa teglari. Build'da teglarni har sahifa uchun scripts/build.mjs qo'yadi. */
+function htmlShell(lang: string): Plugin {
+  return {
+    name: 'html-shell',
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
-        return html.replace(/%(SEO_[A-Z_]+)%/g, (match, key: string) =>
-          key in values ? escapeHtml(values[key]) : match,
-        );
+      async handler(html, { server }) {
+        const withLang = html.replace('%LANG%', lang);
+        if (!server) return withLang;
+        const { headTags } = await server.ssrLoadModule('/src/seo.ts');
+        return withLang.replace('<!--seo-->', () => headTags({ kind: 'home' }));
       },
     },
   };
 }
 
-export default defineConfig({
-  plugins: [htmlSeo(), react(), tailwindcss()],
-  build: {
-    rolldownOptions: {
-      output: {
-        // Kutubxonalar alohida bo'laklarda: brauzer keshida uzoqroq saqlanadi, sayt kodi yengil qoladi
-        codeSplitting: {
-          groups: [
-            {
-              name: 'react',
-              test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/,
+export default defineConfig(({ mode, isSsrBuild }) => {
+  const lang = mode === 'en' ? 'en' : 'uz';
+  return {
+    plugins: [contentLanguage(lang), htmlShell(lang), react(), tailwindcss()],
+    build: {
+      rolldownOptions: isSsrBuild
+        ? {}
+        : {
+            output: {
+              // Kutubxonalar alohida bo'laklarda: brauzer keshida uzoqroq saqlanadi va ikkala tilga umumiy
+              codeSplitting: {
+                groups: [
+                  {
+                    name: 'react',
+                    test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/,
+                  },
+                  { name: 'motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
+                ],
+              },
             },
-            { name: 'motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
-          ],
-        },
-      },
+          },
     },
-  },
+  };
 });

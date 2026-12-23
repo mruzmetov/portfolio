@@ -1,9 +1,9 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { Link, type To } from 'react-router-dom';
 import { DESKTOP_FINE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { cn } from '../../lib/utils';
-import { useRevealProps } from './BentoGrid';
 
 export type CardTone = 'default' | 'glass' | 'accent' | 'gradient' | 'media';
 
@@ -113,7 +113,7 @@ type BentoCardProps = {
 
 /**
  * Bento karta primitivi. Statik kartada element o'zi karta; interaktiv kartada (to/href)
- * tashqi o'ram grid elementi bo'ladi (reveal va tilt), ichidagi havola esa karta (hover, focus, spotlight).
+ * tashqi o'ram grid elementi bo'ladi (reveal — useReveal, tilt — shu yerda), ichidagi havola esa karta (hover, focus, spotlight).
  * Karta overflow olmaydi — ichki focus halqalari kesilmaydi.
  */
 export function BentoCard({
@@ -132,7 +132,6 @@ export function BentoCard({
   tilt = false,
   ...rest
 }: BentoCardProps) {
-  const reveal = useRevealProps();
   const tiltProps = useTilt(tilt);
   const Wrapper = motion[as];
   const interactive = to !== undefined || href !== undefined;
@@ -152,7 +151,7 @@ export function BentoCard({
 
   if (!interactive) {
     return (
-      <Wrapper data-bento-card="" className={cardClass} style={{ gridArea: area, ...style }} {...reveal} {...rest}>
+      <Wrapper data-bento-card="" className={cardClass} style={{ gridArea: area, ...style }} {...rest}>
         {glowLayer}
         {children}
       </Wrapper>
@@ -171,7 +170,6 @@ export function BentoCard({
     <Wrapper
       className={cn('flex min-w-0 flex-col', wrapperClassName)}
       style={{ gridArea: area, ...tiltProps.style }}
-      {...reveal}
       {...tiltProps.handlers}
       {...rest}
     >

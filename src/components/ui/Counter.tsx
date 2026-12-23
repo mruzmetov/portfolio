@@ -1,5 +1,6 @@
-import { animate, useReducedMotion } from 'framer-motion';
+import { animate } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { EASE_COUNT } from '../../lib/motion';
 
 type CounterProps = {
@@ -10,17 +11,16 @@ type CounterProps = {
   className?: string;
 };
 
-/** 0 → qiymat (1.4s); reduced-motion'da darhol yakuniy qiymat. Suffiks gradient matnda. */
+/** 0 → qiymat (1.4s); tayyor HTML'da va reduced-motion'da — yakuniy qiymat. Suffiks gradient matnda. */
 export function Counter({ value, suffix = '', start, className }: CounterProps) {
   const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(reduce ? value : 0);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
-    if (reduce) {
+    if (reduce || !start) {
       setDisplay(value);
       return;
     }
-    if (!start) return;
     const controls = animate(0, value, {
       duration: 1.4,
       ease: EASE_COUNT,

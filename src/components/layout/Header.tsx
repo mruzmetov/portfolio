@@ -8,6 +8,7 @@ import { useScrolled } from '../../hooks/useScrolled';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { cn } from '../../lib/utils';
 import { IconButton } from '../ui/IconButton';
+import { LanguageLink } from '../ui/LanguageLink';
 import { PillButton } from '../ui/PillButton';
 import { SectionLink } from '../ui/SectionLink';
 import { ThemeToggle } from '../ui/ThemeToggle';
@@ -18,6 +19,7 @@ import { MobileMenu } from './MobileMenu';
 const SECTION_IDS = [
   sections.hero.id,
   sections.projects.id,
+  sections.services.id,
   sections.about.id,
   sections.skills.id,
   sections.experience.id,
@@ -76,7 +78,7 @@ export function Header() {
                       sectionId={item.id}
                       aria-current={isActive ? 'location' : undefined}
                       className={cn(
-                        'relative inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-text transition-colors',
+                        'relative inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm xl:px-3.5 font-medium text-text transition-colors',
                         !isActive && 'hover:bg-surface-2/60',
                       )}
                     >
@@ -89,6 +91,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center justify-end gap-2">
+            <LanguageLink />
             <ThemeToggle />
             <div className="hidden lg:flex">
               <PillButton to={{ pathname: '/', hash: `#${nav.ctaTarget}` }} size="sm">

@@ -1,6 +1,7 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { faq, faqUi, nav, sections } from '../../data/content';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { EASE } from '../../lib/motion';
 import { cn } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';

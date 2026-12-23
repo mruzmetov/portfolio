@@ -1,4 +1,4 @@
-import { about, hero, now, sections, ui } from '../../data/content';
+import { about, hero, now, profile, sections } from '../../data/content';
 import { joinTitle } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
@@ -23,14 +23,14 @@ export function About() {
           <ul aria-label={hero.factsLabel} className="flex flex-wrap gap-2">
             {hero.facts.map((fact) => (
               <li key={fact} className="chip chip-md">
-                {fact === ui.online ? (
-                  <OnlineDot />
-                ) : (
-                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-muted" />
-                )}
+                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-muted" />
                 {fact}
               </li>
             ))}
+            <li className="chip chip-md">
+              <OnlineDot />
+              {profile.status}
+            </li>
           </ul>
         </BentoCard>
 

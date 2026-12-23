@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useCallback, useState, type CSSProperties } from 'react';
 import type { ImageAsset } from '../../data/content';
 import { ui } from '../../data/content';
 import { cn } from '../../lib/utils';
@@ -22,9 +22,16 @@ type MediaProps = {
   objectPosition?: string;
 };
 
+/** muqova.webp (1600) + widths [480, 800] → "muqova-480.webp 480w, muqova-800.webp 800w, muqova.webp 1600w" */
+function srcSet({ src, width, widths }: ImageAsset): string | undefined {
+  if (!src || !width || !widths) return undefined;
+  return [...widths.map((w) => `${src.replace(/\.(\w+)$/, `-${w}.$1`)} ${w}w`), `${src} ${width}w`].join(', ');
+}
+
 /**
  * Rasm yoki neytral gradient placeholder. Joy aspect-ratio yoki grid bilan oldindan band qilinadi (CLS yo'q).
- * Hover'dagi kattalashishni karta boshqaradi (`.media-zoom`).
+ * Rasm yuklanguncha loyiha tusidagi gradient ko'rinadi, yuklangach rasm xiralikdan ochiladi (`.media-img`).
+ * Hover'dagi kattalashish va yaltirashni karta boshqaradi (`.media-zoom`, `.media-shine`).
  */
 export function Media({
   asset,
@@ -38,6 +45,16 @@ export function Media({
   objectPosition = '50% 30%',
 }: MediaProps) {
   const label = caption ?? ui.imagePlaceholder;
+  // undefined — tayyor HTML (rasm oddiy holda ko'rinadi), false — yuklanmoqda (shaffof), true — ochilgan
+  const [loaded, setLoaded] = useState<boolean>();
+
+  // Yashirish faqat brauzerda, hali yuklanmagan rasm uchun; birinchi ekrandagi rasm kutdirmaydi
+  const imgRef = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (img) setLoaded(priority || (img.complete && img.naturalWidth > 0));
+    },
+    [priority],
+  );
 
   return (
     <div
@@ -46,18 +63,26 @@ export function Media({
     >
       <div className="media-zoom h-full w-full">
         {asset.src ? (
-          <img
-            src={asset.src}
-            alt={decorative ? '' : asset.alt}
-            width={asset.width}
-            height={asset.height}
-            sizes={sizes}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            fetchPriority={priority ? 'high' : 'auto'}
-            className="h-full w-full object-cover"
-            style={{ objectPosition: asset.position ?? objectPosition }}
-          />
+          <>
+            <div aria-hidden="true" className="ph absolute inset-0" style={{ '--h': asset.hue } as CSSProperties} />
+            <img
+              ref={imgRef}
+              src={asset.src}
+              srcSet={srcSet(asset)}
+              alt={decorative ? '' : asset.alt}
+              width={asset.width}
+              height={asset.height}
+              sizes={asset.widths ? sizes : undefined}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={priority ? 'high' : 'auto'}
+              onLoad={() => setLoaded(true)}
+              onError={() => setLoaded(true)}
+              data-loaded={loaded}
+              className="media-img relative h-full w-full object-cover"
+              style={{ objectPosition: asset.position ?? objectPosition }}
+            />
+          </>
         ) : (
           <div
             className="ph h-full w-full"
@@ -67,8 +92,10 @@ export function Media({
         )}
       </div>
 
+      {asset.src && <span aria-hidden="true" className="media-shine" />}
+
       {!asset.src && (
-        // TODO: o'zgartiring — haqiqiy rasm qo'shilganda (asset.src) bu belgi avtomatik yo'qoladi
+        // Haqiqiy rasm qo'shilganda (asset.src) bu belgi avtomatik yo'qoladi
         <GlassChip className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate">
           <span aria-hidden="true">{label}</span>
         </GlassChip>

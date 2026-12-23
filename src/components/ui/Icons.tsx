@@ -154,6 +154,27 @@ export const LinkedIn = (p: IconProps) => (
 );
 
 /** Server (tizim administratori, hosting) */
+export const Browser = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="3" y="4" width="18" height="16" rx="3" />
+    <path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01" />
+  </Svg>
+);
+
+export const Code = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
+  </Svg>
+);
+
+export const Bot = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="4" y="8" width="16" height="11" rx="3" />
+    <path d="M12 8V4.5M9 13v1.5M15 13v1.5M2 12.5v3M22 12.5v3" />
+    <circle cx="12" cy="3.5" r="1" />
+  </Svg>
+);
+
 export const Server = (p: IconProps) => (
   <Svg {...p}>
     <rect x="3.5" y="4" width="17" height="7" rx="2" />

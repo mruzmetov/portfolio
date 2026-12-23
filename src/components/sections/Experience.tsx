@@ -1,15 +1,9 @@
-import {
-  motion,
-  useInView,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  type MotionValue,
-} from 'framer-motion';
+import { motion, useInView, useMotionValueEvent, useScroll, type MotionValue } from 'framer-motion';
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { experience, experienceUi, processSteps, processUi, sections } from '../../data/content';
-import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
-import { EASE, viewportOnce } from '../../lib/motion';
+import { experience, experienceUi, processSteps, processUi, sections, ui } from '../../data/content';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useReveal } from '../../hooks/useReveal';
+import { EASE } from '../../lib/motion';
 import { cn, joinTitle } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
@@ -109,8 +103,8 @@ function useReachedCount(progress: MotionValue<number>, fractions: number[] | un
 function Timeline() {
   const listRef = useRef<HTMLOListElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const reduce = useReducedMotion() ?? false;
-  const isMobile = useMediaQuery(MOBILE_QUERY);
+  const reduce = useReducedMotion();
+  useReveal(listRef, '[data-timeline-card]');
   const inView = useInView(listRef, { once: true, amount: 0.2 });
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 55%'] });
   const geometry = useTimelineGeometry(listRef, nodeRefs);
@@ -139,11 +133,10 @@ function Timeline() {
       )}
 
       {experience.map((item, i) => {
-        // Birinchi element — joriy ish ("… — hozir")
+        // Birinchi element — joriy ish
         const current = i === 0;
         const cardLeft = i % 2 === 0;
         const isReached = i < reached;
-        const from = isMobile ? { opacity: 0, y: 16 } : { opacity: 0, x: cardLeft ? -16 : 16 };
 
         return (
           <li
@@ -168,23 +161,28 @@ function Timeline() {
               <PeriodChip period={item.period} current={current} />
             </div>
 
-            <motion.div
+            <div
+              data-timeline-card=""
               className={cn(
                 'glass-2 col-start-2 row-start-1 flex flex-col rounded-(--r-tile) p-5',
                 cardLeft ? 'md:col-start-1' : 'md:col-start-3',
               )}
-              initial={from}
-              whileInView={{ opacity: 1, x: 0, y: 0 }}
-              viewport={viewportOnce}
-              transition={{ duration: 0.6, ease: EASE }}
             >
               <PeriodChip period={item.period} current={current} className="mb-3 self-start md:hidden" />
               <h3 className="text-title">{item.role}</h3>
               <p className="text-small mt-1 text-muted">
-                {item.company} <span aria-hidden="true">·</span> {item.place}
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="font-medium text-text underline underline-offset-4">
+                    {item.company}
+                    <span className="sr-only"> {ui.externalHint}</span>
+                  </a>
+                ) : (
+                  item.company
+                )}{' '}
+                <span aria-hidden="true">·</span> {item.place}
               </p>
-              <p className="text-small mt-3 line-clamp-3 text-text">{item.description}</p>
-            </motion.div>
+              <p className="text-small mt-3 text-text">{item.description}</p>
+            </div>
           </li>
         );
       })}

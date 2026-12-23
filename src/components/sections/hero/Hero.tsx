@@ -25,7 +25,7 @@ export function Hero() {
     >
       <ConstellationCanvas />
       <div className="shell">
-        <BentoGrid reveal="mount" delayChildren={0.1} className="bento-hero">
+        <BentoGrid reveal="mount" className="bento-hero">
           <ProfileCard />
           <PhotoCard />
           <ClockCard />

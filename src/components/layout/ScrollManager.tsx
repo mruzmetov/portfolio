@@ -51,12 +51,18 @@ export function ScrollManager() {
     const hasNavigated = navigated.current;
     const id = decodeURIComponent(location.hash.replace(/^#/, ''));
 
+    // Birinchi ochilish: sahifa tayyor HTML, foydalanuvchi allaqachon scroll qilgan bo'lishi mumkin — faqat #bo'limga o'tamiz
+    if (!hasNavigated) {
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      return;
+    }
+
     return whenScrollUnlocked(() => {
       if (navType === 'POP') {
         const saved = positions.current.get(location.key);
         if (saved !== undefined) {
           window.scrollTo({ top: saved, behavior: 'instant' });
-          if (hasNavigated && !samePage) focusMain();
+          if (!samePage) focusMain();
           return;
         }
       }
@@ -74,7 +80,7 @@ export function ScrollManager() {
       // Masalan, bosh sahifada logotip bosilganda — yuqoriga silliq; boshqa sahifadan kelganda — darhol
       const smoothTop = samePage && navType !== 'POP' && !prefersReducedMotion();
       window.scrollTo({ top: 0, behavior: smoothTop ? 'smooth' : 'instant' });
-      if (hasNavigated && (navType !== 'POP' || !samePage)) focusMain();
+      if (navType !== 'POP' || !samePage) focusMain();
     });
   }, [location.pathname, location.hash, location.key, navType]);
 

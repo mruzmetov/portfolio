@@ -1,10 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import type { To } from 'react-router-dom';
 import { BentoCard } from '../components/ui/BentoCard';
 import { PillButton } from '../components/ui/PillButton';
 import { notFoundPage, seo } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { revealItem, revealItemReduced } from '../lib/motion';
 import { fillTemplate } from '../lib/utils';
 
 type NotFoundViewProps = { code: string; title: string; text: string; cta: string; to: To };
@@ -12,20 +10,14 @@ type NotFoundViewProps = { code: string; title: string; text: string; cta: strin
 /** Umumiy "topilmadi" ko'rinishi (noma'lum sahifa va noma'lum loyiha uchun): markazda bitta karta */
 export function NotFoundView({ code, title, text, cta, to }: NotFoundViewProps) {
   useDocumentMeta(fillTemplate(seo.titleTemplate, { title }));
-  const reduce = useReducedMotion();
 
   return (
     <section
       aria-labelledby="topilmadi-sarlavha"
       className="page-glow relative isolate flex min-h-[80svh] items-center pb-(--block-space) pt-(--hero-top)"
     >
-      <div className="shell flex justify-center">
-        <motion.div
-          className="w-full max-w-[720px]"
-          variants={reduce ? revealItemReduced : revealItem}
-          initial="hidden"
-          animate="visible"
-        >
+      <div className="shell bento-mount flex justify-center">
+        <div className="w-full max-w-[720px]">
           <BentoCard
             size="lg"
             glow={[
@@ -47,7 +39,7 @@ export function NotFoundView({ code, title, text, cta, to }: NotFoundViewProps) 
               </PillButton>
             </div>
           </BentoCard>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

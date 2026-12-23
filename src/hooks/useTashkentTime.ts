@@ -52,8 +52,10 @@ function subscribe(listener: () => void) {
 }
 
 const getSnapshot = () => current;
+/** Tayyor HTML'da soat noma'lum: brauzer ulangach haqiqiy vaqt chiqadi */
+const getServerSnapshot = () => '--:--:--';
 
 /** Asia/Tashkent vaqt zonasidagi joriy vaqt ("14:32:07"), har soniyada yangilanadi. */
 export function useTashkentTime(): string {
-  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

@@ -1,10 +1,13 @@
 /* Klasslar faqat src/ dan olinadi (_v1-zaxira va design/ skanerlanmaydi) */
 @import "tailwindcss" source(".");
+/* Shriftlar sayt bilan birga beriladi (Google Fonts'ga so'rov ketmaydi) */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 /* ===========================================================================
    Dizayn tokenlari (design/spec.md v2, 1-bo'lim).
    data-theme index.html dagi inline skript orqali React yuklanishidan oldin qo'yiladi.
-   Sukut — qorong'i; tizim mavzusiga qaralmaydi.
+   Sukut — yorug' (index.html); tizim mavzusiga qaralmaydi. Umumiy tokenlar :root (qorong'i) blokida.
    =========================================================================== */
 :root,
 [data-theme="dark"] {
@@ -226,8 +229,8 @@
 }
 
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --breakpoint-hd: 90rem;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -498,6 +501,18 @@
   }
 }
 
+@utility bento-services {
+  grid-template-areas: "web web" "api api" "bot bot" "server server";
+
+  @media (width >= 48rem) {
+    grid-template-areas: "web web api api" "bot bot server server";
+  }
+
+  @media (width >= 64rem) {
+    grid-template-areas: "web web web api api api" "bot bot bot server server server";
+  }
+}
+
 @utility bento-about {
   grid-template-areas: "bio bio" "now now";
 
@@ -557,7 +572,7 @@
     grid-template-areas:
       "head head head form form form"
       "email email email form form form"
-      "soc soc soc form form form";
+      "soc soc soc soc soc soc";
   }
 }
 
@@ -981,6 +996,7 @@
   .pill-sm {
     min-height: 44px;
     padding-left: 18px;
+    white-space: nowrap;
   }
 
   .pill-primary {
@@ -1496,10 +1512,216 @@
   }
 }
 
+/* ===========================================================================
+   Ochilish animatsiyalari
+   - .bento-mount, .fade-in, .name-word — sahifa ochilganda (faqat CSS, JavaScript'ni kutmaydi);
+   - [data-reveal] — scroll qilinganda, src/hooks/useReveal.ts qo'yadi. Usiz element oddiy holda ko'rinadi.
+   =========================================================================== */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.98;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes name-up {
+  from {
+    translate: 0 105%;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.4s var(--ease-out-expo) backwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bento-mount > * {
+    animation: card-in 0.6s var(--ease-out-expo) calc(0.1s + var(--n, 0) * 0.06s) backwards;
+  }
+
+  .bento-mount > :nth-child(2) { --n: 1; }
+  .bento-mount > :nth-child(3) { --n: 2; }
+  .bento-mount > :nth-child(4) { --n: 3; }
+  .bento-mount > :nth-child(5) { --n: 4; }
+  .bento-mount > :nth-child(n + 6) { --n: 5; }
+
+  .name-word {
+    animation: name-up 0.8s var(--ease-out-expo) calc(0.15s + var(--i, 0) * 0.08s) backwards;
+  }
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  translate: 0 16px;
+  scale: 0.98;
+}
+
+[data-reveal="in"] {
+  transition:
+    opacity 0.6s var(--ease-out-expo) var(--reveal-delay, 0s),
+    translate 0.6s var(--ease-out-expo) var(--reveal-delay, 0s),
+    scale 0.6s var(--ease-out-expo) var(--reveal-delay, 0s);
+}
+
+[data-reveal="pending"] .chip-stagger > li {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+[data-reveal="in"] .chip-stagger > li {
+  transition:
+    opacity 0.4s,
+    translate 0.4s;
+  transition-delay: calc(0.15s + var(--i, 0) * 0.03s);
+}
+
+@media print {
+  [data-reveal="pending"],
+  [data-reveal="pending"] .chip-stagger > li {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+
 /* Mavzu almashayotgan kadrda barcha o'tishlar o'chiriladi (src/hooks/useTheme.tsx) */
 .theme-switching,
 .theme-switching *,
 .theme-switching *::before,
 .theme-switching *::after {
   transition: none !important;
+}
+
+/* ===========================================================================
+   Rasm effektlari: yuklanishda ochilish, hover'da yaltirash, galereya, lightbox,
+   scroll chizig'i
+   =========================================================================== */
+.media-img {
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    filter 0.9s var(--ease-out-expo),
+    scale 1.1s var(--ease-out-expo);
+}
+
+.media-img[data-loaded="false"] {
+  opacity: 0;
+  filter: blur(18px);
+  scale: 1.06;
+}
+
+.media-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.2) 50%, transparent 62%);
+  translate: -110% 0;
+}
+
+.gallery-btn {
+  cursor: zoom-in;
+  text-align: start;
+}
+
+.gallery-btn:disabled {
+  cursor: default;
+}
+
+.gallery-btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-link:hover .media-shine,
+  .gallery-btn:hover .media-shine {
+    translate: 110% 0;
+    transition: translate 0.9s var(--ease-out-expo);
+  }
+
+  .gallery-btn:hover .media-zoom {
+    scale: 1.04;
+  }
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  background: var(--grad-accent);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 16px;
+  background: rgb(8 8 12 / 0.88);
+  backdrop-filter: blur(14px);
+  color: #f4f2f8;
+  cursor: zoom-out;
+}
+
+.lightbox-bar,
+.lightbox-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: default;
+}
+
+.lightbox-nav {
+  justify-content: center;
+}
+
+.lightbox-figure {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  cursor: default;
+}
+
+.lightbox-img {
+  max-width: min(100%, 1400px);
+  max-height: 100%;
+  min-height: 0;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-img,
+  .media-img[data-loaded="false"] {
+    filter: none;
+    scale: none;
+    transition: opacity 0.2s;
+  }
+
+  .media-shine,
+  .scroll-progress {
+    display: none;
+  }
+
+  .gallery-btn:hover .media-zoom {
+    scale: none;
+  }
 }
