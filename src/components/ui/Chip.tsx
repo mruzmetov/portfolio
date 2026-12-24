@@ -14,11 +14,11 @@ export function Chip({ children, size = 'sm', className, as: Tag = 'span' }: Chi
   return <Tag className={cn('chip', size === 'md' && 'chip-md', className)}>{children}</Tag>;
 }
 
-/** Eyebrow chip: mono yorliq (muted) va 6px gradient nuqta */
+/** Eyebrow chip: mono yorliq (muted) va 6px urg'u nuqtasi */
 export function EyebrowChip({ children, className, as: Tag = 'p' }: Omit<ChipProps, 'size'>) {
   return (
     <Tag className={cn('chip chip-eyebrow', className)}>
-      <span aria-hidden="true" className="grad-dot" />
+      <span aria-hidden="true" className="accent-dot" />
       {children}
     </Tag>
   );

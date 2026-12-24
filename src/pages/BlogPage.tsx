@@ -15,7 +15,7 @@ export default function BlogPage() {
   useDocumentMeta(fillTemplate(seo.titleTemplate, { title: joinTitle(blog.title) }), blog.description, BLOG_PATH);
 
   return (
-    <section aria-labelledby="blog-sarlavha" className="page-glow relative isolate pt-(--hero-top)">
+    <section aria-labelledby="blog-sarlavha" className="relative isolate pt-(--hero-top)">
       <div className="shell">
         <BlockHeader as="h1" meta={blog} titleId="blog-sarlavha" />
         <ul ref={listRef} className="bento-mount grid gap-(--bento-gap) md:grid-cols-2">
@@ -26,7 +26,6 @@ export default function BlogPage() {
               views={views}
               // Maqolalar soni toq bo'lsa, eng yangisi butun qatorni egallaydi
               lead={i === 0 && posts.length % 2 === 1}
-              glow={i % 2 ? 'violet' : 'orange'}
             />
           ))}
         </ul>

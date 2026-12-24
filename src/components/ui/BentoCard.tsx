@@ -5,41 +5,14 @@ import { DESKTOP_FINE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { cn } from '../../lib/utils';
 
-export type CardTone = 'default' | 'glass' | 'accent' | 'gradient' | 'media';
-
-/** Burchak nuri: rang tokeni va burchak */
-export type CardGlow = {
-  color: 'orange' | 'violet' | 'pink' | 'orange-soft' | 'violet-soft' | 'online';
-  at: 'tl' | 'tr' | 'bl' | 'br';
-};
-
-const GLOW_COLOR: Record<CardGlow['color'], string> = {
-  orange: 'var(--tint-1)',
-  violet: 'var(--tint-2)',
-  pink: 'var(--tint-3)',
-  'orange-soft': 'var(--tint-1-soft)',
-  'violet-soft': 'var(--tint-2-soft)',
-  online: 'var(--tint-online)',
-};
-
-const GLOW_AT: Record<CardGlow['at'], string> = {
-  tl: '0% 0%',
-  tr: '100% 0%',
-  bl: '0% 100%',
-  br: '100% 100%',
-};
-
-function glowBackground(glows: CardGlow[]): string {
-  return glows
-    .map((g) => `radial-gradient(75% 85% at ${GLOW_AT[g.at]}, ${GLOW_COLOR[g.color]}, transparent 70%)`)
-    .join(', ');
-}
+/** `accent` — urg'u rangidagi chegara, `fill` — urg'u rangidagi fon */
+export type CardTone = 'default' | 'glass' | 'accent' | 'fill' | 'media';
 
 const TONE_CLASS: Record<CardTone, string> = {
   default: '',
   glass: 'card-glass',
   accent: 'card-accent',
-  gradient: 'card-gradient',
+  fill: 'card-fill',
   media: 'card-media',
 };
 
@@ -92,7 +65,6 @@ type BentoCardProps = {
   /** `lg` — katta radius (profil, foto, tanlangan loyiha, forma, footer va h.k.) */
   size?: 'default' | 'lg';
   pad?: keyof typeof PAD_CLASS;
-  glow?: CardGlow[];
   /** Karta elementining o'ziga (interaktivda — havolaga) */
   className?: string;
   /** Faqat interaktiv kartada: tashqi o'ram (grid elementi) uchun */
@@ -123,7 +95,6 @@ export function BentoCard({
   as = 'div',
   size = 'default',
   pad = 'default',
-  glow,
   className,
   wrapperClassName,
   style,
@@ -145,14 +116,9 @@ export function BentoCard({
     className,
   );
 
-  const glowLayer = glow?.length ? (
-    <span aria-hidden="true" className="card-glow" style={{ backgroundImage: glowBackground(glow) }} />
-  ) : null;
-
   if (!interactive) {
     return (
       <Wrapper data-bento-card="" className={cardClass} style={{ gridArea: area, ...style }} {...rest}>
-        {glowLayer}
         {children}
       </Wrapper>
     );
@@ -160,8 +126,7 @@ export function BentoCard({
 
   const inner = (
     <>
-      {tone !== 'gradient' && <span aria-hidden="true" className="card-ring" />}
-      {glowLayer}
+      {tone !== 'fill' && <span aria-hidden="true" className="card-ring" />}
       {children}
     </>
   );

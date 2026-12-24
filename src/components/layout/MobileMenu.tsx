@@ -149,11 +149,7 @@ export function MobileMenu({ open, onClose, activeId, returnFocusRef }: MobileMe
                         )}
                       >
                         {isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-3 left-0 w-[3px] rounded-full"
-                            style={{ backgroundImage: 'var(--grad-accent-y)' }}
-                          />
+                          <span aria-hidden="true" className="absolute inset-y-3 left-0 w-[3px] rounded-full bg-accent" />
                         )}
                         <span className="min-w-0">{item.label}</span>
                         <ArrowRight size={20} className="nudge nudge-x shrink-0 text-muted" />

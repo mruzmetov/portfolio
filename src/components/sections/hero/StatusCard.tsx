@@ -12,7 +12,6 @@ export function StatusCard() {
       area="status"
       tone="glass"
       pad="sm"
-      glow={[{ color: 'online', at: 'tl' }]}
       className="min-h-[140px] justify-between gap-4"
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') setReplay((n) => n + 1);

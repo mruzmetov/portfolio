@@ -9,7 +9,7 @@ import { OnlineDot } from '../ui/Status';
 
 const NOW_ICONS: Record<(typeof now)[number]['id'], { Icon: IconType; className: string }> = {
   building: { Icon: Hammer, className: 'text-accent-ink' },
-  freelance: { Icon: Briefcase, className: 'text-accent-2-ink' },
+  freelance: { Icon: Briefcase, className: 'text-accent-ink' },
   servers: { Icon: Server, className: 'text-text' },
 };
 
@@ -18,7 +18,7 @@ export function About() {
   return (
     <BlockSection meta={sections.about}>
       <BentoGrid className="bento-about">
-        <BentoCard area="bio" tone="accent" glow={[{ color: 'orange', at: 'tr' }]} className="justify-between gap-8">
+        <BentoCard area="bio" tone="accent" className="justify-between gap-8">
           <p className="text-body-lg text-text">{about.bio}</p>
           <ul aria-label={hero.factsLabel} className="flex flex-wrap gap-2">
             {hero.facts.map((fact) => (

@@ -11,7 +11,7 @@ import { StatsCard } from './StatsCard';
 import { StatusCard } from './StatusCard';
 
 /**
- * Birinchi ekran bentosi (8 karta). Orqada: atrof nuri (section::before) va constellation canvas.
+ * Birinchi ekran bentosi (8 karta). Orqada: constellation canvas.
  * DOM tartibi: intro, photo, clock, status, stats, project, stack, cta (= mobil vizual tartib).
  */
 export function Hero() {
@@ -21,7 +21,7 @@ export function Hero() {
       aria-labelledby="bosh-sarlavha"
       tabIndex={-1}
       data-focus-target
-      className="page-glow relative isolate pt-(--hero-top)"
+      className="relative isolate pt-(--hero-top)"
     >
       <ConstellationCanvas />
       <div className="shell">

@@ -11,13 +11,12 @@ type PostCardProps = {
   views: Record<string, number> | null;
   /** Butun qatorni egallaydi: ≥768 da rasm chapda, matn o'ngda */
   lead?: boolean;
-  glow?: 'orange' | 'violet';
   /** Sarlavha darajasi: ro'yxatda h2, maqola ostidagi "Boshqa maqolalar" da h3 */
   heading?: 'h2' | 'h3';
 };
 
 /** Maqola kartasi: rasm, yo'nalish, sarlavha, muallif, qisqa matn, sana va ko'rishlar soni */
-export function PostCard({ post, views, lead = false, glow = 'orange', heading: Heading = 'h2' }: PostCardProps) {
+export function PostCard({ post, views, lead = false, heading: Heading = 'h2' }: PostCardProps) {
   const cover = postCover(post);
   const row = lead && cover;
 
@@ -27,7 +26,6 @@ export function PostCard({ post, views, lead = false, glow = 'orange', heading: 
       to={postPath(post.slug)}
       size="lg"
       pad={cover ? 'inset' : 'default'}
-      glow={[{ color: glow, at: 'br' }]}
       wrapperClassName={lead ? 'md:col-span-2' : undefined}
       className={row ? 'md:flex-row' : undefined}
     >
@@ -44,13 +42,13 @@ export function PostCard({ post, views, lead = false, glow = 'orange', heading: 
         </div>
       )}
       <div className={cn('flex flex-1 flex-col', cover && 'px-3 pb-3 pt-5 lg:px-5 lg:pb-5', row && 'md:min-w-0 md:px-5 md:py-4 lg:px-8 lg:py-7')}>
-        <Chip className="self-start text-accent-ink">{post.category}</Chip>
+        <Chip className="chip-accent self-start">{post.category}</Chip>
         <Heading className="text-title mt-4 uppercase">{post.title}</Heading>
         <p className="text-body mt-4 font-medium">{post.author}</p>
         <p className="text-body mt-3 line-clamp-3 text-muted">{post.excerpt}</p>
         <div className="mt-auto flex items-center justify-between gap-4 pt-6">
           <PostMeta post={post} views={views} />
-          <span aria-hidden="true" className="arrow-disc arrow-disc-lg">
+          <span aria-hidden="true" className="arrow-disc arrow-disc-lg arrow-disc-accent">
             <ArrowRight size={20} />
           </span>
         </div>
