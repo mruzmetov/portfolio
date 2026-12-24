@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { contacts, footer, nav, profile, ui } from '../../data/content';
 import { TABLET_UP_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { isExternal, prefersReducedMotion } from '../../lib/utils';
@@ -8,75 +7,56 @@ import { contactIcons } from '../ui/contactIcons';
 import { ArrowRight, ArrowUp, ArrowUpRight, MapPin } from '../ui/Icons';
 import { PillButton } from '../ui/PillButton';
 import { SectionLink } from '../ui/SectionLink';
+import { OnlineDot } from '../ui/Status';
 
 function backToTop() {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   document.getElementById('main')?.focus({ preventScroll: true });
 }
 
-/**
- * Pastdagi gradient ism (bezak). SVG textLength bilan kenglikka aniq sig'adi — gorizontal scroll bo'lmaydi.
- * ≤767 da ikki qator (ism / familiya), aks holda bitta qator. Pastga qarab 100% → 10% xiralashadi.
- */
-function Wordmark() {
-  const id = useId().replace(/:/g, '');
-  const [first, ...restWords] = profile.fullName.split(' ');
-  const rest = restWords.join(' ');
+type ContactLink = (typeof contacts.links)[number];
 
-  const gradient = (gradientId: string) => (
-    <defs>
-      <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" style={{ stopColor: 'var(--grad-stop-1)' }} />
-        <stop offset="0.5" style={{ stopColor: 'var(--grad-stop-2)' }} />
-        <stop offset="1" style={{ stopColor: 'var(--grad-stop-3)' }} />
-      </linearGradient>
-    </defs>
-  );
+/** To'g'ridan-to'g'ri aloqa: manzilning o'zi ko'rinadi, shuning uchun ijtimoiy tarmoqlar ro'yxatida takrorlanmaydi */
+const isDirect = ({ id }: ContactLink) => id === 'telegram' || id === 'email';
 
-  const textProps = {
-    x: 0,
-    textLength: 1000,
-    lengthAdjust: 'spacingAndGlyphs' as const,
-    fontWeight: 600,
-    style: { fontFamily: 'var(--font-sans)' },
-  };
+/** Bitta kontakt qatori. `showHandle` — nom o'rniga manzil (@foydalanuvchi, email) */
+function ContactRow({ link, showHandle = false }: { link: ContactLink; showHandle?: boolean }) {
+  const Icon = contactIcons[link.id];
+  const external = isExternal(link.href);
 
   return (
-    <div
-      aria-hidden="true"
-      className="select-none pb-6 pt-8 md:pb-10 md:pt-12"
-      style={{
-        WebkitMaskImage: 'linear-gradient(to bottom, #000, rgb(0 0 0 / 0.1))',
-        maskImage: 'linear-gradient(to bottom, #000, rgb(0 0 0 / 0.1))',
-      }}
-    >
-      <svg viewBox="0 0 1000 372" className="block h-auto w-full md:hidden">
-        {gradient(`${id}-m`)}
-        <text {...textProps} y={162} fontSize={212} fill={`url(#${id}-m)`}>
-          {first}
-        </text>
-        {rest && (
-          <text {...textProps} y={352} fontSize={212} fill={`url(#${id}-m)`}>
-            {rest}
-          </text>
+    <li>
+      <a
+        href={link.href}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        className="group/row inline-flex min-h-11 items-center gap-3 text-body"
+      >
+        <Icon size={18} className="shrink-0 text-muted" />
+        {showHandle ? (
+          <span>
+            <span className="sr-only">{link.label}: </span>
+            {link.handle}
+          </span>
+        ) : (
+          <span>{link.label}</span>
         )}
-      </svg>
-      <svg viewBox="0 0 1000 116" className="hidden h-auto w-full md:block">
-        {gradient(`${id}-d`)}
-        <text {...textProps} y={92} fontSize={122} fill={`url(#${id}-d)`}>
-          {profile.fullName}
-        </text>
-      </svg>
-    </div>
+        {external && (
+          <>
+            <ArrowUpRight size={14} className="nudge nudge-ur shrink-0 text-muted" />
+            <span className="sr-only">{ui.externalHint}</span>
+          </>
+        )}
+      </a>
+    </li>
   );
 }
 
-/** Footer: shisha karta (lead + CTA, ijtimoiy tarmoqlar, sahifalar, pastki qator) va gradient ism */
+/** Footer: bitta shisha karta — lead, CTA va kontaktlar, ijtimoiy tarmoqlar, sahifalar, pastki qator */
 export function Footer() {
   const tabletUp = useMediaQuery(TABLET_UP_QUERY);
 
   return (
-    <footer className="relative isolate pt-(--block-space)">
+    <footer className="relative isolate pb-4 pt-(--block-space) md:pb-8">
       {/* Constellation: faqat ≥768, 50% zichlik, footer ko'ringandagina ishlaydi */}
       {tabletUp && <ConstellationCanvas density={0.5} className="constellation-footer" />}
 
@@ -88,6 +68,17 @@ export function Footer() {
               <PillButton to={{ pathname: '/', hash: `#${nav.ctaTarget}` }} fullWidthMobile>
                 {nav.cta}
               </PillButton>
+              <ul className="flex flex-col md:flex-row md:flex-wrap md:gap-x-7 lg:mt-auto lg:flex-col">
+                {contacts.links.filter(isDirect).map((link) => (
+                  <ContactRow key={link.id} link={link} showHandle />
+                ))}
+                <li className="inline-flex min-h-11 items-center gap-3 text-body">
+                  <span className="grid size-[18px] shrink-0 place-items-center">
+                    <OnlineDot />
+                  </span>
+                  {profile.status}
+                </li>
+              </ul>
             </div>
 
             <nav aria-labelledby="footer-ijtimoiy" className="lg:col-span-3">
@@ -95,28 +86,11 @@ export function Footer() {
                 {footer.socialsTitle}
               </h2>
               <ul className="mt-3 flex flex-col">
-                {contacts.links.map((link) => {
-                  const Icon = contactIcons[link.id];
-                  const external = isExternal(link.href);
-                  return (
-                    <li key={link.id}>
-                      <a
-                        href={link.href}
-                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="group/row inline-flex min-h-11 items-center gap-3 text-body"
-                      >
-                        <Icon size={18} className="shrink-0 text-muted" />
-                        <span>{link.label}</span>
-                        {external && (
-                          <>
-                            <ArrowUpRight size={14} className="nudge nudge-ur shrink-0 text-muted" />
-                            <span className="sr-only">{ui.externalHint}</span>
-                          </>
-                        )}
-                      </a>
-                    </li>
-                  );
-                })}
+                {contacts.links
+                  .filter((link) => !isDirect(link))
+                  .map((link) => (
+                    <ContactRow key={link.id} link={link} />
+                  ))}
               </ul>
             </nav>
 
@@ -144,7 +118,10 @@ export function Footer() {
           <div className="text-small mt-10 flex flex-col gap-3 border-t border-border pt-4 text-muted md:flex-row md:items-center md:justify-between">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>{footer.copyright}</span>
-              <span aria-hidden="true">·</span>
+              {/* Telefonda ikkinchi qism yangi qatorga tushadi — nuqta osilib qolmasin */}
+              <span aria-hidden="true" className="hidden md:inline">
+                ·
+              </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin size={16} className="shrink-0" />
                 {footer.madeIn}
@@ -162,8 +139,6 @@ export function Footer() {
             </button>
           </div>
         </BentoCard>
-
-        <Wordmark />
       </div>
     </footer>
   );

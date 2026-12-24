@@ -32,9 +32,6 @@
   --grad-accent: linear-gradient(120deg, #ff7a2e 0%, #e8508a 50%, #8b5cf6 100%);
   --grad-accent-y: linear-gradient(180deg, #ff7a2e 0%, #e8508a 50%, #8b5cf6 100%);
   --grad-text: linear-gradient(100deg, #ff7a2e 0%, #e8508a 50%, #a78bfa 100%);
-  --grad-stop-1: #ff7a2e;
-  --grad-stop-2: #e8508a;
-  --grad-stop-3: #8b5cf6;
 
   /* Atrof nuri (sahifa foni) */
   --glow-1: rgb(255 122 46 / 0.16);
