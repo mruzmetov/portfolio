@@ -3,15 +3,12 @@ import type { ImageAsset } from '../../data/content';
 import { cn } from '../../lib/utils';
 
 /**
- * Dumaloq avatar: 2px gradient halqa + 3px surface oraliq.
+ * Dumaloq avatar: 2px urg'u halqasi + 3px surface oraliq.
  * Placeholder bo'lsa `role="img"` + alt, rasm bo'lsa `<img alt>`.
  */
 export function Avatar({ asset, className }: { asset: ImageAsset; className?: string }) {
   return (
-    <span
-      className={cn('inline-block shrink-0 rounded-full p-[2px]', className)}
-      style={{ backgroundImage: 'var(--grad-accent)' }}
-    >
+    <span className={cn('inline-block shrink-0 rounded-full bg-accent p-[2px]', className)}>
       <span className="block rounded-full bg-surface p-[3px]">
         {asset.src ? (
           <img

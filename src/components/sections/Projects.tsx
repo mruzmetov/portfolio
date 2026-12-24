@@ -3,15 +3,13 @@ import { projectPage, projectPath, projects, projectsUi, sections, type Project 
 import { useReveal } from '../../hooks/useReveal';
 import { useSpotlight } from '../../hooks/useSpotlight';
 import { cn, pad2 } from '../../lib/utils';
-import { BentoCard, type CardGlow } from '../ui/BentoCard';
+import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
 import { BlockSection } from '../ui/BlockSection';
 import { Chip } from '../ui/Chip';
 import { ArrowUpRight } from '../ui/Icons';
 import { Media } from '../ui/Media';
 
-/** Har bir karta burchagidagi nur: p1 to'q sariq, p2 binafsha, p3 o'tish rangi */
-const GLOWS: CardGlow['color'][] = ['orange', 'violet', 'pink'];
 const NAMED_AREAS = 3;
 
 const realProjects = projects.filter((project) => !project.demo);
@@ -46,7 +44,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       tilt
       pad="inset"
       size={lead ? 'lg' : 'default'}
-      glow={[{ color: GLOWS[index % GLOWS.length], at: 'br' }]}
       className={lead ? 'md:flex-row' : undefined}
     >
       <div

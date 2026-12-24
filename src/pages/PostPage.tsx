@@ -35,7 +35,7 @@ function PostDetail({ post }: { post: Post }) {
   useDocumentMeta(fillTemplate(seo.postTitleTemplate, { title, author }), description, path);
 
   return (
-    <div className="page-glow relative isolate pt-(--hero-top)">
+    <div className="relative isolate pt-(--hero-top)">
       <div className="shell">
         <div className="mx-auto max-w-[880px]">
           <div className="fade-in mb-(--block-head-gap)">
@@ -46,7 +46,7 @@ function PostDetail({ post }: { post: Post }) {
             <BentoCard as="article" size="lg" aria-labelledby="maqola-sarlavha" className="lg:px-[5.5rem] lg:py-14">
               <header>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <Chip className="text-accent-ink">{category}</Chip>
+                  <Chip className="chip-accent">{category}</Chip>
                   <PostMeta post={post} views={views} withReadingTime />
                 </div>
                 <h1 id="maqola-sarlavha" className="text-h2 mt-5 text-pretty lg:mt-6 lg:text-[2.5rem]">

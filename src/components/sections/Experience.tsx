@@ -11,28 +11,24 @@ import { BlockSection } from '../ui/BlockSection';
 import { EyebrowChip } from '../ui/Chip';
 import { Briefcase } from '../ui/Icons';
 
-const GRAD_BORDER: CSSProperties = {
-  border: '1px solid transparent',
-  background: 'linear-gradient(var(--c-surface), var(--c-surface)) padding-box, var(--grad-accent) border-box',
-};
-
 type NodeProps = { reached: boolean; current: boolean; pulse: boolean };
 
-/** Timeline tuguni: oddiy → "yetib kelgan" (gradient chegara, accent-ink ikonka); joriy element — gradient fon */
+/** Timeline tuguni: oddiy → "yetib kelgan" (urg'u chegarasi, accent-ink ikonka); joriy element — urg'u foni */
 function TimelineNode({ reached, current, pulse }: NodeProps) {
   return (
     <span aria-hidden="true" className="relative grid size-8 place-items-center rounded-full md:size-10">
-      <span className="absolute inset-0 rounded-full border border-border bg-surface" />
       <span
-        className={cn('absolute inset-0 rounded-full transition-opacity duration-200', reached ? 'opacity-100' : 'opacity-0')}
-        style={GRAD_BORDER}
+        className={cn(
+          'absolute inset-0 rounded-full border-2 bg-surface transition-colors duration-200',
+          reached ? 'border-accent' : 'border-border',
+        )}
       />
       {current && (
         <>
           {pulse && (
-            <span className="pulse-ring absolute inset-0 rounded-full" style={{ backgroundImage: 'var(--grad-accent)', animationIterationCount: 2 }} />
+            <span className="pulse-ring absolute inset-0 rounded-full bg-accent" style={{ animationIterationCount: 2 }} />
           )}
-          <span className="absolute inset-0 rounded-full" style={{ backgroundImage: 'var(--grad-accent)' }} />
+          <span className="absolute inset-0 rounded-full bg-accent" />
         </>
       )}
       <Briefcase
@@ -99,7 +95,7 @@ function useReachedCount(progress: MotionValue<number>, fractions: number[] | un
   return reduce ? (fractions?.length ?? experience.length) : count;
 }
 
-/** Zigzag timeline (≥768) / chap chiziqli ro'yxat (≤767). Gradient chiziq scroll bilan chiziladi. */
+/** Zigzag timeline (≥768) / chap chiziqli ro'yxat (≤767). Urg'u chizig'i scroll bilan chiziladi. */
 function Timeline() {
   const listRef = useRef<HTMLOListElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -121,11 +117,10 @@ function Timeline() {
           />
           <motion.span
             aria-hidden="true"
-            className="absolute left-[19px] w-[2px] origin-top rounded-full md:left-[calc(50%-1px)]"
+            className="absolute left-[19px] w-[2px] origin-top rounded-full bg-accent md:left-[calc(50%-1px)]"
             style={{
               top: geometry.top,
               height: geometry.height,
-              backgroundImage: 'var(--grad-accent-y)',
               scaleY: reduce ? 1 : scrollYProgress,
             }}
           />
@@ -190,7 +185,7 @@ function Timeline() {
   );
 }
 
-/** Ish jarayoni kartasi: 4 bosqich, har birida umumiy gradientning shu qadamga tegishli bo'lagi */
+/** Ish jarayoni kartasi: 4 bosqich, har birida umumiy o'qdagi o'z bo'lagi */
 function ProcessCard() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const lastRef = useRef<HTMLLIElement>(null);
@@ -221,13 +216,7 @@ function ProcessCard() {
         <ol className="flex flex-col gap-5">
           {processSteps.map((step, i) => {
             const length = Math.max(1, Math.min(100, step.length));
-            const segment: CSSProperties = {
-              left: `${step.start}%`,
-              width: `${length}%`,
-              backgroundImage: 'var(--grad-accent)',
-              backgroundSize: `${(100 / length) * 100}% 100%`,
-              backgroundPositionX: length >= 100 ? '0%' : `${(step.start / (100 - length)) * 100}%`,
-            };
+            const segment: CSSProperties = { left: `${step.start}%`, width: `${length}%` };
             return (
               <li key={step.index} ref={i === processSteps.length - 1 ? lastRef : undefined} className="flex flex-col gap-1.5">
                 <div className="flex items-baseline gap-3">
@@ -237,7 +226,7 @@ function ProcessCard() {
                 <p className="text-small text-muted">{step.description}</p>
                 <div aria-hidden="true" className="relative mt-1.5 h-2.5 rounded-full bg-surface-2">
                   <motion.span
-                    className="absolute inset-y-0 origin-left rounded-full"
+                    className="absolute inset-y-0 origin-left rounded-full bg-accent"
                     style={segment}
                     initial={reduce ? false : { scaleX: 0 }}
                     animate={reduce || play ? { scaleX: 1 } : { scaleX: 0 }}
@@ -257,13 +246,7 @@ export function Experience() {
   return (
     <BlockSection meta={sections.experience} intro={experienceUi.intro}>
       <BentoGrid className="bento-experience">
-        <BentoCard
-          area="exp"
-          glow={[
-            { color: 'orange-soft', at: 'tl' },
-            { color: 'violet-soft', at: 'br' },
-          ]}
-        >
+        <BentoCard area="exp">
           <Timeline />
         </BentoCard>
         <ProcessCard />

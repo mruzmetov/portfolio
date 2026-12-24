@@ -36,10 +36,6 @@ export function ProfileCard() {
       area="intro"
       tone="glass"
       size="lg"
-      glow={[
-        { color: 'orange', at: 'tl' },
-        { color: 'violet', at: 'br' },
-      ]}
       className="gap-5 md:gap-6"
     >
       <div className="flex flex-wrap items-center gap-3 md:gap-4">

@@ -14,21 +14,12 @@ export function NotFoundView({ code, title, text, cta, to }: NotFoundViewProps) 
   return (
     <section
       aria-labelledby="topilmadi-sarlavha"
-      className="page-glow relative isolate flex min-h-[80svh] items-center pb-(--block-space) pt-(--hero-top)"
+      className="relative isolate flex min-h-[80svh] items-center pb-(--block-space) pt-(--hero-top)"
     >
       <div className="shell bento-mount flex justify-center">
         <div className="w-full max-w-[720px]">
-          <BentoCard
-            size="lg"
-            glow={[
-              { color: 'orange', at: 'tl' },
-              { color: 'violet', at: 'br' },
-            ]}
-            className="items-start gap-5 md:p-10"
-          >
-            <span className="chip font-mono">
-              <span className="text-gradient">{code}</span>
-            </span>
+          <BentoCard size="lg" className="items-start gap-5 md:p-10">
+            <span className="chip font-mono text-accent-ink">{code}</span>
             <h1 id="topilmadi-sarlavha" className="text-h-project">
               {title}
             </h1>

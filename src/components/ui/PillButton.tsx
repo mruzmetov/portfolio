@@ -25,7 +25,7 @@ type PillButtonProps = CommonProps &
   );
 
 /**
- * Pill tugma. Primary: gradient fon (hover'da background-position 0 → 100%, glow),
+ * Pill tugma. Primary: urg'u rangidagi fon (hover'da biroz to'qlashadi),
  * o'ngdagi qora aylanada strelka almashuvi. Outline: shaffof fon, border-strong chegara.
  */
 export function PillButton(props: PillButtonProps) {

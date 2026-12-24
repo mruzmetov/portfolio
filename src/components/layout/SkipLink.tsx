@@ -1,6 +1,6 @@
 import { nav } from '../../data/content';
 
-/** Klaviatura foydalanuvchilari uchun "Asosiy kontentga o'tish": focus'da yuqori chapda gradient pill */
+/** Klaviatura foydalanuvchilari uchun "Asosiy kontentga o'tish": focus'da yuqori chapda urg'u rangidagi pill */
 export function SkipLink() {
   return (
     <a
@@ -11,8 +11,7 @@ export function SkipLink() {
         main?.focus();
         main?.scrollIntoView({ block: 'start' });
       }}
-      className="fixed left-3 top-3 z-[80] inline-flex min-h-11 -translate-y-[200%] items-center rounded-full px-5 text-[15px] font-medium text-on-accent transition-transform focus:translate-y-0"
-      style={{ backgroundImage: 'var(--grad-accent)' }}
+      className="fixed left-3 top-3 z-[80] inline-flex min-h-11 -translate-y-[200%] items-center rounded-full bg-accent px-5 text-[15px] font-medium text-on-accent transition-transform focus:translate-y-0"
     >
       {nav.skipToContent}
     </a>

@@ -74,7 +74,7 @@ export function ContactForm() {
       required: true,
       'aria-invalid': invalid || undefined,
       'aria-describedby': invalid ? `${id}-xato` : undefined,
-      // .field: chegara muted (kartaga nisbatan ≥ 4.5:1), focus — accent-2-ink + halqa, xato — danger (aria-invalid)
+      // .field: chegara muted (kartaga nisbatan ≥ 4.5:1), focus — accent-ink + halqa, xato — danger (aria-invalid)
       className: name === 'text' ? 'field mt-2 flex-1' : 'field mt-2',
       ref: (el: Control | null) => {
         refs.current[name] = el;
@@ -135,7 +135,7 @@ export function ContactForm() {
       <div role="status">
         {opened && (
           <p className="text-small flex items-start gap-2.5 rounded-(--r-tile) border border-muted bg-surface-2 px-4 py-3 text-text">
-            <Info size={18} className="mt-px shrink-0 text-accent-2-ink" />
+            <Info size={18} className="mt-px shrink-0 text-accent-ink" />
             <span>
               {form.opened}{' '}
               <a href={`mailto:${contacts.email}`} className="font-medium underline underline-offset-4 [overflow-wrap:anywhere]">

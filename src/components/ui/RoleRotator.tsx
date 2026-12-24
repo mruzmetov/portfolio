@@ -52,7 +52,7 @@ export function RoleRotator({ roles, srLabel, startDelay = 1100, interval = 1600
         <AnimatePresence initial={false}>
           <motion.span
             key={current}
-            className="text-gradient col-start-1 row-start-1 whitespace-nowrap"
+            className="text-accent-ink col-start-1 row-start-1 whitespace-nowrap"
             initial={{ y: '100%', opacity: 0 }}
             animate={{ y: '0%', opacity: 1 }}
             exit={{ y: '-100%', opacity: 0 }}

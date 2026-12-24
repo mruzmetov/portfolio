@@ -43,15 +43,11 @@ export function Contact() {
         <BentoCard
           area="head"
           size="lg"
-          glow={[
-            { color: 'orange', at: 'tl' },
-            { color: 'violet', at: 'br' },
-          ]}
           className="justify-between gap-8"
         >
           <div className="flex flex-col items-start gap-5">
             <EyebrowChip>{sections.contact.note}</EyebrowChip>
-            <h2 id={`${sections.contact.id}-sarlavha`} className="text-h-contact text-gradient pb-[0.06em]">
+            <h2 id={`${sections.contact.id}-sarlavha`} className="text-h-contact text-accent-ink">
               {joinTitle(sections.contact.title)}
             </h2>
             <p className="text-body-lg max-w-[46ch] text-muted">{contact.intro}</p>

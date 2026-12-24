@@ -27,11 +27,7 @@ export function Toast({ message, tone = 'success' }: ToastProps) {
             className="text-small flex min-h-11 items-center gap-2.5 rounded-full border border-border bg-surface-2 py-2 pl-2.5 pr-5 font-medium text-text shadow-(--shadow-card-hover)"
           >
             {tone === 'success' ? (
-              <span
-                aria-hidden="true"
-                className="grid size-6 place-items-center rounded-full text-on-accent"
-                style={{ backgroundImage: 'var(--grad-accent)' }}
-              >
+              <span aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-accent text-on-accent">
                 <Check size={14} />
               </span>
             ) : (

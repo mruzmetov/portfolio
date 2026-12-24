@@ -11,7 +11,7 @@ type CounterProps = {
   className?: string;
 };
 
-/** 0 → qiymat (1.4s); tayyor HTML'da va reduced-motion'da — yakuniy qiymat. Suffiks gradient matnda. */
+/** 0 → qiymat (1.4s); tayyor HTML'da va reduced-motion'da — yakuniy qiymat. Suffiks urg'u rangida. */
 export function Counter({ value, suffix = '', start, className }: CounterProps) {
   const reduce = useReducedMotion();
   const [display, setDisplay] = useState(value);
@@ -35,7 +35,7 @@ export function Counter({ value, suffix = '', start, className }: CounterProps) 
       <span className="sr-only">{`${value}${suffix}`}</span>
       <span aria-hidden="true" className="tabular-nums">
         {display}
-        {suffix && <span className="text-gradient">{suffix}</span>}
+        {suffix && <span className="text-accent-ink">{suffix}</span>}
       </span>
     </span>
   );

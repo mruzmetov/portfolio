@@ -33,7 +33,7 @@ function ProjectDetail({ index }: { index: number }) {
   useDocumentMeta(fillTemplate(seo.titleTemplate, { title: project.title }), project.summary, projectPath(project.slug));
 
   return (
-    <article aria-labelledby="loyiha-sarlavha" className="page-glow relative isolate pt-(--hero-top)">
+    <article aria-labelledby="loyiha-sarlavha" className="relative isolate pt-(--hero-top)">
       <div className="shell">
         {/* Orqaga havola va hisoblagich */}
         <div className="fade-in mb-(--block-head-gap) flex items-center justify-between gap-4">
@@ -45,7 +45,7 @@ function ProjectDetail({ index }: { index: number }) {
 
         {/* 1-grid: sarlavha, meta, muqova, muammo / yechim / natija */}
         <BentoGrid reveal="mount" className="bento-project">
-          <BentoCard area="title" size="lg" glow={[{ color: 'orange', at: 'tl' }]} className="gap-5">
+          <BentoCard area="title" size="lg" className="gap-5">
             <div className="flex flex-wrap gap-2">
               <Chip>{project.demo ? t.demoLabel : t.label}</Chip>
               <Chip>{project.type}</Chip>
@@ -92,7 +92,6 @@ function ProjectDetail({ index }: { index: number }) {
               key={key}
               area={key}
               tone={key === 'result' ? 'accent' : 'default'}
-              glow={key === 'result' ? [{ color: 'violet', at: 'br' }] : undefined}
               className="gap-3"
             >
               <span className="chip label-mono self-start text-accent-ink">{pad2(i + 1)}</span>

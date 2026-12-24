@@ -47,17 +47,13 @@ function FaqItem({ question, answer, index, open, onToggle }: FaqItemProps) {
           <span
             aria-hidden="true"
             className={cn(
-              'relative grid size-9 shrink-0 place-items-center rounded-full bg-surface-2 transition-colors duration-300',
-              open ? 'text-on-accent' : 'text-text group-hover/faq:bg-border',
+              'grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300',
+              open ? 'bg-accent text-on-accent' : 'bg-surface-2 text-text group-hover/faq:bg-border',
             )}
           >
-            <span
-              className={cn('absolute inset-0 rounded-full transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')}
-              style={{ backgroundImage: 'var(--grad-accent)' }}
-            />
             {/* "+" belgisi 45° burilib "×" ga aylanadi */}
             <motion.span
-              className="relative grid place-items-center"
+              className="grid place-items-center"
               initial={false}
               animate={{ rotate: open ? 45 : 0 }}
               transition={{ duration: 0.35, ease: EASE }}
@@ -110,7 +106,6 @@ export function Faq() {
         <BentoCard
           area="ask"
           tone="accent"
-          glow={[{ color: 'violet', at: 'tr' }]}
           className="gap-4 lg:sticky lg:top-24 lg:self-start"
         >
           <h3 className="text-title">{faqUi.askTitle}</h3>

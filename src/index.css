@@ -19,34 +19,15 @@
   --c-border-strong: #3a3a4c;
   --c-text: #f4f2f8;
   --c-muted: #8e8c9e;
-  --c-accent: #ff7a2e;
-  --c-accent-ink: #ff7a2e;
-  --c-accent-2: #8b5cf6;
-  --c-accent-2-ink: #a78bfa;
+  /* Urg'u rangi bitta va tekis — gradient ham, rangli nur ham yo'q.
+     accent — fon va chegara, accent-ink — matn va ikonka, on-accent — urg'u fonidagi matn */
+  --c-accent: #c2f542;
+  --c-accent-hover: #b1e52c;
+  --c-accent-ink: #c2f542;
   --c-on-accent: #0b0b10;
   --c-online: #3ddc84;
   --c-danger: #ff7a8a;
-  --c-focus: #a78bfa;
-
-  /* Gradient: aynan 3 ta to'xtash nuqtasi (in oklch ishlatilmaydi) */
-  --grad-accent: linear-gradient(120deg, #ff7a2e 0%, #e8508a 50%, #8b5cf6 100%);
-  --grad-accent-y: linear-gradient(180deg, #ff7a2e 0%, #e8508a 50%, #8b5cf6 100%);
-  --grad-text: linear-gradient(100deg, #ff7a2e 0%, #e8508a 50%, #a78bfa 100%);
-
-  /* Atrof nuri (sahifa foni) */
-  --glow-1: rgb(255 122 46 / 0.16);
-  --glow-2: rgb(139 92 246 / 0.18);
-  /* Karta burchagidagi nur — muted matn ostida 12% dan oshmaydi */
-  --tint-1: rgb(255 122 46 / 0.12);
-  --tint-2: rgb(139 92 246 / 0.12);
-  --tint-3: rgb(232 80 138 / 0.1);
-  --tint-1-soft: rgb(255 122 46 / 0.1);
-  --tint-2-soft: rgb(139 92 246 / 0.1);
-  --tint-online: rgb(61 220 132 / 0.08);
-
-  --spot-fill: rgb(255 122 46 / 0.1);
-  --spot-border-1: rgb(255 122 46 / 0.9);
-  --spot-border-2: rgb(139 92 246 / 0.6);
+  --c-focus: #c2f542;
 
   --c-glass: rgb(21 21 29 / 0.78);
   --c-glass-solid: rgb(21 21 29 / 0.94);
@@ -59,19 +40,16 @@
   --header-bg-scrolled: rgb(21 21 29 / 0.86);
   --header-bg-solid: rgb(21 21 29 / 0.96);
   --overlay: rgb(11 11 16 / 0.6);
-  --selection: rgb(139 92 246 / 0.35);
+  --selection: rgb(194 245 66 / 0.3);
 
   /* Constellation (canvas) — "R G B" ko'rinishida, JS o'qiydi */
-  --particle-1: 255 122 46;
-  --particle-2: 167 139 250;
-  --particle-3: 232 80 138;
+  --particle: 194 245 66;
   --particle-alpha: 0.6;
   --particle-line: 0.18;
   --particle-cursor: 0.45;
 
   --shadow-card: var(--glass-highlight), 0 12px 32px -20px rgb(0 0 0 / 0.7);
   --shadow-card-hover: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 48px -24px rgb(0 0 0 / 0.8);
-  --shadow-glow: 0 16px 40px -16px rgb(255 122 46 / 0.45), 0 16px 48px -20px rgb(139 92 246 / 0.45);
 
   /* Rasm placeholder'lari (neytral gradient) */
   --ph-l1: 0.42;
@@ -92,30 +70,12 @@
   --c-border-strong: #c9c6d4;
   --c-text: #121118;
   --c-muted: #5e5b6b;
-  --c-accent: #ff7a2e;
-  /* #FF7A2E oq fonda 2.6:1 — matn va ikonka uchun to'qroq tus */
-  --c-accent-ink: #b13b0b;
-  --c-accent-2: #8b5cf6;
-  --c-accent-2-ink: #6d28d9;
+  /* #C2F542 oq fonda 1.3:1 — matn, ikonka va fokus halqasi uchun shu rangning to'q tusi */
+  --c-accent-ink: #4a6400;
   --c-on-accent: #0b0b10;
   --c-online: #15803d;
   --c-danger: #b42318;
-  --c-focus: #6d28d9;
-
-  --grad-text: linear-gradient(100deg, #b13b0b 0%, #b4236a 50%, #6d28d9 100%);
-
-  --glow-1: rgb(255 122 46 / 0.1);
-  --glow-2: rgb(139 92 246 / 0.1);
-  --tint-1: rgb(255 122 46 / 0.1);
-  --tint-2: rgb(139 92 246 / 0.1);
-  --tint-3: rgb(232 80 138 / 0.08);
-  --tint-1-soft: rgb(255 122 46 / 0.08);
-  --tint-2-soft: rgb(139 92 246 / 0.08);
-  --tint-online: rgb(61 220 132 / 0.08);
-
-  --spot-fill: rgb(255 122 46 / 0.07);
-  --spot-border-1: rgb(255 122 46 / 0.75);
-  --spot-border-2: rgb(139 92 246 / 0.5);
+  --c-focus: #4a6400;
 
   --c-glass: rgb(255 255 255 / 0.76);
   --c-glass-solid: rgb(255 255 255 / 0.94);
@@ -128,18 +88,15 @@
   --header-bg-scrolled: rgb(255 255 255 / 0.88);
   --header-bg-solid: rgb(255 255 255 / 0.96);
   --overlay: rgb(18 17 24 / 0.25);
-  --selection: rgb(139 92 246 / 0.22);
+  --selection: rgb(194 245 66 / 0.55);
 
-  --particle-1: 194 65 12;
-  --particle-2: 109 40 217;
-  --particle-3: 180 35 106;
+  --particle: 74 100 0;
   --particle-alpha: 0.45;
   --particle-line: 0.14;
   --particle-cursor: 0.35;
 
   --shadow-card: 0 1px 2px rgb(18 17 24 / 0.04), 0 8px 24px -16px rgb(18 17 24 / 0.12);
   --shadow-card-hover: 0 2px 4px rgb(18 17 24 / 0.05), 0 20px 40px -20px rgb(18 17 24 / 0.18);
-  --shadow-glow: 0 16px 40px -16px rgb(255 122 46 / 0.4), 0 16px 48px -20px rgb(139 92 246 / 0.4);
 
   --ph-l1: 0.97;
   --ph-l2: 0.9;
@@ -215,8 +172,6 @@
   --color-muted: var(--c-muted);
   --color-accent: var(--c-accent);
   --color-accent-ink: var(--c-accent-ink);
-  --color-accent-2: var(--c-accent-2);
-  --color-accent-2-ink: var(--c-accent-2-ink);
   --color-on-accent: var(--c-on-accent);
   --color-online: var(--c-online);
   --color-danger: var(--c-danger);
@@ -403,24 +358,6 @@
   font-size: clamp(1.125rem, 19cqi, 2rem);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-@utility text-gradient {
-  color: var(--c-accent-ink);
-
-  @supports (background-clip: text) or (-webkit-background-clip: text) {
-    background-image: var(--grad-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-
-  @media (forced-colors: active) {
-    background-image: none;
-    color: CanvasText;
-    -webkit-text-fill-color: CanvasText;
-  }
 }
 
 /* ===========================================================================
@@ -658,17 +595,12 @@
   }
 
   .card-accent {
-    border-color: transparent;
-    background:
-      linear-gradient(var(--c-surface), var(--c-surface)) padding-box,
-      var(--grad-accent) border-box;
+    border-color: var(--c-accent);
   }
 
-  .card-gradient {
+  .card-fill {
     border: 0;
-    background-image: var(--grad-accent);
-    background-size: 200% 100%;
-    background-position: 0% 50%;
+    background-color: var(--c-accent);
     color: var(--c-on-accent);
   }
 
@@ -684,24 +616,14 @@
     border-radius: calc(var(--card-r) - 1px);
   }
 
-  /* Burchak nuri (karta ichida, kontent ostida) */
-  .card-glow {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    transition: opacity 0.3s var(--ease-out-expo);
-  }
-
-  /* Interaktiv karta hover'ida paydo bo'ladigan gradient chegara */
+  /* Interaktiv karta hover'ida paydo bo'ladigan urg'u chegarasi */
   .card-ring {
     position: absolute;
-    inset: -1px;
+    inset: -2px;
     z-index: -1;
-    padding: 1px;
+    padding: 2px;
     border-radius: inherit;
-    background: var(--grad-accent);
+    background: var(--c-accent);
     -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
     -webkit-mask-clip: content-box, border-box;
     -webkit-mask-composite: xor;
@@ -725,18 +647,6 @@
       box-shadow 0.3s var(--ease-out-expo);
   }
 
-  .card-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0px), var(--spot-fill), transparent 65%);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s var(--ease-out-expo);
-  }
-
   .card-link:focus-visible {
     outline: 2px solid var(--c-focus);
     outline-offset: 3px;
@@ -748,14 +658,8 @@
     box-shadow: var(--shadow-card-hover);
   }
 
-  .card-link:focus-visible::after,
   .card-link:focus-visible .card-ring {
     opacity: 1;
-  }
-
-  /* Ikki nur yig'indisi 12% dan oshmasin: hover/focus'da burchak nuri o'chadi */
-  .card-link:focus-visible .card-glow {
-    opacity: 0;
   }
 
   .card-link:active {
@@ -775,8 +679,7 @@
       border-radius: inherit;
       background: radial-gradient(
         260px circle at var(--mx, 50%) var(--my, 0px),
-        var(--spot-border-1),
-        var(--spot-border-2) 35%,
+        var(--c-accent),
         transparent 70%
       );
       -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
@@ -798,24 +701,16 @@
     }
 
     .card-link:hover::before,
-    .card-link:hover::after,
     .card-link:hover .card-ring {
       opacity: 1;
-    }
-
-    .card-link:hover .card-glow {
-      opacity: 0;
     }
 
     .card-link:hover .media-zoom {
       scale: 1.05;
     }
 
-    .card-link:hover .arrow-disc::before {
-      opacity: 1;
-    }
-
     .card-link:hover .arrow-disc {
+      background-color: var(--c-accent);
       color: var(--c-on-accent);
     }
 
@@ -834,11 +729,8 @@
     scale: 1.05;
   }
 
-  .card-link:focus-visible .arrow-disc::before {
-    opacity: 1;
-  }
-
   .card-link:focus-visible .arrow-disc {
+    background-color: var(--c-accent);
     color: var(--c-on-accent);
   }
 
@@ -846,42 +738,39 @@
     translate: 2px -2px;
   }
 
-  /* Gradient CTA kartasi: spotlight yo'q */
-  .card-gradient.card-link::before,
-  .card-gradient.card-link::after {
+  /* CTA kartasi (urg'u fonida): chegara nuri yo'q, hover'da fon biroz to'qlashadi */
+  .card-fill.card-link::before {
     display: none;
   }
 
-  .card-gradient.card-link {
+  .card-fill.card-link {
     transition:
-      background-position 0.5s var(--ease-out-expo),
+      background-color 0.2s,
       translate 0.3s var(--ease-out-expo),
       box-shadow 0.3s var(--ease-out-expo),
       scale 0.1s ease-out;
   }
 
-  .card-gradient.card-link:focus-visible {
-    background-position: 100% 50%;
-    box-shadow: var(--shadow-glow);
+  .card-fill.card-link:focus-visible {
+    background-color: var(--c-accent-hover);
   }
 
-  .card-gradient.card-link:active {
+  .card-fill.card-link:active {
     translate: 0 -1px;
     scale: 0.985;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .card-gradient.card-link:hover {
-      background-position: 100% 50%;
-      box-shadow: var(--shadow-glow);
+    .card-fill.card-link:hover {
+      background-color: var(--c-accent-hover);
     }
 
-    .card-gradient.card-link:hover .cta-arrow svg {
+    .card-fill.card-link:hover .cta-arrow svg {
       rotate: 0deg;
     }
   }
 
-  .card-gradient.card-link:focus-visible .cta-arrow svg {
+  .card-fill.card-link:focus-visible .cta-arrow svg {
     rotate: 0deg;
   }
 
@@ -908,8 +797,6 @@
 
   /* Strelkali aylana (interaktiv kartalarda) */
   .arrow-disc {
-    position: relative;
-    isolation: isolate;
     display: grid;
     place-items: center;
     width: 40px;
@@ -918,7 +805,9 @@
     border-radius: var(--r-pill);
     background-color: var(--c-surface-2);
     color: var(--c-text);
-    transition: color 0.3s var(--ease-out-expo);
+    transition:
+      background-color 0.3s var(--ease-out-expo),
+      color 0.3s var(--ease-out-expo);
   }
 
   .arrow-disc-lg {
@@ -926,15 +815,10 @@
     height: 48px;
   }
 
-  .arrow-disc::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: var(--grad-accent);
-    opacity: 0;
-    transition: opacity 0.3s var(--ease-out-expo);
+  /* Doim urg'u rangida (maqola kartasi): telefonda hover yo'q */
+  .arrow-disc-accent {
+    background-color: var(--c-accent);
+    color: var(--c-on-accent);
   }
 
   .arrow-disc svg {
@@ -986,10 +870,8 @@
     line-height: 1.2;
     text-decoration: none;
     transition:
-      background-position 0.5s var(--ease-out-expo),
       background-color 0.2s,
       border-color 0.2s,
-      box-shadow 0.5s var(--ease-out-expo),
       scale 0.15s ease-out;
   }
 
@@ -1000,9 +882,7 @@
   }
 
   .pill-primary {
-    background-image: var(--grad-accent);
-    background-size: 200% 100%;
-    background-position: 0% 50%;
+    background-color: var(--c-accent);
     color: var(--c-on-accent);
   }
 
@@ -1050,8 +930,7 @@
   }
 
   .pill:focus-visible.pill-primary {
-    background-position: 100% 50%;
-    box-shadow: var(--shadow-glow);
+    background-color: var(--c-accent-hover);
   }
 
   .pill:focus-visible.pill-outline {
@@ -1069,8 +948,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .pill-primary:not(:disabled):hover {
-      background-position: 100% 50%;
-      box-shadow: var(--shadow-glow);
+      background-color: var(--c-accent-hover);
     }
 
     .pill-outline:not(:disabled):hover {
@@ -1155,6 +1033,12 @@
     white-space: nowrap;
   }
 
+  .chip-accent {
+    border-color: transparent;
+    background-color: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
   .chip-md {
     min-height: 32px;
     padding-inline: 12px;
@@ -1175,13 +1059,13 @@
     color: var(--c-text);
   }
 
-  .grad-dot {
+  .accent-dot {
     display: inline-block;
     width: 6px;
     height: 6px;
     flex-shrink: 0;
     border-radius: var(--r-pill);
-    background-image: var(--grad-accent);
+    background-color: var(--c-accent);
   }
 
   /* ---- Input / Textarea ---------------------------------------------------- */
@@ -1211,7 +1095,7 @@
   }
 
   .field:focus-visible {
-    border-color: var(--c-accent-2-ink);
+    border-color: var(--c-accent-ink);
     outline: 2px solid var(--c-focus);
     outline-offset: 2px;
   }
@@ -1424,18 +1308,7 @@
     mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%);
   }
 
-  /* ---- Fon: atrof nuri va constellation ------------------------------------ */
-  .page-glow::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background:
-      radial-gradient(60% 50% at 15% 0%, var(--glow-1), transparent 70%),
-      radial-gradient(55% 50% at 90% 10%, var(--glow-2), transparent 70%);
-  }
-
+  /* ---- Fon: constellation -------------------------------------------------- */
   .constellation {
     position: absolute;
     inset: 0;
@@ -1513,7 +1386,7 @@
   .card-link:hover,
   .card-link:focus-visible,
   .card-link:active,
-  .card-gradient.card-link:active {
+  .card-fill.card-link:active {
     translate: none;
     scale: none;
   }
@@ -1573,24 +1446,10 @@
   .card,
   .card-link,
   .card-accent,
-  .card-gradient,
+  .card-fill,
   .glass-2,
   .chip {
     border: 1px solid CanvasText;
-  }
-
-  .card-accent {
-    background: Canvas;
-  }
-
-  .card-gradient,
-  .pill-primary,
-  .arrow-disc::before,
-  .grad-dot,
-  .card-ring,
-  .card-glow,
-  .page-glow::before {
-    background-image: none;
   }
 
   .pill {
@@ -1724,7 +1583,7 @@
 }
 
 .gallery-btn:focus-visible {
-  outline: 2px solid var(--c-accent);
+  outline: 2px solid var(--c-focus);
   outline-offset: 3px;
 }
 
@@ -1745,7 +1604,7 @@
   inset: 0 0 auto;
   z-index: 60;
   height: 2px;
-  background: var(--grad-accent);
+  background: var(--c-accent);
   transform-origin: 0 50%;
   pointer-events: none;
 }

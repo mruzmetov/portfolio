@@ -3,12 +3,12 @@ import { joinTitle } from '../../../lib/utils';
 import { BentoCard } from '../../ui/BentoCard';
 import { ArrowRight } from '../../ui/Icons';
 
-/** Bog'lanish kartasi (gradient, interaktiv) → Aloqa bloki */
+/** Bog'lanish kartasi (urg'u fonida, interaktiv) → Aloqa bloki */
 export function CtaCard() {
   return (
     <BentoCard
       area="cta"
-      tone="gradient"
+      tone="fill"
       to={{ pathname: '/', hash: `#${hero.secondaryCta.target}` }}
       className="min-h-[140px] justify-between gap-6"
     >

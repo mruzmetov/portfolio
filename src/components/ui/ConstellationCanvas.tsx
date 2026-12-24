@@ -11,13 +11,13 @@ import { cn } from '../../lib/utils';
  * - Hayot sikli: IntersectionObserver (ko'rinmasa to'xtaydi), visibilitychange (tab yashirilsa to'xtaydi),
  *   ResizeObserver (150ms debounce), kadr chastotasi ≥1024 + aniq pointer'da 60fps, aks holda 30fps.
  * - prefers-reduced-motion: rAF ishga tushmaydi — bitta statik kadr (resize va mavzu almashganda qayta chiziladi).
- * - Ranglar CSS o'zgaruvchilardan (--particle-*) o'qiladi; mavzu almashganda qayta o'qiladi.
+ * - Rang va shaffoflik CSS o'zgaruvchilardan (--particle*) o'qiladi; mavzu almashganda qayta o'qiladi.
  */
 
-type Particle = { x: number; y: number; vx: number; vy: number; r: number; c: 0 | 1 };
+type Particle = { x: number; y: number; vx: number; vy: number; r: number };
 
 type Palette = {
-  rgb: [string, string, string];
+  rgb: string;
   dotAlpha: number;
   lineK: number;
   cursorK: number;
@@ -43,7 +43,7 @@ function readPalette(): Palette {
     return Number.isFinite(value) ? value : fallback;
   };
   return {
-    rgb: [read('--particle-1', '255 122 46'), read('--particle-2', '167 139 250'), read('--particle-3', '232 80 138')],
+    rgb: read('--particle', '194 245 66'),
     dotAlpha: num('--particle-alpha', 0.6),
     lineK: num('--particle-line', 0.18),
     cursorK: num('--particle-cursor', 0.45),
@@ -63,7 +63,6 @@ function makeParticle(w: number, h: number): Particle {
     vx: Math.cos(angle) * speed,
     vy: Math.sin(angle) * speed,
     r: rand(1, 2),
-    c: Math.random() < 0.55 ? 0 : 1,
   };
 }
 
@@ -102,9 +101,9 @@ export function ConstellationCanvas({ density = 1, className }: ConstellationCan
     let inView = false;
     let resizeTimer: number | undefined;
 
-    // Chiziq buferlari: [rang 0..2][pog'ona 0..7] -> koordinatalar (x1, y1, x2, y2, ...)
-    const lineBuckets: number[][][] = [0, 1, 2].map(() => Array.from({ length: LEVELS }, () => []));
-    const cursorBuckets: number[][][] = [0, 1].map(() => Array.from({ length: LEVELS }, () => []));
+    // Chiziq buferlari: [pog'ona 0..7] -> koordinatalar (x1, y1, x2, y2, ...)
+    const lineBuckets: number[][] = Array.from({ length: LEVELS }, () => []);
+    const cursorBuckets: number[][] = Array.from({ length: LEVELS }, () => []);
 
     const computeThresholds = (dist: number) =>
       Array.from({ length: LEVELS }, (_, k) => {
@@ -167,8 +166,8 @@ export function ConstellationCanvas({ density = 1, className }: ConstellationCan
       ctx.clearRect(0, 0, width, height);
       const maxD2 = maxDist * maxDist;
 
-      for (const color of lineBuckets) for (const bucket of color) bucket.length = 0;
-      for (const color of cursorBuckets) for (const bucket of color) bucket.length = 0;
+      for (const bucket of lineBuckets) bucket.length = 0;
+      for (const bucket of cursorBuckets) bucket.length = 0;
 
       const n = particles.length;
       for (let i = 0; i < n; i += 1) {
@@ -181,8 +180,7 @@ export function ConstellationCanvas({ density = 1, className }: ConstellationCan
           if (dy > maxDist || dy < -maxDist) continue;
           const d2 = dx * dx + dy * dy;
           if (d2 >= maxD2) continue;
-          const colorIndex = a.c === b.c ? a.c : 2;
-          lineBuckets[colorIndex][levelOf(d2, thresholds)].push(a.x, a.y, b.x, b.y);
+          lineBuckets[levelOf(d2, thresholds)].push(a.x, a.y, b.x, b.y);
         }
       }
 
@@ -193,42 +191,37 @@ export function ConstellationCanvas({ density = 1, className }: ConstellationCan
           const dy = p.y - pointer.y;
           const d2 = dx * dx + dy * dy;
           if (d2 >= r2) continue;
-          cursorBuckets[p.c][levelOf(d2, cursorThresholds)].push(pointer.x, pointer.y, p.x, p.y);
+          cursorBuckets[levelOf(d2, cursorThresholds)].push(pointer.x, pointer.y, p.x, p.y);
         }
       }
 
       ctx.lineWidth = 1;
-      const strokeBuckets = (buckets: number[][][], k: number) => {
-        for (let c = 0; c < buckets.length; c += 1) {
-          ctx.strokeStyle = `rgb(${palette.rgb[c]})`;
-          for (let level = 0; level < LEVELS; level += 1) {
-            const coords = buckets[c][level];
-            if (coords.length === 0) continue;
-            // Pog'ona o'rtasidagi masofa uchun alfa: (1 − d/D) × k
-            ctx.globalAlpha = (1 - (level + 0.5) / LEVELS) * k;
-            ctx.beginPath();
-            for (let q = 0; q < coords.length; q += 4) {
-              ctx.moveTo(coords[q], coords[q + 1]);
-              ctx.lineTo(coords[q + 2], coords[q + 3]);
-            }
-            ctx.stroke();
+      ctx.strokeStyle = `rgb(${palette.rgb})`;
+      const strokeBuckets = (buckets: number[][], k: number) => {
+        for (let level = 0; level < LEVELS; level += 1) {
+          const coords = buckets[level];
+          if (coords.length === 0) continue;
+          // Pog'ona o'rtasidagi masofa uchun alfa: (1 − d/D) × k
+          ctx.globalAlpha = (1 - (level + 0.5) / LEVELS) * k;
+          ctx.beginPath();
+          for (let q = 0; q < coords.length; q += 4) {
+            ctx.moveTo(coords[q], coords[q + 1]);
+            ctx.lineTo(coords[q + 2], coords[q + 3]);
           }
+          ctx.stroke();
         }
       };
       strokeBuckets(lineBuckets, palette.lineK);
       if (withCursor && pointer) strokeBuckets(cursorBuckets, palette.cursorK);
 
       ctx.globalAlpha = palette.dotAlpha;
-      for (let c = 0; c < 2; c += 1) {
-        ctx.fillStyle = `rgb(${palette.rgb[c]})`;
-        ctx.beginPath();
-        for (const p of particles) {
-          if (p.c !== c) continue;
-          ctx.moveTo(p.x + p.r, p.y);
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        }
-        ctx.fill();
+      ctx.fillStyle = `rgb(${palette.rgb})`;
+      ctx.beginPath();
+      for (const p of particles) {
+        ctx.moveTo(p.x + p.r, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       }
+      ctx.fill();
       ctx.globalAlpha = 1;
     };
 
