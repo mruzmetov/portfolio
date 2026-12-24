@@ -43,7 +43,7 @@ export type Project = {
   links: { live?: string; github?: string };
 };
 
-/** Blog maqolasi: src/posts/<til>/<slug>.md boshidagi ma'lumotlar (o'qiydigan plagin — vite.config.ts) */
+/** Blog maqolasi: src/posts/<til>/<slug>.md boshidagi ma'lumotlar (scripts/posts.ts o'qiydi) */
 export type Post = {
   slug: string;
   title: string;

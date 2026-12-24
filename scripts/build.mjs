@@ -46,8 +46,10 @@ for (const lang of LANGS) {
   // Fayl nomlarida kontent xeshi bor: ikki tilga umumiy bo'laklar ustma-ust tushadi, farqlilari yonma-yon turadi
   cpSync(join(client, 'assets'), join(dist, 'assets'), { recursive: true });
 
-  const font = readdirSync(join(client, 'assets')).find((name) => /^geist-latin-wght-normal-.*\.woff2$/.test(name));
-  const preload = `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />`;
+  const preloadFont = (family) => {
+    const font = readdirSync(join(client, 'assets')).find((name) => name.startsWith(`${family}-latin-wght-normal-`));
+    return `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />`;
+  };
   // Izohlar shablondan olib tashlanadi. React yozgan HTML ichidagi <!-- --> belgilariga tegilmaydi (ular kerak)
   const template = readFileSync(join(client, 'index.html'), 'utf8')
     .replace('<!--seo-->', '%HEAD%')
@@ -59,8 +61,10 @@ for (const lang of LANGS) {
     // 404 sahifasi bitta: Vercel har qanday topilmagan manzilda dist/404.html ni beradi
     if (page.kind === 'not-found' && lang !== 'uz') continue;
 
+    // Maqola matni alohida shriftda (index.css, .article)
+    const fonts = page.kind === 'post' ? ['geist', 'source-serif-4'] : ['geist'];
     const html = template
-      .replace('%HEAD%', () => `${app.headTags(page)}\n    ${preload}`)
+      .replace('%HEAD%', () => [app.headTags(page), ...fonts.map(preloadFont)].join('\n    '))
       .replace(
         '<div id="root"></div>',
         () => `<div id="root" data-page="${page.kind}" data-year="${year}">${app.render(page)}</div>`,

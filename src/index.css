@@ -3,6 +3,7 @@
 /* Shriftlar sayt bilan birga beriladi (Google Fonts'ga so'rov ketmaydi) */
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/source-serif-4";
 
 /* ===========================================================================
    Dizayn tokenlari (design/spec.md v2, 1-bo'lim).
@@ -230,6 +231,8 @@
 
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Faqat maqolalar matni: ʻ va ʼ belgilari to'g'ri chizilgan */
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --breakpoint-hd: 90rem;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1231,26 +1234,37 @@
 
   /* ---- Maqola matni (src/posts/*.md dan tayyorlangan HTML) ------------------ */
   .article {
-    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem);
-    line-height: 1.75;
+    font-family: var(--font-serif);
+    font-size: clamp(1.03125rem, 0.985rem + 0.2vw, 1.15625rem);
+    line-height: 1.7;
     overflow-wrap: break-word;
+    /* Hujjatdagidek: ikki chetga tekis. So'zlar scripts/posts.ts qo'ygan bo'g'in joylaridan ko'chadi */
+    text-align: justify;
+    text-wrap: pretty;
   }
 
   .article > * + * {
     margin-top: 1.25em;
   }
 
-  /* Kirish xatboshisi: yangiliklar saytlaridagidek yirikroq va quyuqroq */
-  .article > p:first-child {
-    font-size: 1.12em;
-    font-weight: 500;
-    line-height: 1.6;
-    letter-spacing: -0.005em;
+  /* Xatboshi abzats bilan boshlanadi, orada bo'sh qator yo'q */
+  .article > p {
+    text-indent: clamp(1.5em, 1em + 2vw, 2em);
+  }
+
+  .article > p + p {
+    margin-top: 0.4em;
+  }
+
+  .article > p:has(> img) {
+    text-indent: 0;
   }
 
   .article :is(h2, h3) {
-    margin-top: 2em;
+    margin-top: 1.6em;
+    font-family: var(--font-sans);
     font-weight: 600;
+    text-align: left;
     line-height: 1.25;
     letter-spacing: -0.02em;
   }
@@ -1300,6 +1314,7 @@
     padding: 1em 1.25em;
     border-radius: var(--r-tile);
     background-color: var(--c-surface-2);
+    text-align: left;
   }
 
   .article code {
