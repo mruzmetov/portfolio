@@ -5,17 +5,19 @@ import { cn, joinTitle } from '../../lib/utils';
 import { EyebrowChip } from './Chip';
 
 type BlockHeaderProps = {
-  meta: SectionMeta;
+  meta: Pick<SectionMeta, 'note' | 'title'>;
   titleId: string;
   intro?: string;
   className?: string;
+  /** Alohida sahifaning (Blog) asosiy sarlavhasi bo'lsa — h1 */
+  as?: 'h1' | 'h2';
 };
 
 /**
  * Blok sarlavhasi: chapda eyebrow chip (meta.note) va h2 (meta.title);
  * ≥1024 da o'ngda intro matni (pastga tekislangan). meta.index va meta.label ko'rsatilmaydi.
  */
-export function BlockHeader({ meta, titleId, intro, className }: BlockHeaderProps) {
+export function BlockHeader({ meta, titleId, intro, className, as: Title = 'h2' }: BlockHeaderProps) {
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref);
   return (
@@ -28,9 +30,9 @@ export function BlockHeader({ meta, titleId, intro, className }: BlockHeaderProp
     >
       <div className="flex min-w-0 flex-col items-start gap-4">
         <EyebrowChip>{meta.note}</EyebrowChip>
-        <h2 id={titleId} className="text-h2">
+        <Title id={titleId} className="text-h2">
           {joinTitle(meta.title)}
-        </h2>
+        </Title>
       </div>
       {intro && <p className="text-body max-w-[60ch] text-muted lg:max-w-[42ch] lg:pb-1">{intro}</p>}
     </div>

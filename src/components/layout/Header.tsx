@@ -36,7 +36,9 @@ export function Header() {
   const isHome = location.pathname === '/';
   const scrolled = useScrolled(8);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
-  const active = useActiveSection(SECTION_IDS, isHome);
+  const section = useActiveSection(SECTION_IDS, isHome);
+  // Bosh sahifada — ko'rinib turgan bo'lim, boshqa joyda — shu sahifaning bandi (Blog)
+  const activeId = isHome ? section : (nav.items.find(({ to }) => to && location.pathname.startsWith(to))?.id ?? null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Menyu qaysi tarix yozuvida ochilgan bo'lsa, faqat o'shanda ochiq: marshrut o'zgarsa
@@ -63,7 +65,7 @@ export function Header() {
           <nav aria-label={nav.mainLabel} className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
               {nav.items.map((item) => {
-                const isActive = isHome && active === item.id;
+                const isActive = activeId === item.id;
                 return (
                   <li key={item.id} className="relative">
                     {isActive && (
@@ -76,6 +78,7 @@ export function Header() {
                     )}
                     <SectionLink
                       sectionId={item.id}
+                      to={item.to}
                       aria-current={isActive ? 'location' : undefined}
                       className={cn(
                         'relative inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm xl:px-3.5 font-medium text-text transition-colors',
@@ -119,7 +122,7 @@ export function Header() {
       <MobileMenu
         open={menuOpen}
         onClose={closeMenu}
-        activeId={isHome ? active : null}
+        activeId={activeId}
         returnFocusRef={menuButtonRef}
       />
     </>

@@ -140,6 +140,7 @@ export function MobileMenu({ open, onClose, activeId, returnFocusRef }: MobileMe
                     <motion.li key={item.id} variants={itemVariants}>
                       <SectionLink
                         sectionId={item.id}
+                        to={item.to}
                         onClick={onClose}
                         aria-current={isActive ? 'location' : undefined}
                         className={cn(

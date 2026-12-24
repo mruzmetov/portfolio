@@ -1,5 +1,6 @@
 /**
  * Saytdagi BARCHA ko'rinadigan matnlar (o'zbekcha) shu faylda. Komponentlar faqat shu fayldan o'qiydi.
+ * Faqat blog maqolalari alohida: `src/posts/uz/*.md`.
  * Inglizcha nusxasi — `content.en.ts`: bu yerda matn o'zgarsa, u yerda ham yangilang.
  * Tilga bog'liq bo'lmagan narsalar (kontaktlar, sanalar, turlar) — `shared.ts`.
  *
@@ -8,16 +9,20 @@
  */
 import {
   avatarImage,
+  BLOG_PATH,
   careerStartYear,
   contactLinks,
   currentYear,
   email,
   portraitImage,
   shot,
+  sortPosts,
   yearsOfExperience,
   type ExperienceItem,
   type ImageAsset,
+  type NavItem,
   type NowItem,
+  type Post,
   type Project,
   type SectionMeta,
   type Service,
@@ -51,6 +56,7 @@ const YEARS = `${yearsOfExperience}+ yil`;
 export const seo = {
   title: 'Mohirbek Ruzmetov — Full-stack dasturchi',
   titleTemplate: '{title} — Mohirbek Ruzmetov',
+  postTitleTemplate: '{title} — {author}',
   description:
     'Mohirbek Ruzmetov — Xorazmdagi full-stack dasturchi. Veb-saytlar, React ilovalar, REST API va Telegram botlar yarataman, serverga joylab beraman.',
   siteName: 'Mohirbek Ruzmetov',
@@ -76,6 +82,26 @@ export const profile = {
 export const contacts = { email, links: contactLinks };
 
 // ---------------------------------------------------------------------------
+// Blog (maqolalarning o'zi — src/posts/uz/*.md)
+// ---------------------------------------------------------------------------
+
+export const posts = sortPosts(import.meta.glob<Post>('../posts/uz/*.md', { eager: true, query: '?meta', import: 'default' }));
+
+export const blog = {
+  title: ['Blog'],
+  note: 'Maqolalar',
+  description: 'Mohirbek Ruzmetov saytida eʼlon qilingan maqolalar.',
+  back: 'Barcha maqolalar',
+  views: 'Koʻrishlar soni',
+  notFound: {
+    code: '404',
+    title: 'Maqola topilmadi',
+    text: 'Bunday maqola mavjud emas yoki manzili oʻzgargan. Barcha maqolalar roʻyxatiga qayting.',
+    cta: 'Barcha maqolalar',
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Navigatsiya va umumiy UI matnlari
 // ---------------------------------------------------------------------------
 
@@ -86,8 +112,10 @@ export const nav = {
     { id: 'men-haqimda', label: 'Men haqimda' },
     { id: 'konikmalar', label: 'Koʻnikmalar' },
     { id: 'tajriba', label: 'Tajriba' },
+    // Shu tilda maqola bo'lmasa, menyuda ham chiqmaydi
+    ...(posts.length > 0 ? [{ id: 'blog', label: 'Blog', to: BLOG_PATH }] : []),
     { id: 'aloqa', label: 'Aloqa' },
-  ],
+  ] as NavItem[],
   cta: 'Bogʻlanish',
   ctaTarget: 'aloqa',
   mainLabel: 'Asosiy navigatsiya',

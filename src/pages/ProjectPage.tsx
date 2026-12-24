@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { BackLink } from '../components/ui/BackLink';
 import { BentoCard } from '../components/ui/BentoCard';
 import { BentoGrid } from '../components/ui/BentoGrid';
 import { Chip } from '../components/ui/Chip';
-import { ArrowLeft, ArrowRight, ArrowUpRight, GitHub } from '../components/ui/Icons';
+import { ArrowRight, ArrowUpRight, GitHub } from '../components/ui/Icons';
 import { Lightbox } from '../components/ui/Lightbox';
 import { Media } from '../components/ui/Media';
 import { PillButton } from '../components/ui/PillButton';
@@ -36,15 +37,7 @@ function ProjectDetail({ index }: { index: number }) {
       <div className="shell">
         {/* Orqaga havola va hisoblagich */}
         <div className="fade-in mb-(--block-head-gap) flex items-center justify-between gap-4">
-          <Link
-            to={backTo}
-            className="group/row inline-flex min-h-11 items-center gap-3 rounded-full border border-border-strong py-1.5 pl-1.5 pr-5 text-[15px] font-medium text-text transition-colors hover:bg-surface-2"
-          >
-            <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-surface-2">
-              <ArrowLeft size={16} />
-            </span>
-            {t.back}
-          </Link>
+          <BackLink to={backTo}>{t.back}</BackLink>
           <p className="label-mono text-muted">
             {pad2(index + 1)} {sep} {total}
           </p>

@@ -4,16 +4,20 @@
  */
 import {
   avatarImage,
+  BLOG_PATH,
   careerStartYear,
   contactLinks,
   currentYear,
   email,
   portraitImage,
   shot,
+  sortPosts,
   yearsOfExperience,
   type ExperienceItem,
   type ImageAsset,
+  type NavItem,
   type NowItem,
+  type Post,
   type Project,
   type SectionMeta,
   type Service,
@@ -44,6 +48,7 @@ const YEARS = `${yearsOfExperience}+ years`;
 export const seo = {
   title: 'Mohirbek Ruzmetov — Full-stack developer',
   titleTemplate: '{title} — Mohirbek Ruzmetov',
+  postTitleTemplate: '{title} — {author}',
   description:
     'Mohirbek Ruzmetov is a full-stack developer from Khorezm, Uzbekistan. I build websites, React apps, REST APIs and Telegram bots, and deploy them to production.',
   siteName: 'Mohirbek Ruzmetov',
@@ -69,6 +74,26 @@ export const profile = {
 export const contacts = { email, links: contactLinks };
 
 // ---------------------------------------------------------------------------
+// Blog (maqolalarning o'zi — src/posts/en/*.md)
+// ---------------------------------------------------------------------------
+
+export const posts = sortPosts(import.meta.glob<Post>('../posts/en/*.md', { eager: true, query: '?meta', import: 'default' }));
+
+export const blog = {
+  title: ['Blog'],
+  note: 'Articles',
+  description: 'Articles published on Mohirbek Ruzmetov’s website.',
+  back: 'All articles',
+  views: 'Views',
+  notFound: {
+    code: '404',
+    title: 'Article not found',
+    text: 'This article does not exist or its address has changed. Go back to the list of articles.',
+    cta: 'All articles',
+  },
+};
+
+// ---------------------------------------------------------------------------
 // Navigatsiya va umumiy UI matnlari
 // ---------------------------------------------------------------------------
 
@@ -79,8 +104,9 @@ export const nav = {
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
+    ...(posts.length > 0 ? [{ id: 'blog', label: 'Blog', to: BLOG_PATH }] : []),
     { id: 'contact', label: 'Contact' },
-  ],
+  ] as NavItem[],
   cta: 'Contact me',
   ctaTarget: 'contact',
   mainLabel: 'Main navigation',

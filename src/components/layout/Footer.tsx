@@ -127,7 +127,11 @@ export function Footer() {
               <ul className="mt-3 flex flex-col">
                 {nav.items.map((item) => (
                   <li key={item.id}>
-                    <SectionLink sectionId={item.id} className="group/row inline-flex min-h-11 items-center gap-2 text-body">
+                    <SectionLink
+                      sectionId={item.id}
+                      to={item.to}
+                      className="group/row inline-flex min-h-11 items-center gap-2 text-body"
+                    >
                       <span>{item.label}</span>
                       <ArrowRight size={14} className="nudge nudge-x shrink-0 text-muted" />
                     </SectionLink>
