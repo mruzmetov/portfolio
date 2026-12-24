@@ -1191,6 +1191,8 @@
   .article img {
     margin-inline: auto;
     border-radius: var(--r-media);
+    /* Rasm yuklanguncha oq bo'shliq emas, uning o'rni ko'rinib turadi */
+    background-color: var(--c-surface-2);
   }
 
   .article > figure,
