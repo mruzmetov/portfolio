@@ -91,6 +91,8 @@ for (const file of htmlFiles) {
 for (const [url, file] of canonicals) {
   const html = read(file);
   const alternates = [...html.matchAll(/hreflang="(uz|en)" href="([^"]+)"/g)];
+  // Maqolalar tarjima qilinmaydi: blog sahifalarida boshqa til ko'rsatilmaydi
+  if (/^(en\/)?blog\//.test(file) && alternates.length === 0) continue;
   if (alternates.length !== 2) errors.push(`${file}: hreflang soni ${alternates.length}`);
   for (const [, , href] of alternates) {
     const other = canonicals.get(href);

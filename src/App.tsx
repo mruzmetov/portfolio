@@ -6,7 +6,7 @@ import { Header } from './components/layout/Header';
 import { ScrollManager } from './components/layout/ScrollManager';
 import { ScrollProgress } from './components/layout/ScrollProgress';
 import { SkipLink } from './components/layout/SkipLink';
-import { projectPath } from './data/content';
+import { BLOG_PATH, postPath, projectPath } from './data/content';
 import { useMarkLoaded } from './hooks/useReveal';
 import { ThemeProvider } from './hooks/useTheme';
 import { HomePage } from './pages/HomePage';
@@ -14,10 +14,12 @@ import { HomePage } from './pages/HomePage';
 type AppProps = {
   /** Brauzerda — alohida bo'lak (lazy), serverda va shu sahifaning o'zi ochilganda — tayyor komponent */
   ProjectPage: ComponentType;
+  BlogPage: ComponentType;
+  PostPage: ComponentType;
   NotFoundPage: ComponentType;
 };
 
-export default function App({ ProjectPage, NotFoundPage }: AppProps) {
+export default function App({ ProjectPage, BlogPage, PostPage, NotFoundPage }: AppProps) {
   useMarkLoaded();
   return (
     <ThemeProvider>
@@ -33,6 +35,8 @@ export default function App({ ProjectPage, NotFoundPage }: AppProps) {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path={projectPath(':slug')} element={<ProjectPage />} />
+                <Route path={BLOG_PATH} element={<BlogPage />} />
+                <Route path={postPath(':slug')} element={<PostPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

@@ -2,7 +2,8 @@
  * Saytni yig'adi: `npm run build` (oldin `tsc -b` turlarni tekshiradi).
  *
  * 1. Har bir til uchun ikkita build: brauzer uchun va HTML tayyorlash uchun (src/entry-server.tsx).
- * 2. Har bir sahifa alohida tayyor HTML fayl bo'ladi: dist/index.html, dist/loyiha/<slug>/index.html, dist/en/...
+ * 2. Har bir sahifa alohida tayyor HTML fayl bo'ladi: dist/index.html, dist/loyiha/<slug>/index.html,
+ *    dist/blog/<slug>/index.html, dist/en/...
  * 3. 404.html, sitemap.xml va robots.txt yoziladi.
  */
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -72,10 +73,7 @@ for (const lang of LANGS) {
     writeFileSync(join(dist, file), html);
     count += 1;
 
-    if (page.kind !== 'not-found') {
-      const origin = new URL(app.pageUrl('/')).origin;
-      sitemap.push({ url: app.pageUrl(path), lang, other: app.locale.other.lang, otherUrl: origin + app.otherLanguagePath(path) });
-    }
+    if (page.kind !== 'not-found') sitemap.push({ url: app.pageUrl(path), alternates: app.alternates(page) });
   }
 }
 
@@ -86,11 +84,11 @@ writeFileSync(
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${sitemap
   .map(
-    ({ url, lang, other, otherUrl }) => `  <url>
+    ({ url, alternates }) => `  <url>
     <loc>${url}</loc>
-    <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="${lang}" href="${url}"/>
-    <xhtml:link rel="alternate" hreflang="${other}" href="${otherUrl}"/>
+    <lastmod>${today}</lastmod>${alternates
+      .map((alternate) => `\n    <xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${alternate.url}"/>`)
+      .join('')}
   </url>`,
   )
   .join('\n')}

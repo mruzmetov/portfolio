@@ -43,6 +43,25 @@ export type Project = {
   links: { live?: string; github?: string };
 };
 
+/** Blog maqolasi: src/posts/<til>/<slug>.md boshidagi ma'lumotlar (o'qiydigan plagin — vite.config.ts) */
+export type Post = {
+  slug: string;
+  title: string;
+  category: string;
+  author: string;
+  /** Lavozimi: maqola oxiridagi imzoda chiqadi */
+  authorRole?: string;
+  /** YYYY-MM-DD */
+  date: string;
+  /** Birinchi xatboshi (kartadagi qisqa matn) */
+  excerpt: string;
+  /** Uning qisqartirilgani (meta description) */
+  description: string;
+};
+
+/** Menyu bandi: bosh sahifadagi bo'lim (`/#<id>`) yoki `to` berilsa — alohida sahifa */
+export type NavItem = { id: string; label: string; to?: string };
+
 export type SectionMeta = {
   id: string;
   index: string;
@@ -66,6 +85,18 @@ export type ExperienceItem = {
 };
 
 export type NowItem = { id: 'building' | 'freelance' | 'servers'; label: string; title: string; text: string };
+
+// ---------------------------------------------------------------------------
+// Blog
+// ---------------------------------------------------------------------------
+
+export const BLOG_PATH = '/blog';
+
+export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
+
+/** import.meta.glob natijasi -> maqolalar ro'yxati, yangisi birinchi */
+export const sortPosts = (files: Record<string, Post>): Post[] =>
+  Object.values(files).sort((a, b) => b.date.localeCompare(a.date));
 
 // ---------------------------------------------------------------------------
 // Sanalar

@@ -7,7 +7,7 @@
     "dev": "vite --port 5173 --strictPort",
     "dev:en": "vite --mode en --port 5174 --strictPort --open /en",
     "build": "tsc -b && node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node --test scripts/form.test.mjs",
+    "check": "node scripts/check.mjs && node --test scripts/*.test.mjs",
     "typecheck": "tsc -b",
     "preview": "vite preview --port 4173 --strictPort"
   },
@@ -24,6 +24,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "marked": "^18.4.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"

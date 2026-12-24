@@ -11,6 +11,12 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/api/views",
+      "destination": "https://br-dark-union-bhrfa0id-views.compute.c-10.eu-central-1.aws.neon.tech/"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

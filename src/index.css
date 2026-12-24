@@ -1229,6 +1229,76 @@
     resize: vertical;
   }
 
+  /* ---- Maqola matni (src/posts/*.md dan tayyorlangan HTML) ------------------ */
+  .article {
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem);
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  .article > * + * {
+    margin-top: 1.25em;
+  }
+
+  .article :is(h2, h3) {
+    margin-top: 2em;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .article h2 {
+    font-size: 1.4em;
+  }
+
+  .article h3 {
+    font-size: 1.15em;
+  }
+
+  .article :is(ul, ol) {
+    padding-left: 1.4em;
+  }
+
+  .article ul {
+    list-style: disc;
+  }
+
+  .article ol {
+    list-style: decimal;
+  }
+
+  .article li + li {
+    margin-top: 0.4em;
+  }
+
+  .article a {
+    color: var(--c-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .article blockquote {
+    padding-left: 1.25em;
+    border-left: 3px solid var(--c-accent);
+    color: var(--c-muted);
+  }
+
+  .article img {
+    border-radius: var(--r-media);
+  }
+
+  .article pre {
+    overflow-x: auto;
+    padding: 1em 1.25em;
+    border-radius: var(--r-tile);
+    background-color: var(--c-surface-2);
+  }
+
+  .article code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
   /* ---- Havolalar ----------------------------------------------------------- */
   .text-link {
     color: var(--c-text);

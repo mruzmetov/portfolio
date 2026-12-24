@@ -4,12 +4,14 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import { emailDraftUrl, locale, telegramDraftUrl } from './data/content';
-import { otherLanguagePath, pageUrl } from './lib/locale';
+import { pageUrl } from './lib/locale';
+import BlogPage from './pages/BlogPage';
 import NotFoundPage from './pages/NotFoundPage';
+import PostPage from './pages/PostPage';
 import ProjectPage from './pages/ProjectPage';
-import { headTags, pagePath, pages, type Page } from './seo';
+import { alternates, headTags, pagePath, pages, type Page } from './seo';
 
-export { emailDraftUrl, headTags, locale, otherLanguagePath, pagePath, pages, pageUrl, telegramDraftUrl };
+export { alternates, emailDraftUrl, headTags, locale, pagePath, pages, pageUrl, telegramDraftUrl };
 
 export function render(page: Page): string {
   const path = pagePath(page);
@@ -17,7 +19,7 @@ export function render(page: Page): string {
   return renderToString(
     <StrictMode>
       <StaticRouter basename={locale.basename} location={location}>
-        <App ProjectPage={ProjectPage} NotFoundPage={NotFoundPage} />
+        <App ProjectPage={ProjectPage} BlogPage={BlogPage} PostPage={PostPage} NotFoundPage={NotFoundPage} />
       </StaticRouter>
     </StrictMode>,
   );
