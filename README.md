@@ -85,6 +85,20 @@ Keyingi xatboshi. Orada bo'sh qator qoldiring.
 
 `scripts/build.mjs` har bir til uchun saytni yig'adi va har bir sahifani tayyor HTML qilib yozadi: `/`, `/loyiha/<slug>`, `/blog`, `/blog/<slug>`, `/en`, `/en/project/<slug>`, `404.html`. `sitemap.xml` va `robots.txt` ham shu yerda yaratiladi. Shuning uchun qidiruv tizimlari va ijtimoiy tarmoqlar matnni JavaScript'siz o'qiydi.
 
+## Ko'rishlar soni
+
+Maqola ochilganda brauzer `/api/views` ga murojaat qiladi, Vercel uni Neon'dagi funksiyaga uzatadi (`vercel.json`, `rewrites`). Funksiya ham, baza ham Neon'dagi `portfolio` loyihasida, kodi — `functions/views/index.mjs`.
+
+- Har maqola uchun faqat bitta son saqlanadi, o'quvchi haqida hech narsa yozilmaydi.
+- Bir tashrifda sahifa yangilansa ham bitta ko'rish sanaladi, qidiruv robotlari sanalmaydi.
+- Hisoblagich javob bermasa, faqat raqam ko'rinmaydi, sahifa ishlayveradi.
+
+Funksiya kodi o'zgarsa, uni alohida joylash kerak (Vercel buni qilmaydi):
+
+```bash
+npx neon functions deploy views --src functions/views/index.mjs --project-id flat-butterfly-42463574
+```
+
 ## Joylash (Vercel)
 
 `main` ga push qilinganda Vercel saytni o'zi yangilaydi. `vercel.json` da build buyrug'i, xavfsizlik sarlavhalari (CSP va boshqalar), kesh qoidalari va demo saytlar uchun yo'naltirish sozlangan. Har push'da GitHub Actions ham build va tekshiruvni ishga tushiradi (`.github/workflows/ci.yml`).
