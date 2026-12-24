@@ -85,7 +85,7 @@ export const contacts = { email, links: contactLinks };
 // Blog (maqolalarning o'zi — src/posts/uz/*.md)
 // ---------------------------------------------------------------------------
 
-export const posts = sortPosts(import.meta.glob<Post>('../posts/uz/*.md', { eager: true, query: '?meta', import: 'default' }));
+export const posts = sortPosts(import.meta.glob<Post | null>('../posts/uz/*.md', { eager: true, query: '?meta', import: 'default' }));
 
 export const blog = {
   title: ['Blog'],
@@ -94,7 +94,8 @@ export const blog = {
   back: 'Barcha maqolalar',
   more: 'Boshqa maqolalar',
   views: 'Koʻrishlar soni',
-  readingTime: '{minutes} daqiqalik oʻqish',
+  reading: 'Oʻqish vaqti',
+  minutes: '{minutes} daqiqa',
   photo: 'Foto:',
   share: {
     title: 'Ulashish',
@@ -608,8 +609,9 @@ export const sections = {
     title: ['Ish', 'jarayoni'],
   },
   now: { id: 'hozir', index: '(07)', label: 'Hozir', note: 'Shu kunlarda', title: ['Hozir'] },
-  faq: { id: 'savol-javob', index: '(08)', label: 'Savol-javob', note: `${faq.length} ta savol`, title: ['Savol-', 'javob'] },
-  contact: { id: 'aloqa', index: '(09)', label: 'Aloqa', note: 'Telegram yoki email', title: ['Loyihangiz', 'bormi?'] },
+  blog: { id: 'blog', index: '(08)', label: 'Blog', note: blog.note, title: blog.title },
+  faq: { id: 'savol-javob', index: '(09)', label: 'Savol-javob', note: `${faq.length} ta savol`, title: ['Savol-', 'javob'] },
+  contact: { id: 'aloqa', index: '(10)', label: 'Aloqa', note: 'Telegram yoki email', title: ['Loyihangiz', 'bormi?'] },
 } satisfies Record<string, SectionMeta>;
 
 // ---------------------------------------------------------------------------

@@ -36,7 +36,8 @@ const siteUrl = matches(read('index.html'), /<link rel="canonical" href="(https:
 for (const file of htmlFiles) {
   const html = read(file);
   const fail = (message) => errors.push(`${file}: ${message}`);
-  const isDemo = file.startsWith('demo/');
+  // Demo saytlar va blog tahrirlagichi: alohida sahifalar, ularda faqat havola va fayllar tekshiriladi
+  const isSeparate = /^(demo|admin)\//.test(file);
   const markup = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
 
   // Ichki havolalar va fayllar
@@ -54,7 +55,7 @@ for (const file of htmlFiles) {
     else if (hash && !readFileSync(target, 'utf8').includes(`id="${hash}"`)) fail(`#${hash} bo'limi yo'q: ${link}`);
   }
 
-  if (isDemo) continue;
+  if (isSeparate) continue;
 
   // Asosiy teglar
   const title = matches(html, /<title>([^<]+)<\/title>/g);
@@ -62,7 +63,9 @@ for (const file of htmlFiles) {
   if (matches(html, /<meta name="description" content="([^"]+)"/g).length !== 1) fail('description yo‘q yoki ortiqcha');
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail('h1 bitta bo‘lishi kerak');
   if (!/<html lang="(uz|en)" data-theme="light">/.test(html)) fail('<html> tili yoki yorug‘ mavzu noto‘g‘ri');
-  if (/TODO|undefined|\[object Object\]|%[A-Z_]{3,}%/.test(markup)) fail('sahifada qoralama matn qolgan');
+  // Kod bo'laklari hisobga olinmaydi: dasturlash haqidagi maqolada "undefined" ham, oddiy apostrof ham bo'lishi mumkin
+  const prose = markup.replace(/<(pre|code)[\s>][\s\S]*?<\/\1>/g, ' ');
+  if (/TODO|undefined|\[object Object\]|%[A-Z_]{3,}%/.test(prose)) fail('sahifada qoralama matn qolgan');
   const ids = matches(markup, /\sid="([^"]+)"/g);
   const repeated = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (repeated.length) fail(`takror id: ${[...new Set(repeated)].join(', ')}`);
@@ -81,7 +84,7 @@ for (const file of htmlFiles) {
 
   // O'zbekcha matnda oʻ/gʻ va tutuq belgisi bir xil yozilsin (ʻ va ʼ)
   if (html.includes('<html lang="uz"')) {
-    const text = decode(markup.replace(/<[^>]+>/g, ' ')).replaceAll('&#x27;', "'");
+    const text = decode(prose.replace(/<[^>]+>/g, ' ')).replace(/&#(x27|39);/g, "'");
     const wrong = text.match(/\p{L}+['’‘`]\p{L}+/gu);
     if (wrong) fail(`apostrof ʻ yoki ʼ bo‘lishi kerak: ${[...new Set(wrong)].join(', ')}`);
   }

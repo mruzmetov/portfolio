@@ -1,8 +1,8 @@
-import { postCover, postPath, type Post } from '../../data/content';
+import { postPath, type Post } from '../../data/content';
 import { cn } from '../../lib/utils';
 import { BentoCard } from './BentoCard';
 import { Chip } from './Chip';
-import { ArrowRight } from './Icons';
+import { ArrowRight, Book } from './Icons';
 import { Media } from './Media';
 import { PostMeta } from './PostMeta';
 
@@ -11,37 +11,43 @@ type PostCardProps = {
   views: Record<string, number> | null;
   /** Butun qatorni egallaydi: ≥768 da rasm chapda, matn o'ngda */
   lead?: boolean;
+  /** Rasm birinchi ekranda turibdi: kutmasdan yuklanadi */
+  priority?: boolean;
   /** Sarlavha darajasi: ro'yxatda h2, maqola ostidagi "Boshqa maqolalar" da h3 */
   heading?: 'h2' | 'h3';
 };
 
 /** Maqola kartasi: rasm, yo'nalish, sarlavha, muallif, qisqa matn, sana va ko'rishlar soni */
-export function PostCard({ post, views, lead = false, heading: Heading = 'h2' }: PostCardProps) {
-  const cover = postCover(post);
-  const row = lead && cover;
+export function PostCard({ post, views, lead = false, priority = false, heading: Heading = 'h2' }: PostCardProps) {
+  const { cover } = post;
 
   return (
     <BentoCard
       as="li"
       to={postPath(post.slug)}
       size="lg"
-      pad={cover ? 'inset' : 'default'}
+      pad="inset"
       wrapperClassName={lead ? 'md:col-span-2' : undefined}
-      className={row ? 'md:flex-row' : undefined}
+      className={lead ? 'md:flex-row' : undefined}
     >
-      {cover && (
-        <div className={cn('relative aspect-[16/9]', row && 'md:aspect-auto md:min-h-[340px] md:w-1/2 md:shrink-0')}>
+      <div className={cn('relative aspect-[16/9]', lead && 'md:aspect-auto md:min-h-[340px] md:w-1/2 md:shrink-0')}>
+        {cover ? (
           <Media
             asset={cover}
             fill
             decorative
-            priority={lead}
+            priority={priority}
             className="rounded-(--r-media)"
-            sizes={row ? '(min-width: 768px) 50vw, 92vw' : '(min-width: 768px) 46vw, 92vw'}
+            sizes={lead ? '(min-width: 768px) 50vw, 92vw' : '(min-width: 768px) 46vw, 92vw'}
           />
-        </div>
-      )}
-      <div className={cn('flex flex-1 flex-col', cover && 'px-3 pb-3 pt-5 lg:px-5 lg:pb-5', row && 'md:min-w-0 md:px-5 md:py-4 lg:px-8 lg:py-7')}>
+        ) : (
+          // Rasmsiz maqola ham qo'shni kartalar bilan bir xil turadi
+          <div aria-hidden="true" className="absolute inset-0 grid place-items-center rounded-(--r-media) bg-surface-2 text-muted">
+            <Book size={48} />
+          </div>
+        )}
+      </div>
+      <div className={cn('flex flex-1 flex-col px-3 pb-3 pt-5 lg:px-5 lg:pb-5', lead && 'md:min-w-0 md:px-5 md:py-4 lg:px-8 lg:py-7')}>
         <Chip className="chip-accent self-start">{post.category}</Chip>
         <Heading className="text-title mt-4 uppercase">{post.title}</Heading>
         <p className="text-body mt-4 font-medium">{post.author}</p>

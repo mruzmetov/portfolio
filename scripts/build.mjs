@@ -4,12 +4,14 @@
  * 1. Har bir til uchun ikkita build: brauzer uchun va HTML tayyorlash uchun (src/entry-server.tsx).
  * 2. Har bir sahifa alohida tayyor HTML fayl bo'ladi: dist/index.html, dist/loyiha/<slug>/index.html,
  *    dist/blog/<slug>/index.html, dist/en/...
- * 3. 404.html, sitemap.xml va robots.txt yoziladi.
+ * 3. Maqola rasmlarining kichik nusxalari va ulashish rasmlari yasaladi (scripts/photos.ts).
+ * 4. 404.html, sitemap.xml va robots.txt yoziladi.
  */
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
+import { writePhotos, writeShareImage } from './photos.ts';
 
 process.env.NODE_ENV = 'production';
 
@@ -36,6 +38,7 @@ await Promise.all(
 );
 
 cpSync(join(root, 'public'), dist, { recursive: true });
+await writePhotos(dist);
 
 const year = new Date().getUTCFullYear();
 const sitemap = [];
@@ -63,11 +66,13 @@ for (const lang of LANGS) {
 
     // Maqola matni alohida shriftda (index.css, .article)
     const fonts = page.kind === 'post' ? ['geist', 'source-serif-4'] : ['geist'];
+    const slug = page.kind === 'post' ? ` data-slug="${page.slug}"` : '';
+    const content = await app.render(page);
     const html = template
       .replace('%HEAD%', () => [app.headTags(page), ...fonts.map(preloadFont)].join('\n    '))
       .replace(
         '<div id="root"></div>',
-        () => `<div id="root" data-page="${page.kind}" data-year="${year}">${app.render(page)}</div>`,
+        () => `<div id="root" data-page="${page.kind}"${slug} data-year="${year}">${content}</div>`,
       );
 
     const path = app.pagePath(page);
@@ -77,20 +82,26 @@ for (const lang of LANGS) {
     writeFileSync(join(dist, file), html);
     count += 1;
 
-    if (page.kind !== 'not-found') sitemap.push({ url: app.pageUrl(path), alternates: app.alternates(page) });
+    if (page.kind !== 'not-found') {
+      sitemap.push({ url: app.pageUrl(path), date: app.pageDate(page), alternates: app.alternates(page) });
+    }
+  }
+
+  // Ulashish rasmi maqola rasmidan yasaladi. public/og/<slug>.jpg qo'lda tayyorlangan bo'lsa, o'sha qoladi
+  for (const { slug, cover } of app.posts) {
+    const image = join(dist, 'og', `${slug}.jpg`);
+    if (cover && !existsSync(image)) await writeShareImage(cover.src, image, cover.position);
   }
 }
 
-const today = new Date().toISOString().slice(0, 10);
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${sitemap
   .map(
-    ({ url, alternates }) => `  <url>
-    <loc>${url}</loc>
-    <lastmod>${today}</lastmod>${alternates
+    ({ url, date, alternates }) => `  <url>
+    <loc>${url}</loc>${date ? `\n    <lastmod>${date}</lastmod>` : ''}${alternates
       .map((alternate) => `\n    <xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${alternate.url}"/>`)
       .join('')}
   </url>`,

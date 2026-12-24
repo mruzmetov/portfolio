@@ -49,6 +49,12 @@ export function pagePath(page: Page): string {
   }
 }
 
+/** Sahifa qachon yangilangani (sitemap uchun). Faqat aniq ma'lum bo'lsa, ya'ni blogda: qolgan sahifalarda sana yozilmaydi. */
+export function pageDate(page: Page): string | undefined {
+  if (page.kind === 'blog') return posts[0]?.date;
+  return page.kind === 'post' ? posts.find(({ slug }) => slug === page.slug)?.date : undefined;
+}
+
 /** Sahifaning ikkala tildagi manzili (hreflang va sitemap uchun). Maqolalar tarjima qilinmaydi: blogda bo'sh. */
 export function alternates(page: Page): { lang: string; url: string }[] {
   if (page.kind === 'blog' || page.kind === 'post') return [];
@@ -85,6 +91,8 @@ type PageMeta = {
   author: string;
   type: 'website' | 'article';
   image: string;
+  /** Maqola sanasi */
+  published?: string;
   /** schema.org ma'lumoti */
   graph: object;
 };
@@ -134,13 +142,14 @@ function describe(page: ContentPage): PageMeta {
 
     case 'post': {
       const post = posts.find(({ slug }) => slug === page.slug)!;
-      const image = ogImage(post.photoAlt ? post.slug : 'blog');
+      const image = ogImage(post.cover ? post.slug : 'blog');
       return {
         title: fillTemplate(seo.postTitleTemplate, { title: post.title, author: post.author }),
         description: post.description,
         author: post.author,
         type: 'article',
         image,
+        published: post.date,
         graph: {
           '@type': 'Article',
           headline: post.title,
@@ -150,7 +159,7 @@ function describe(page: ContentPage): PageMeta {
           inLanguage: locale.lang,
           datePublished: post.date,
           articleSection: post.category,
-          author: { '@type': 'Person', name: post.author, jobTitle: post.authorRole },
+          author: post.author === profile.fullName ? person() : { '@type': 'Person', name: post.author, jobTitle: post.authorRole },
           publisher: person(),
         },
       };
@@ -172,7 +181,7 @@ export function headTags(page: Page): string {
     return [...tags, meta('robots', 'noindex')].join('\n    ');
   }
 
-  const { title, description, author, type, image, graph } = describe(page);
+  const { title, description, author, type, image, published, graph } = describe(page);
   const url = pageUrl(pagePath(page));
   const languages = alternates(page);
   const uzbek = languages.find(({ lang }) => lang === 'uz');
@@ -191,6 +200,7 @@ export function headTags(page: Page): string {
     og('image', image),
     og('image:width', '1200'),
     og('image:height', '630'),
+    ...(published ? [`<meta property="article:published_time" content="${published}" />`] : []),
     meta('twitter:card', 'summary_large_image'),
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...graph }).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ');

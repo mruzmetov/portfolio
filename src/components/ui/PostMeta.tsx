@@ -13,7 +13,7 @@ type PostMetaProps = {
 /** Maqola sanasi, o'qish vaqti va ko'rishlar soni */
 export function PostMeta({ post, views, withReadingTime = false }: PostMetaProps) {
   return (
-    <p className="text-small flex flex-wrap items-center gap-x-5 gap-y-1 font-medium text-muted">
+    <p className="text-small flex flex-wrap items-center gap-x-4 gap-y-1 font-medium text-muted sm:gap-x-5">
       <span className="inline-flex items-center gap-2">
         <Calendar size={18} />
         <time dateTime={post.date}>{post.date.split('-').reverse().join('.')}</time>
@@ -21,7 +21,8 @@ export function PostMeta({ post, views, withReadingTime = false }: PostMetaProps
       {withReadingTime && (
         <span className="inline-flex items-center gap-2">
           <Clock size={18} />
-          {fillTemplate(blog.readingTime, { minutes: String(post.minutes) })}
+          <span className="sr-only">{blog.reading}: </span>
+          {fillTemplate(blog.minutes, { minutes: String(post.minutes) })}
         </span>
       )}
       {views && (

@@ -77,7 +77,7 @@ export const contacts = { email, links: contactLinks };
 // Blog (maqolalarning o'zi — src/posts/en/*.md)
 // ---------------------------------------------------------------------------
 
-export const posts = sortPosts(import.meta.glob<Post>('../posts/en/*.md', { eager: true, query: '?meta', import: 'default' }));
+export const posts = sortPosts(import.meta.glob<Post | null>('../posts/en/*.md', { eager: true, query: '?meta', import: 'default' }));
 
 export const blog = {
   title: ['Blog'],
@@ -86,7 +86,8 @@ export const blog = {
   back: 'All articles',
   more: 'More articles',
   views: 'Views',
-  readingTime: '{minutes} min read',
+  reading: 'Reading time',
+  minutes: '{minutes} min',
   photo: 'Photo:',
   share: {
     title: 'Share',
@@ -578,8 +579,9 @@ export const sections = {
   experience: { id: 'experience', index: '(05)', label: 'Experience', note: YEARS, title: ['Experience'] },
   process: { id: 'process', index: '(06)', label: 'Process', note: `${processSteps.length} stages`, title: ['How', 'I work'] },
   now: { id: 'now', index: '(07)', label: 'Now', note: 'These days', title: ['Now'] },
-  faq: { id: 'faq', index: '(08)', label: 'FAQ', note: `${faq.length} questions`, title: ['Questions', 'and answers'] },
-  contact: { id: 'contact', index: '(09)', label: 'Contact', note: 'Telegram or email', title: ['Have a', 'project?'] },
+  blog: { id: 'blog', index: '(08)', label: 'Blog', note: blog.note, title: blog.title },
+  faq: { id: 'faq', index: '(09)', label: 'FAQ', note: `${faq.length} questions`, title: ['Questions', 'and answers'] },
+  contact: { id: 'contact', index: '(10)', label: 'Contact', note: 'Telegram or email', title: ['Have a', 'project?'] },
 } satisfies Record<string, SectionMeta>;
 
 // ---------------------------------------------------------------------------

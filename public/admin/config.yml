@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.21.1/schema/sveltia-cms.json
+#
+# Blog tahrirlagichi: https://ruzmetov.uz/admin
+# Saqlangan maqola GitHub'ga yoziladi, keyin Vercel saytni o'zi yangilaydi.
+# Bu yerdagi maydonlar scripts/posts.ts o'qiydigan ma'lumotlar bilan bir xil bo'lishi kerak.
+
+backend:
+  name: github
+  repo: mruzmetov/portfolio
+  branch: main
+  # GitHub'ning oddiy kirish tugmasi alohida server so'raydi, shuning uchun faqat token bilan kiriladi
+  auth_methods: [token]
+
+site_url: https://ruzmetov.uz
+display_url: https://ruzmetov.uz/blog
+
+media_folder: /public/images/blog
+public_folder: /images/blog
+media_libraries:
+  # Rasm brauzerning o'zida WebP qilinadi va kichraytiriladi
+  all:
+    max_file_size: 15000000
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1600
+        height: 1600
+  # Internetdagi bepul suratlar qidiruvi. Wikimedia kalitsiz ishlaydi, Pexels va Pixabay bepul kalit so'raydi.
+  stock_assets:
+    providers: [wikimedia_commons, pexels, pixabay]
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: blog
+    label: Maqolalar
+    label_singular: Maqola
+    icon: article
+    folder: src/posts/uz
+    create: true
+    format: yaml-frontmatter
+    # Manzil sarlavhadan yasaladi (manzil.js), birinchi saqlashdan oldin o'zgartirsa bo'ladi
+    slug: '{{title | manzil}}'
+    preview_path: /blog/{{slug}}
+    summary: '{{title}}'
+    sortable_fields: &tartib
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields: &maydonlar
+      - name: title
+        label: Sarlavha
+        widget: string
+      - name: category
+        label: Yo'nalish
+        hint: 'Masalan: Dasturlash, Huquqshunoslik'
+        widget: string
+      - name: author
+        label: Muallif
+        widget: string
+        default: Mohirbek Ruzmetov
+      - name: authorRole
+        label: Muallif lavozimi
+        hint: Shart emas. Maqola oxiridagi imzoda chiqadi.
+        widget: string
+        required: false
+      - name: date
+        label: Sana
+        widget: datetime
+        type: date
+        default: '{{now}}'
+      - name: photo
+        label: Asosiy rasm
+        hint: Shart emas. Kartada va Telegram'dagi havola ostida ham shu rasm chiqadi.
+        widget: image
+        required: false
+        choose_url: false
+        fields:
+          - src
+          - name: alt
+            label: Rasmda nima bor
+            hint: Rasmni ko'ra olmaydigan o'quvchi va Google uchun, bir gap.
+          - name: credit
+            label: Rasm muallifi
+            hint: "Internetdan olingan bo'lsa: Ism Familiya / Unsplash"
+          - name: focus
+            label: Muhim joyi
+            hint: Rasm kesilganda ko'rinib qolishi kerak bo'lgan joyni bosing.
+      - name: draft
+        label: Qoralama
+        hint: Yoqilsa, maqola saqlanadi, lekin saytda ko'rinmaydi.
+        widget: boolean
+        default: false
+        required: false
+      - name: body
+        label: Maqola matni
+        widget: richtext
+        buttons:
+          - bold
+          - italic
+          - strikethrough
+          - code
+          - link
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+        editor_components: [image, code-block, table]
+
+  # Birinchi inglizcha maqola chiqqanda ruzmetov.uz/en da ham Blog paydo bo'ladi
+  - name: blog-en
+    label: Inglizcha maqolalar
+    label_singular: Inglizcha maqola
+    icon: translate
+    folder: src/posts/en
+    create: true
+    format: yaml-frontmatter
+    slug: '{{title | manzil}}'
+    preview_path: /en/blog/{{slug}}
+    summary: '{{title}}'
+    sortable_fields: *tartib
+    fields: *maydonlar

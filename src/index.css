@@ -1137,7 +1137,7 @@
     margin-top: 0.4em;
   }
 
-  .article > p:has(> img) {
+  .article > p:has(img) {
     text-indent: 0;
   }
 
@@ -1146,6 +1146,8 @@
     font-family: var(--font-sans);
     font-weight: 600;
     text-align: left;
+    /* Bo'g'in ko'chirish faqat tekislangan matn uchun: sarlavhada so'z bo'linmaydi */
+    hyphens: none;
     line-height: 1.25;
     letter-spacing: -0.02em;
   }
@@ -1187,7 +1189,47 @@
   }
 
   .article img {
+    margin-inline: auto;
     border-radius: var(--r-media);
+  }
+
+  .article > figure,
+  .article > figure + * {
+    margin-top: 1.6em;
+  }
+
+  .article figcaption {
+    margin-top: 0.75rem;
+    color: var(--c-muted);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .article-table {
+    overflow-x: auto;
+  }
+
+  .article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .article :is(th, td) {
+    padding: 0.65em 0.9em;
+    border: 1px solid var(--c-border);
+    vertical-align: top;
+  }
+
+  .article th {
+    background-color: var(--c-surface-2);
+    font-weight: 600;
   }
 
   .article pre {

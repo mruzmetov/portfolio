@@ -23,6 +23,7 @@ const SECTION_IDS = [
   sections.about.id,
   sections.skills.id,
   sections.experience.id,
+  sections.blog.id,
   sections.faq.id,
   sections.contact.id,
 ];

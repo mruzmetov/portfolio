@@ -4,18 +4,16 @@ import { BackLink } from '../components/ui/BackLink';
 import { BentoCard } from '../components/ui/BentoCard';
 import { Chip } from '../components/ui/Chip';
 import { Media } from '../components/ui/Media';
-import { PostCard } from '../components/ui/PostCard';
+import { PostGrid } from '../components/ui/PostGrid';
 import { PostMeta } from '../components/ui/PostMeta';
 import { ShareButtons } from '../components/ui/ShareButtons';
-import { blog, BLOG_PATH, locale, postCover, postPath, posts, seo, type Post } from '../data/content';
+import { blog, BLOG_PATH, postPath, posts, seo, type Post } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useViews } from '../hooks/useViews';
 import { pageUrl } from '../lib/locale';
+import { usePostBody } from '../lib/postBody';
 import { fillTemplate } from '../lib/utils';
 import { NotFoundView } from './NotFoundPage';
-
-/** Maqolalar matni (HTML). Faqat shu sahifa kodida — bosh sahifa bilan birga yuklanmaydi. */
-const bodies = import.meta.glob<string>('../posts/*/*.md', { eager: true, query: '?body', import: 'default' });
 
 /** Matndagi ko'rinmas bo'g'in belgilari (scripts/posts.ts) nusxaga tushmasin */
 function copyWithoutSoftHyphens(event: ClipboardEvent) {
@@ -26,10 +24,10 @@ function copyWithoutSoftHyphens(event: ClipboardEvent) {
 }
 
 function PostDetail({ post }: { post: Post }) {
-  const { slug, title, category, author, authorRole, description, photoCredit } = post;
+  const { slug, title, category, author, authorRole, description, cover, photoCredit } = post;
   const path = postPath(slug);
   const url = pageUrl(path);
-  const cover = postCover(post);
+  const body = usePostBody(slug);
   const others = posts.filter((item) => item !== post).slice(0, 2);
   const views = useViews(slug);
   useDocumentMeta(fillTemplate(seo.postTitleTemplate, { title, author }), description, path);
@@ -62,7 +60,7 @@ function PostDetail({ post }: { post: Post }) {
                   </div>
                   {photoCredit && (
                     <figcaption className="text-small mt-3 text-muted">
-                      {blog.photo} {photoCredit}
+                      {blog.photo} <span dangerouslySetInnerHTML={{ __html: photoCredit }} />
                     </figcaption>
                   )}
                 </figure>
@@ -72,7 +70,7 @@ function PostDetail({ post }: { post: Post }) {
               <div
                 className="article mt-7"
                 onCopy={copyWithoutSoftHyphens}
-                dangerouslySetInnerHTML={{ __html: bodies[`../posts/${locale.lang}/${slug}.md`] }}
+                dangerouslySetInnerHTML={{ __html: body }}
               />
 
               {/* Imzo hujjatdagidek o'ng tarafda */}
@@ -96,11 +94,7 @@ function PostDetail({ post }: { post: Post }) {
             <h2 id="boshqa-maqolalar" className="text-h2 mb-(--block-head-gap)">
               {blog.more}
             </h2>
-            <ul className="grid gap-(--bento-gap) md:grid-cols-2">
-              {others.map((item) => (
-                <PostCard key={item.slug} post={item} views={views} heading="h3" />
-              ))}
-            </ul>
+            <PostGrid posts={others} views={views} heading="h3" />
           </section>
         )}
       </div>
