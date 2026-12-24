@@ -6,7 +6,6 @@ import { ArrowRight } from '../components/ui/Icons';
 import { PostMeta } from '../components/ui/PostMeta';
 import { blog, BLOG_PATH, postPath, posts, seo } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { useReveal } from '../hooks/useReveal';
 import { useSpotlight } from '../hooks/useSpotlight';
 import { useViews } from '../hooks/useViews';
 import { fillTemplate, joinTitle } from '../lib/utils';
@@ -15,7 +14,6 @@ import { fillTemplate, joinTitle } from '../lib/utils';
 export default function BlogPage() {
   const listRef = useRef<HTMLUListElement>(null);
   const views = useViews();
-  useReveal(listRef);
   useSpotlight(listRef);
   useDocumentMeta(fillTemplate(seo.titleTemplate, { title: joinTitle(blog.title) }), blog.description, BLOG_PATH);
 
@@ -23,7 +21,7 @@ export default function BlogPage() {
     <section aria-labelledby="blog-sarlavha" className="page-glow relative isolate pt-(--hero-top)">
       <div className="shell">
         <BlockHeader as="h1" meta={blog} titleId="blog-sarlavha" />
-        <ul ref={listRef} className="grid gap-(--bento-gap) md:grid-cols-2">
+        <ul ref={listRef} className="bento-mount grid gap-(--bento-gap) md:grid-cols-2">
           {posts.map((post, i) => (
             <BentoCard
               as="li"

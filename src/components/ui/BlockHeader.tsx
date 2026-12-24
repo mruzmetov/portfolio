@@ -19,7 +19,8 @@ type BlockHeaderProps = {
  */
 export function BlockHeader({ meta, titleId, intro, className, as: Title = 'h2' }: BlockHeaderProps) {
   const ref = useRef<HTMLDivElement>(null);
-  useReveal(ref);
+  // Sahifa sarlavhasi (h1) darhol ko'rinib turadi: scroll animatsiyasi uni ochilishda bir lahza yashirib qo'yadi
+  useReveal(ref, undefined, Title !== 'h1');
   return (
     <div
       ref={ref}
