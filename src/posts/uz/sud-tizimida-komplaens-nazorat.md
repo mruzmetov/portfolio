@@ -4,6 +4,8 @@ category: Huquqshunoslik
 author: B.Yakubov
 authorRole: Jinoyat ishlari boʻyicha Bogʻot tuman sudining raisi
 date: 2026-12-24
+photoAlt: Koʻzi bogʻlangan adolat maʼbudasi haykali: qoʻlida tarozi
+photoCredit: Tingey Injury Law Firm / Unsplash
 ---
 
 Oʻzbekiston Respublikasida amalga oshirilayotgan fundamental sud-huquq islohotlarining markaziy maqsadi — inson huquq va erkinliklarini ishonchli himoya qilish, odil sudlovning adolatliligini taʼminlash hamda sud hokimiyatining mustaqilligi va nufuzini oshirishdan iboratdir. Zamonaviy davlatchilik va huquqshunoslik fanlari rivoji shuni koʻrsatadiki, sud tizimiga jamoatchilik ishonchini mustahkamlash va korrupsiyaviy xavf-xatarlarni bartaraf etish faqatgina ochiqlik, shaffoflik va profilaktik mexanizmlarni institutsionallashtirish orqali amalga oshiriladi.

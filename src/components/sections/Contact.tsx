@@ -1,5 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment } from 'react';
 import { contact, contacts, profile, sections, ui } from '../../data/content';
+import { useCopy } from '../../hooks/useCopy';
 import { joinTitle } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
@@ -11,32 +12,6 @@ import { ArrowUpRight, Check, Copy } from '../ui/Icons';
 import { OnlineDot } from '../ui/Status';
 import { Toast } from '../ui/Toast';
 import { ContactForm } from './ContactForm';
-
-/** Clipboard API, mavjud bo'lmasa — eski usul (textarea + copy) */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // quyidagi zaxira usulga o'tamiz
-  }
-  try {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(textarea);
-    return ok;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Handle'da "/" dan keyin yumshoq bo'linish nuqtasi (<wbr>): tor plitkada
@@ -59,23 +34,7 @@ function breakAfterSlash(handle: string) {
 
 /** Aloqa bloki (BlockHeader'siz): sarlavha kartasi, email, ijtimoiy tarmoqlar va forma */
 export function Contact() {
-  const [toast, setToast] = useState<{ message: string; tone: 'success' | 'error' } | null>(null);
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const handleCopy = async () => {
-    const ok = await copyText(contacts.email);
-    setCopied(ok);
-    setToast(ok ? { message: contact.copied, tone: 'success' } : { message: contact.copyError, tone: 'error' });
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      setToast(null);
-      setCopied(false);
-    }, 2200);
-  };
-
+  const { copy, copied, toast } = useCopy(contacts.email, contact);
   const socials = contacts.links.filter((link) => link.id !== 'email');
 
   return (
@@ -112,7 +71,7 @@ export function Contact() {
             >
               {contacts.email}
             </a>
-            <IconButton label={contact.copy} title={contact.copy} surface="card" onClick={handleCopy}>
+            <IconButton label={contact.copy} title={contact.copy} surface="card" onClick={copy}>
               {copied ? <Check size={18} /> : <Copy size={18} />}
             </IconButton>
           </div>

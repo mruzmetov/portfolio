@@ -92,7 +92,18 @@ export const blog = {
   note: 'Maqolalar',
   description: 'Mohirbek Ruzmetov saytida eʼlon qilingan maqolalar.',
   back: 'Barcha maqolalar',
+  more: 'Boshqa maqolalar',
   views: 'Koʻrishlar soni',
+  readingTime: '{minutes} daqiqalik oʻqish',
+  photo: 'Foto:',
+  share: {
+    title: 'Ulashish',
+    telegram: 'Telegramda ulashish',
+    facebook: 'Facebookda ulashish',
+    copy: 'Havolani nusxalash',
+    copied: 'Havola nusxalandi',
+    copyError: 'Nusxalab boʻlmadi, havolani brauzerdan oling',
+  },
   notFound: {
     code: '404',
     title: 'Maqola topilmadi',

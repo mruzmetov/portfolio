@@ -69,14 +69,17 @@ category: Yo'nalish
 author: Muallif
 authorRole: Muallif lavozimi (ixtiyoriy, maqola oxiridagi imzoda chiqadi)
 date: 2026-12-24
+photoAlt: Rasmda nima borligi (ixtiyoriy)
+photoCredit: Rasm muallifi / manbasi (ixtiyoriy)
 ---
 
-Birinchi xatboshi. Kartadagi qisqa matn ham shundan olinadi.
+Birinchi xatboshi. U sahifada yirikroq chiqadi, kartadagi qisqa matn ham shundan olinadi.
 
 Keyingi xatboshi. Orada bo'sh qator qoldiring.
 ```
 
 - Karta, sahifa, sitemap va SEO teglar build vaqtida o'zi yaratiladi. Yangi maqola ro'yxatda birinchi turadi.
+- Rasm qo'yish uchun `photoAlt` ni yozing va shu fayllarni qo'shing: `public/images/blog/<slug>.webp` (1600×900), uning `-800` va `-480` nusxalari, ulashish uchun `public/og/<slug>.jpg` (1200×630). Faqat o'zingizniki yoki erkin litsenziyali rasm oling. `photoAlt` yozilmasa, maqola rasmsiz chiqadi.
 - Matnni Word'dan ko'chirsangiz ham bo'ladi: `o‘`, `g'`, `ma’no` kabi apostroflarni build o'zi to'g'rilaydi.
 - Markdown ishlaydi: `## kichik sarlavha`, ro'yxat, havola, iqtibos, rasm, kod.
 - Inglizcha maqola `src/posts/en/` ga qo'yiladi. Birinchisi qo'shilganda inglizcha saytda ham Blog paydo bo'ladi.
