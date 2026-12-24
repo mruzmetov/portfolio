@@ -37,7 +37,7 @@ export default function BlogPage() {
               <p className="text-body mt-4 font-medium">{post.author}</p>
               <p className="text-body mt-3 line-clamp-3 text-muted">{post.excerpt}</p>
               <div className="mt-auto flex items-center justify-between gap-4 pt-6">
-                <PostMeta post={post} views=223 />
+                <PostMeta post={post} views={views} />
                 <span aria-hidden="true" className="arrow-disc arrow-disc-lg">
                   <ArrowRight size={20} />
                 </span>
