@@ -71,13 +71,26 @@ function blogPosts(): Plugin {
         const [, key, value] = line.match(/^(\w+):\s*(.+?)\s*$/) ?? [];
         if (key) fields[key] = fix(value);
       }
-      const { title, category, author, authorRole, date } = fields;
+      const { title, category, author, authorRole, date, photoAlt, photoCredit } = fields;
       if (!title || !category || !author) this.error(`${slug}.md: title, category va author yozilishi shart`);
       if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) this.error(`${slug}.md: date YYYY-MM-DD ko'rinishida yozilsin`);
 
       const paragraph = tokens.find((token): token is Tokens.Paragraph => token.type === 'paragraph');
       const excerpt = plainText(paragraph?.tokens ?? []).replace(/\s+/g, ' ').trim();
-      const post: Post = { slug, title, category, author, authorRole, date, excerpt, description: shorten(excerpt) };
+      const post: Post = {
+        slug,
+        title,
+        category,
+        author,
+        authorRole,
+        date,
+        photoAlt,
+        photoCredit,
+        // Daqiqasiga taxminan 180 so'z o'qiladi
+        minutes: Math.max(1, Math.round(body.trim().split(/\s+/).length / 180)),
+        excerpt,
+        description: shorten(excerpt),
+      };
       return `export default ${JSON.stringify(post)}`;
     },
   };

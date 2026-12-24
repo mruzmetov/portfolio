@@ -53,6 +53,12 @@ export type Post = {
   authorRole?: string;
   /** YYYY-MM-DD */
   date: string;
+  /** Rasm tavsifi (alt). Yozilgan bo'lsa, rasm public/images/blog/<slug>.webp da turadi */
+  photoAlt?: string;
+  /** Rasm muallifi va manbasi */
+  photoCredit?: string;
+  /** O'qish vaqti, daqiqa */
+  minutes: number;
   /** Birinchi xatboshi (kartadagi qisqa matn) */
   excerpt: string;
   /** Uning qisqartirilgani (meta description) */
@@ -93,6 +99,12 @@ export type NowItem = { id: 'building' | 'freelance' | 'servers'; label: string;
 export const BLOG_PATH = '/blog';
 
 export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
+
+/** Maqola rasmi: public/images/blog/<slug>.webp (1600×900) va uning 480/800 px nusxalari */
+export const postCover = ({ slug, photoAlt }: Post): ImageAsset | undefined =>
+  photoAlt
+    ? { alt: photoAlt, hue: 280, src: `/images/blog/${slug}.webp`, width: 1600, height: 900, widths: [480, 800] }
+    : undefined;
 
 /** import.meta.glob natijasi -> maqolalar ro'yxati, yangisi birinchi */
 export const sortPosts = (files: Record<string, Post>): Post[] =>

@@ -1240,6 +1240,14 @@
     margin-top: 1.25em;
   }
 
+  /* Kirish xatboshisi: yangiliklar saytlaridagidek yirikroq va quyuqroq */
+  .article > p:first-child {
+    font-size: 1.12em;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+  }
+
   .article :is(h2, h3) {
     margin-top: 2em;
     font-weight: 600;

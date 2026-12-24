@@ -84,7 +84,18 @@ export const blog = {
   note: 'Articles',
   description: 'Articles published on Mohirbek Ruzmetov’s website.',
   back: 'All articles',
+  more: 'More articles',
   views: 'Views',
+  readingTime: '{minutes} min read',
+  photo: 'Photo:',
+  share: {
+    title: 'Share',
+    telegram: 'Share on Telegram',
+    facebook: 'Share on Facebook',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    copyError: 'Could not copy, please take the link from the address bar',
+  },
   notFound: {
     code: '404',
     title: 'Article not found',

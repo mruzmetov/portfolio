@@ -134,7 +134,7 @@ function describe(page: ContentPage): PageMeta {
 
     case 'post': {
       const post = posts.find(({ slug }) => slug === page.slug)!;
-      const image = ogImage('blog');
+      const image = ogImage(post.photoAlt ? post.slug : 'blog');
       return {
         title: fillTemplate(seo.postTitleTemplate, { title: post.title, author: post.author }),
         description: post.description,
