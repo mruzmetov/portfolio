@@ -98,7 +98,8 @@ export const blog = {
   minutes: '{minutes} daqiqa',
   photo: 'Foto:',
   share: {
-    title: 'Ulashish',
+    title: 'Maqolani ulashish',
+    share: 'Ulashish',
     telegram: 'Telegramda ulashish',
     facebook: 'Facebookda ulashish',
     copy: 'Havolani nusxalash',

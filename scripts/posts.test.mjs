@@ -13,8 +13,8 @@ test('Apostroflar oʻ, gʻ va tutuq belgisiga aylanadi', () => {
 
 test('Uzun soʻzlar boʻgʻindan boʻlinadi, sh, ch, oʻ, gʻ va tutuq belgisi butun qoladi', () => {
   const words = [
-    'huquq-shu-nos-lik',
-    'demok-ra-tik',
+    'hu-quq-shu-nos-lik',
+    'de-mok-ra-tik',
     'mus-tah-kam-lash',
     'ins-ti-tut-si-o-nal',
     'taʼ-min-lash-ning',
@@ -25,9 +25,10 @@ test('Uzun soʻzlar boʻgʻindan boʻlinadi, sh, ch, oʻ, gʻ va tutuq belgisi b
   for (const word of words) assert.equal(split(word.replaceAll('-', '')), word);
 });
 
-test('Qisqa soʻz va noaniq “ng” boʻlinmaydi, qator boshida kamida ikki, oxirida uch harf qoladi', () => {
-  assert.equal(split('sud qonun amalga aloqa'), 'sud qonun amal-ga aloqa');
-  assert.equal(split('hokimiyat'), 'hoki-mi-yat');
+test('Bitta harf yolgʻiz qolmaydi, qisqa soʻz va noaniq “ng” boʻlinmaydi', () => {
+  assert.equal(split('sud qonun amalga aloqa'), 'sud qo-nun amal-ga alo-qa');
+  assert.equal(split('abadiy mudofaa aʼzolari'), 'aba-diy mu-do-faa aʼzo-la-ri');
+  assert.equal(split('uchun ushbu hokimiyat'), 'uchun ush-bu ho-ki-mi-yat');
   assert.equal(split('yangilik'), 'yangi-lik');
 });
 

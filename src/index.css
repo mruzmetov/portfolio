@@ -1000,10 +1000,21 @@
     background-color: var(--c-surface-2);
   }
 
+  .icon-btn-accent {
+    border-color: transparent;
+    background-color: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .icon-btn:not(:disabled):hover {
       background-color: var(--c-surface-2);
       border-color: var(--c-border-strong);
+    }
+
+    .icon-btn-accent:not(:disabled):hover {
+      border-color: transparent;
+      background-color: var(--c-accent-hover);
     }
   }
 
@@ -1116,7 +1127,7 @@
   /* ---- Maqola matni (src/posts/*.md dan tayyorlangan HTML) ------------------ */
   .article {
     font-family: var(--font-serif);
-    font-size: clamp(1.03125rem, 0.985rem + 0.2vw, 1.15625rem);
+    font-size: clamp(1rem, 0.943rem + 0.252vw, 1.15625rem);
     line-height: 1.7;
     overflow-wrap: break-word;
     /* Hujjatdagidek: ikki chetga tekis. So'zlar scripts/posts.ts qo'ygan bo'g'in joylaridan ko'chadi */

@@ -74,7 +74,7 @@ function PostDetail({ post }: { post: Post }) {
               />
 
               {/* Imzo hujjatdagidek o'ng tarafda */}
-              <p className="ml-auto mt-8 max-w-[30ch] text-right font-serif text-[1.0625rem] leading-normal">
+              <p className="ml-auto mt-8 max-w-[30ch] text-right font-serif text-[1rem] leading-normal md:text-[1.0625rem]">
                 {authorRole && <span className="block text-balance">{authorRole}</span>}
                 <span className="mt-1 block font-semibold">{author}</span>
               </p>
@@ -84,7 +84,7 @@ function PostDetail({ post }: { post: Post }) {
 
             {/* Keng ekranda ulashish tugmalari maqola yonida turadi va scroll bilan birga yuradi */}
             <div className="absolute inset-y-0 right-full mr-5 hidden xl:block">
-              <ShareButtons url={url} title={title} className="sticky top-24 flex-col" />
+              <ShareButtons url={url} title={title} vertical className="sticky top-24" />
             </div>
           </div>
         </div>
