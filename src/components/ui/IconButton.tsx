@@ -5,8 +5,8 @@ type CommonProps = {
   /** Ekran o'quvchi uchun nom (aria-label) */
   label: string;
   title?: string;
-  /** `card` — karta ichida (surface-2 fon), `page` — sahifada (shaffof) */
-  surface?: 'card' | 'page';
+  /** `card` — karta ichida (surface-2 fon), `page` — sahifada (shaffof), `accent` — asosiy amal (urg'u fonida) */
+  surface?: 'card' | 'page' | 'accent';
   className?: string;
   children: ReactNode;
 };
@@ -28,7 +28,12 @@ type IconButtonProps = CommonProps &
 /** 44×44 dumaloq ikonka tugmasi yoki havolasi (mavzu, nusxalash, menyu, yopish, pauza, ijtimoiy) */
 export function IconButton(props: IconButtonProps) {
   const { label, title, surface = 'page', className, children } = props;
-  const classes = cn('icon-btn', surface === 'card' && 'icon-btn-card', className);
+  const classes = cn(
+    'icon-btn',
+    surface === 'card' && 'icon-btn-card',
+    surface === 'accent' && 'icon-btn-accent',
+    className,
+  );
 
   if (props.href !== undefined) {
     const external = isExternal(props.href);

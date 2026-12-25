@@ -22,11 +22,12 @@ const SOFT_HYPHEN = '\u00AD';
 const VOWEL = /^(?:[aeiou]|oʻ)$/i;
 
 /**
- * Uzun so'zlarga bo'g'in ko'chirish joylarini (ko'rinmas U+00AD) qo'yadi: brauzerlar o'zbekcha bo'g'inni bilmaydi,
+ * So'zlarga bo'g'in ko'chirish joylarini (ko'rinmas U+00AD) qo'yadi: brauzerlar o'zbekcha bo'g'inni bilmaydi,
  * bularsiz ikki chetga tekislangan matnda so'zlar orasi ochilib ketadi. sh, ch, oʻ, gʻ bo'linmaydi.
+ * Imlo qoidasidagidek, bitta harf qatorda yolg'iz qolmaydi: "a-badiy" emas, "aba-diy".
  */
 export function hyphenateUzbek(text: string): string {
-  return text.replace(/[\p{L}ʻʼ]{6,}/gu, (word) => {
+  return text.replace(/[\p{L}ʻʼ]{5,}/gu, (word) => {
     const letters = word.match(/oʻ|gʻ|sh|ch|ng|ʼ|\p{L}/giu) ?? [];
     const vowels = letters.flatMap((letter, i) => (VOWEL.test(letter) ? [i] : []));
     const breaks = new Set<number>();
@@ -40,7 +41,8 @@ export function hyphenateUzbek(text: string): string {
       let at = start + [0, 0, 1][consonants.length];
       if (consonants.length > 2) at = start + 2;
       if (letters[at] === 'ʼ') at += 1;
-      if (at >= 3 && letters.length - at >= 2) breaks.add(at);
+      const before = letters.slice(0, at).filter((letter) => letter !== 'ʼ').length;
+      if (before >= 2 && letters.length - at >= 2) breaks.add(at);
     }
     return letters.map((letter, i) => (breaks.has(i) ? SOFT_HYPHEN + letter : letter)).join('');
   });

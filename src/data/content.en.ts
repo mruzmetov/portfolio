@@ -90,7 +90,8 @@ export const blog = {
   minutes: '{minutes} min',
   photo: 'Photo:',
   share: {
-    title: 'Share',
+    title: 'Share this article',
+    share: 'Share',
     telegram: 'Share on Telegram',
     facebook: 'Share on Facebook',
     copy: 'Copy link',
