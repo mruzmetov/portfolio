@@ -10,7 +10,7 @@ import { Media } from '../components/ui/Media';
 import { PillButton } from '../components/ui/PillButton';
 import { projectPage, projectPath, projects, sections, seo, ui } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { useReveal } from '../hooks/useReveal';
+import { useReveal, useTitleReveal } from '../hooks/useReveal';
 import { cn, fillTemplate, isExternal, pad2 } from '../lib/utils';
 import { NotFoundView } from './NotFoundPage';
 
@@ -25,7 +25,9 @@ function ProjectDetail({ index }: { index: number }) {
   const sep = t.counterSeparator;
   const total = pad2(projects.length);
   const galleryRef = useRef<HTMLUListElement>(null);
+  const galleryTitleRef = useRef<HTMLHeadingElement>(null);
   useReveal(galleryRef);
+  useTitleReveal(galleryTitleRef);
   const hasLinks = Boolean(project.links.live || project.links.github);
   const galleryCount = project.gallery.length;
   const [zoomed, setZoomed] = useState<number | null>(null);
@@ -83,7 +85,7 @@ function ProjectDetail({ index }: { index: number }) {
 
           <BentoCard area="cover" tone="media" size="lg" pad="none" className="aspect-[16/9] lg:aspect-[2/1]">
             <div className="card-media-fill">
-              <Media asset={project.cover} fill priority sizes="(min-width: 1440px) 1320px, 100vw" />
+              <Media asset={project.cover} fill priority parallax sizes="(min-width: 1440px) 1320px, 100vw" />
             </div>
           </BentoCard>
 
@@ -106,7 +108,7 @@ function ProjectDetail({ index }: { index: number }) {
       {galleryCount > 0 && (
         <section aria-labelledby="galereya-sarlavha" className="shell pt-(--block-space)">
           <div className="mb-(--block-head-gap) flex items-baseline justify-between gap-4">
-            <h2 id="galereya-sarlavha" className="text-h2">
+            <h2 ref={galleryTitleRef} id="galereya-sarlavha" className="text-h2">
               {t.galleryTitle}
             </h2>
             <p className="label-mono text-muted">{pad2(galleryCount)}</p>

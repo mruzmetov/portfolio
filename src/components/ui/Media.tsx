@@ -1,6 +1,7 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import type { ImageAsset } from '../../data/content';
 import { ui } from '../../data/content';
+import { useParallax } from '../../hooks/useReveal';
 import { cn } from '../../lib/utils';
 import { GlassChip } from './Chip';
 
@@ -20,6 +21,8 @@ type MediaProps = {
   decorative?: boolean;
   /** object-position (sukut "50% 30%") */
   objectPosition?: string;
+  /** Sahifa aylanganda rasm kartasidan sekinroq siljiydi (birinchi ekrandagi katta rasmlar) */
+  parallax?: boolean;
 };
 
 /** muqova.webp (1600) + widths [480, 800] → "muqova-480.webp 480w, muqova-800.webp 800w, muqova.webp 1600w" */
@@ -43,8 +46,11 @@ export function Media({
   sizes = '(min-width: 1024px) 50vw, 100vw',
   decorative = false,
   objectPosition = '50% 30%',
+  parallax = false,
 }: MediaProps) {
   const label = caption ?? ui.imagePlaceholder;
+  const zoomRef = useRef<HTMLDivElement>(null);
+  useParallax(zoomRef, parallax);
   // undefined — tayyor HTML (rasm oddiy holda ko'rinadi), false — yuklanmoqda (shaffof), true — ochilgan
   const [loaded, setLoaded] = useState<boolean>();
 
@@ -61,7 +67,7 @@ export function Media({
       className={cn(fill ? 'absolute inset-0' : 'relative', 'isolate overflow-hidden bg-surface-2', className)}
       style={ratio && !fill ? { aspectRatio: ratio } : undefined}
     >
-      <div className="media-zoom h-full w-full">
+      <div ref={zoomRef} className="media-zoom h-full w-full">
         {asset.src ? (
           <>
             <div aria-hidden="true" className="ph absolute inset-0" style={{ '--h': asset.hue } as CSSProperties} />

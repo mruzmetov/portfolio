@@ -33,14 +33,3 @@ export function isExternal(href: string): boolean {
 export function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-
-/** Sahifadagi bo'limga silliq (yoki reduced-motion'da darhol) o'tish va fokusni ko'chirish. */
-export function scrollToId(id: string, behavior?: ScrollBehavior): boolean {
-  const el = document.getElementById(id);
-  if (!el) return false;
-  el.scrollIntoView({ behavior: behavior ?? (prefersReducedMotion() ? 'instant' : 'smooth'), block: 'start' });
-  if (el.hasAttribute('tabindex')) {
-    el.focus({ preventScroll: true });
-  }
-  return true;
-}

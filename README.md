@@ -18,11 +18,11 @@ Xorazmdagi full-stack dasturchi, Try Merge Development asoschisi Mohirbek Ruzmet
 - **Blog** — maqolalar: [ruzmetov.uz/blog](https://ruzmetov.uz/blog). Kartada yo'nalish, sarlavha, muallif, qisqa matn, sana va ko'rishlar soni. So'nggi uchtasi bosh sahifada ham chiqadi. Maqolalar brauzerdagi tahrirlagichda yoziladi: [ruzmetov.uz/admin](https://ruzmetov.uz/admin).
 - **Xabar formasi** — Telegram yoki pochtani tayyor matn bilan ochadi. Yozilgan xabar saytda saqlanmaydi.
 - **Mavzu** — sukut bo'yicha yorug'; tashrif buyuruvchi qorong'isini tanlasa, tanlovi eslab qolinadi.
-- **Animatsiyalar** — `prefers-reduced-motion` yoqilgan bo'lsa, o'chadi. Matn JavaScript'siz ham ko'rinadi.
+- **Animatsiyalar** — GSAP bilan, kompyuterda sahifa silliq aylanadi (Lenis). `prefers-reduced-motion` yoqilgan bo'lsa, hammasi o'chadi. Matn JavaScript'siz ham ko'rinadi.
 
 ## Texnologiyalar
 
-Vite, React, TypeScript, Tailwind CSS 4, Framer Motion, React Router. Maqolalar Markdown'da saqlanadi (Marked), tahrirlagichi — Sveltia CMS, rasmlarni Sharp tayyorlaydi. Shriftlar (Geist, maqola matni uchun Source Serif 4) saytning o'zidan yuklanadi.
+Vite, React, TypeScript, Tailwind CSS 4, GSAP, Lenis, React Router. Maqolalar Markdown'da saqlanadi (Marked), tahrirlagichi — Sveltia CMS, rasmlarni Sharp tayyorlaydi. Shriftlar (Geist, maqola matni uchun Source Serif 4) saytning o'zidan yuklanadi.
 
 ## Ishga tushirish
 

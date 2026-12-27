@@ -1,8 +1,8 @@
-import { motion, useMotionValue, useSpring } from 'framer-motion';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link, type To } from 'react-router-dom';
 import { DESKTOP_FINE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { gsap, useGSAP } from '../../lib/gsap';
 import { cn } from '../../lib/utils';
 
 /** `accent` — urg'u rangidagi chegara, `fill` — urg'u rangidagi fon */
@@ -27,33 +27,46 @@ const TILT_MAX = 2.5;
 
 /** Loyiha kartalari uchun yengil 3D egilish (≥1024, aniq pointer, reduced-motion o'chiq) */
 function useTilt(enabled: boolean) {
+  const ref = useRef<HTMLElement>(null);
   const fine = useMediaQuery(DESKTOP_FINE_QUERY);
   const reduce = useReducedMotion();
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const springX = useSpring(rotateX, { stiffness: 220, damping: 22 });
-  const springY = useSpring(rotateY, { stiffness: 220, damping: 22 });
   const active = enabled && fine && !reduce;
 
-  if (!active) return { style: undefined, handlers: {} };
+  useGSAP(
+    (_, contextSafe) => {
+      const el = ref.current;
+      if (!el || !active) return;
+      type Turn = (value: number) => void;
+      let turn: { x: Turn; y: Turn } | undefined;
 
-  return {
-    style: { rotateX: springX, rotateY: springY, transformPerspective: 1000 },
-    handlers: {
-      onPointerMove: (event: ReactPointerEvent<HTMLElement>) => {
-        if (event.pointerType !== 'mouse') return;
-        const rect = event.currentTarget.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width - 0.5;
-        const py = (event.clientY - rect.top) / rect.height - 0.5;
-        rotateY.set(px * 2 * TILT_MAX);
-        rotateX.set(-py * 2 * TILT_MAX);
-      },
-      onPointerLeave: () => {
-        rotateX.set(0);
-        rotateY.set(0);
-      },
+      const onMove = contextSafe!((event: PointerEvent) => {
+        // Karta hali ochilayotgan bo'lsa (useReveal) kutamiz: ikkalasi bitta transform'ni yozadi
+        if (event.pointerType !== 'mouse' || el.style.opacity) return;
+        if (!turn) {
+          gsap.set(el, { transformPerspective: 1000, x: 0, y: 0, scale: 1 });
+          const spring = { duration: 0.6, ease: 'power3.out' };
+          turn = { x: gsap.quickTo(el, 'rotationX', spring), y: gsap.quickTo(el, 'rotationY', spring) };
+        }
+        const rect = el.getBoundingClientRect();
+        turn.y(((event.clientX - rect.left) / rect.width - 0.5) * 2 * TILT_MAX);
+        turn.x(((event.clientY - rect.top) / rect.height - 0.5) * -2 * TILT_MAX);
+      });
+      const onLeave = () => {
+        turn?.x(0);
+        turn?.y(0);
+      };
+
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerleave', onLeave);
+      return () => {
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerleave', onLeave);
+      };
     },
-  };
+    { dependencies: [active], revertOnUpdate: true },
+  );
+
+  return ref;
 }
 
 type BentoCardProps = {
@@ -92,7 +105,7 @@ export function BentoCard({
   children,
   tone = 'default',
   area,
-  as = 'div',
+  as: Wrapper = 'div',
   size = 'default',
   pad = 'default',
   className,
@@ -103,8 +116,7 @@ export function BentoCard({
   tilt = false,
   ...rest
 }: BentoCardProps) {
-  const tiltProps = useTilt(tilt);
-  const Wrapper = motion[as];
+  const tiltRef = useTilt(tilt);
   const interactive = to !== undefined || href !== undefined;
 
   const cardClass = cn(
@@ -133,9 +145,10 @@ export function BentoCard({
 
   return (
     <Wrapper
+      // Wrapper turli element turlarini bildiradi — ref umumiy HTMLElement
+      ref={tiltRef as never}
       className={cn('flex min-w-0 flex-col', wrapperClassName)}
-      style={{ gridArea: area, ...tiltProps.style }}
-      {...tiltProps.handlers}
+      style={{ gridArea: area }}
       {...rest}
     >
       {to !== undefined ? (

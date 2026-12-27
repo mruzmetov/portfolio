@@ -48,7 +48,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                     name: 'react',
                     test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/,
                   },
-                  { name: 'motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
+                  { name: 'gsap', test: /node_modules[\\/](gsap|@gsap)[\\/]/ },
                 ],
               },
             },

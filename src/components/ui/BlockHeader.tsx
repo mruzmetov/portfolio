@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { SectionMeta } from '../../data/content';
-import { useReveal } from '../../hooks/useReveal';
+import { useReveal, useTitleReveal } from '../../hooks/useReveal';
 import { cn, joinTitle } from '../../lib/utils';
 import { EyebrowChip } from './Chip';
 
@@ -19,8 +19,11 @@ type BlockHeaderProps = {
  */
 export function BlockHeader({ meta, titleId, intro, className, as: Title = 'h2' }: BlockHeaderProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   // Sahifa sarlavhasi (h1) darhol ko'rinib turadi: scroll animatsiyasi uni ochilishda bir lahza yashirib qo'yadi
-  useReveal(ref, undefined, Title !== 'h1');
+  const animated = Title !== 'h1';
+  useReveal(ref, 'p', animated);
+  useTitleReveal(titleRef, animated);
   return (
     <div
       ref={ref}
@@ -31,7 +34,7 @@ export function BlockHeader({ meta, titleId, intro, className, as: Title = 'h2' 
     >
       <div className="flex min-w-0 flex-col items-start gap-4">
         <EyebrowChip>{meta.note}</EyebrowChip>
-        <Title id={titleId} className="text-h2">
+        <Title ref={titleRef} id={titleId} className="text-h2">
           {joinTitle(meta.title)}
         </Title>
       </div>

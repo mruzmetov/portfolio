@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { nav, sections } from '../../data/content';
@@ -6,7 +5,8 @@ import { useActiveSection } from '../../hooks/useActiveSection';
 import { DESKTOP_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { useScrolled } from '../../hooks/useScrolled';
 import { useScrollLock } from '../../hooks/useScrollLock';
-import { cn } from '../../lib/utils';
+import { gsap, useGSAP } from '../../lib/gsap';
+import { cn, prefersReducedMotion } from '../../lib/utils';
 import { IconButton } from '../ui/IconButton';
 import { LanguageLink } from '../ui/LanguageLink';
 import { PillButton } from '../ui/PillButton';
@@ -28,6 +28,44 @@ const SECTION_IDS = [
   sections.contact.id,
 ];
 
+/** Faol band ostidagi fon: bir banddan ikkinchisiga sirpanib o'tadi */
+function useNavPill(activeId: string | null) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+
+  const activeBox = () => {
+    const link = listRef.current?.querySelector<HTMLElement>('[aria-current]');
+    return link ? { x: link.offsetLeft, width: link.offsetWidth } : null;
+  };
+
+  useGSAP(
+    () => {
+      const pill = pillRef.current;
+      const box = activeBox();
+      if (!box) {
+        gsap.to(pill, { opacity: 0, duration: 0.2, overwrite: true });
+        return;
+      }
+      // Yashirin turgan bo'lsa, uzoqdan uchib kelmaydi — o'z joyida paydo bo'ladi
+      if (Number(gsap.getProperty(pill, 'opacity')) === 0) gsap.set(pill, box);
+      gsap.to(pill, { ...box, opacity: 1, duration: prefersReducedMotion() ? 0 : 0.6, overwrite: true });
+    },
+    [activeId],
+  );
+
+  // Shrift yuklanganda yoki oyna kengligi o'zgarganda bandlar suriladi — fon ham birga
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      const box = activeBox();
+      if (box) gsap.set(pillRef.current, box);
+    });
+    observer.observe(listRef.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  return { listRef, pillRef };
+}
+
 /*
  * Eslatma: `hidden` klassini `inline-flex`/`inline-grid` bazasi bor komponentlarga (PillButton, IconButton)
  * className orqali bermang — ko'rinish/yashirish alohida o'ram elementlarda.
@@ -40,6 +78,7 @@ export function Header() {
   const section = useActiveSection(SECTION_IDS, isHome);
   // Bosh sahifada — ko'rinib turgan bo'lim, boshqa joyda — shu sahifaning bandi (Blog)
   const activeId = isHome ? section : (nav.items.find(({ to }) => to && location.pathname.startsWith(to))?.id ?? null);
+  const { listRef, pillRef } = useNavPill(activeId);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Menyu qaysi tarix yozuvida ochilgan bo'lsa, faqat o'shanda ochiq: marshrut o'zgarsa
@@ -63,20 +102,13 @@ export function Header() {
             <Logo />
           </div>
 
-          <nav aria-label={nav.mainLabel} className="hidden lg:block">
-            <ul className="flex items-center gap-0.5">
+          <nav aria-label={nav.mainLabel} className="relative hidden lg:block">
+            <span ref={pillRef} aria-hidden="true" className="absolute inset-y-0 left-0 rounded-full bg-surface-2 opacity-0" />
+            <ul ref={listRef} className="flex items-center gap-0.5">
               {nav.items.map((item) => {
                 const isActive = activeId === item.id;
                 return (
-                  <li key={item.id} className="relative">
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-faol"
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-full bg-surface-2"
-                        transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                      />
-                    )}
+                  <li key={item.id}>
                     <SectionLink
                       sectionId={item.id}
                       to={item.to}

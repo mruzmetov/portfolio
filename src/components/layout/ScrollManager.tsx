@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { whenScrollUnlocked } from '../../hooks/useScrollLock';
-import { prefersReducedMotion } from '../../lib/utils';
+import { restoreScroll, scrollToTarget } from '../../lib/scroll';
 
 function focusMain() {
   document.getElementById('main')?.focus({ preventScroll: true });
@@ -53,7 +53,8 @@ export function ScrollManager() {
 
     // Birinchi ochilish: sahifa tayyor HTML, foydalanuvchi allaqachon scroll qilgan bo'lishi mumkin — faqat #bo'limga o'tamiz
     if (!hasNavigated) {
-      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const section = id && document.getElementById(id);
+      if (section) scrollToTarget(section, false);
       return;
     }
 
@@ -61,7 +62,7 @@ export function ScrollManager() {
       if (navType === 'POP') {
         const saved = positions.current.get(location.key);
         if (saved !== undefined) {
-          window.scrollTo({ top: saved, behavior: 'instant' });
+          restoreScroll(saved);
           if (!samePage) focusMain();
           return;
         }
@@ -70,16 +71,14 @@ export function ScrollManager() {
       if (id) {
         const el = document.getElementById(id);
         if (el) {
-          const behavior: ScrollBehavior = samePage && !prefersReducedMotion() ? 'smooth' : 'instant';
-          el.scrollIntoView({ behavior, block: 'start' });
+          scrollToTarget(el, samePage);
           if (el.hasAttribute('tabindex')) el.focus({ preventScroll: true });
           return;
         }
       }
 
       // Masalan, bosh sahifada logotip bosilganda — yuqoriga silliq; boshqa sahifadan kelganda — darhol
-      const smoothTop = samePage && navType !== 'POP' && !prefersReducedMotion();
-      window.scrollTo({ top: 0, behavior: smoothTop ? 'smooth' : 'instant' });
+      scrollToTarget(null, samePage && navType !== 'POP');
       if (navType !== 'POP' || !samePage) focusMain();
     });
   }, [location.pathname, location.hash, location.key, navType]);

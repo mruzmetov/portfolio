@@ -1,7 +1,8 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef } from 'react';
 import { nav, ui } from '../../data/content';
 import { useTheme } from '../../hooks/useTheme';
-import { cn } from '../../lib/utils';
+import { gsap, useGSAP } from '../../lib/gsap';
+import { cn, prefersReducedMotion } from '../../lib/utils';
 import { Moon, Sun } from './Icons';
 
 type ThemeToggleProps = {
@@ -15,21 +16,20 @@ export function ThemeToggle({ className, withLabel = false }: ThemeToggleProps) 
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
   const action = isDark ? ui.theme.toLight : ui.theme.toDark;
+  const iconRef = useRef<HTMLSpanElement>(null);
+  const { contextSafe } = useGSAP();
+
+  const handleClick = contextSafe(() => {
+    toggleTheme();
+    if (prefersReducedMotion()) return;
+    gsap.fromTo(iconRef.current, { y: 20, rotation: -90 }, { y: 0, rotation: 0, duration: 0.6, clearProps: 'transform' });
+  });
 
   const icon = (
     <span className="relative grid size-5 place-items-center overflow-hidden" aria-hidden="true">
-      <AnimatePresence initial={false} mode="wait">
-        <motion.span
-          key={theme}
-          initial={{ y: 14, opacity: 0, rotate: -40 }}
-          animate={{ y: 0, opacity: 1, rotate: 0 }}
-          exit={{ y: -14, opacity: 0, rotate: 40 }}
-          transition={{ duration: 0.25 }}
-          className="grid place-items-center"
-        >
-          {isDark ? <Moon size={18} /> : <Sun size={18} />}
-        </motion.span>
-      </AnimatePresence>
+      <span ref={iconRef} className="grid place-items-center">
+        {isDark ? <Moon size={18} /> : <Sun size={18} />}
+      </span>
     </span>
   );
 
@@ -37,7 +37,7 @@ export function ThemeToggle({ className, withLabel = false }: ThemeToggleProps) 
     return (
       <button
         type="button"
-        onClick={toggleTheme}
+        onClick={handleClick}
         // Ko'rinadigan yorliq ("Mavzu") nomning boshida turadi (WCAG 2.5.3)
         aria-label={`${nav.menuTheme}: ${action}`}
         title={action}
@@ -55,7 +55,7 @@ export function ThemeToggle({ className, withLabel = false }: ThemeToggleProps) 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={handleClick}
       aria-label={action}
       title={action}
       className={cn('icon-btn', className)}

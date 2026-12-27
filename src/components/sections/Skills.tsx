@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { sections, skills, skillsUi } from '../../data/content';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
@@ -18,10 +17,9 @@ export function Skills() {
               <h3 className="text-title">{group.title}</h3>
               <Chip className="shrink-0">{`${group.items.length} ${skillsUi.countSuffix}`}</Chip>
             </div>
-            {/* Chiplar karta ochilganda navbat bilan chiqadi (index.css) */}
-            <ul className="chip-stagger flex flex-wrap gap-2">
-              {group.items.map((skill, n) => (
-                <li key={skill} style={{ '--i': n } as CSSProperties}>
+            <ul data-stagger="" className="flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <li key={skill}>
                   <Chip size="md">{skill}</Chip>
                 </li>
               ))}

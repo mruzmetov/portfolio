@@ -23,7 +23,7 @@ export function Services() {
                 <h3 className="text-title">{title}</h3>
                 <p className="text-body max-w-[52ch] text-muted">{text}</p>
               </div>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
+              <ul data-stagger="" className="mt-auto flex flex-wrap gap-1.5 pt-1">
                 {tech.map((item) => (
                   <li key={item}>
                     <Chip>{item}</Chip>

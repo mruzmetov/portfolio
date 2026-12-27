@@ -1,9 +1,8 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { faq, faqUi, nav, sections } from '../../data/content';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { EASE } from '../../lib/motion';
-import { cn } from '../../lib/utils';
+import { usePresence } from '../../hooks/usePresence';
+import { gsap, useGSAP } from '../../lib/gsap';
+import { cn, prefersReducedMotion } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
 import { BlockSection } from '../ui/BlockSection';
@@ -19,18 +18,26 @@ type FaqItemProps = {
 };
 
 function FaqItem({ question, answer, index, open, onToggle }: FaqItemProps) {
-  const reduce = useReducedMotion();
   const baseId = `savol-${index + 1}`;
+  const panelRef = useRef<HTMLDivElement>(null);
+  const { shown, leaving, remove } = usePresence(open ? answer : null);
+  const ready = useRef(false);
 
-  // Silliq balandlik animatsiyasi; reduced-motion'da faqat opacity
-  const panelMotion = reduce
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.15 } }
-    : {
-        initial: { height: 0, opacity: 0 },
-        animate: { height: 'auto', opacity: 1 },
-        exit: { height: 0, opacity: 0 },
-        transition: { duration: 0.35, ease: EASE },
-      };
+  // Javob balandligi silliq ochiladi va yopiladi; reduced-motion'da darhol
+  useGSAP(
+    () => {
+      // Sahifa ochilganda birinchi javob ochiq turadi — uni qaytadan ochib o'tirmaymiz
+      if (!ready.current) {
+        ready.current = true;
+        return;
+      }
+      if (!shown) return;
+      const duration = prefersReducedMotion() ? 0 : 0.5;
+      if (leaving) gsap.to(panelRef.current, { height: 0, opacity: 0, duration, overwrite: true, onComplete: remove });
+      else gsap.fromTo(panelRef.current, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration, overwrite: true });
+    },
+    [shown, leaving],
+  );
 
   return (
     <li className="border-b border-border last:border-b-0">
@@ -52,31 +59,21 @@ function FaqItem({ question, answer, index, open, onToggle }: FaqItemProps) {
             )}
           >
             {/* "+" belgisi 45° burilib "×" ga aylanadi */}
-            <motion.span
-              className="grid place-items-center"
-              initial={false}
-              animate={{ rotate: open ? 45 : 0 }}
-              transition={{ duration: 0.35, ease: EASE }}
-            >
-              <Plus size={18} />
-            </motion.span>
+            <Plus size={18} className={cn('transition-[rotate] duration-500 ease-out-expo', open && 'rotate-45')} />
           </span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="javob"
-            id={`${baseId}-javob`}
-            role="region"
-            aria-labelledby={`${baseId}-tugma`}
-            className="overflow-hidden"
-            {...panelMotion}
-          >
-            <p className="text-body max-w-[64ch] pb-5 text-muted">{answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {shown && (
+        <div
+          ref={panelRef}
+          id={`${baseId}-javob`}
+          role="region"
+          aria-labelledby={`${baseId}-tugma`}
+          className="overflow-hidden"
+        >
+          <p className="text-body max-w-[64ch] pb-5 text-muted">{shown}</p>
+        </div>
+      )}
     </li>
   );
 }
