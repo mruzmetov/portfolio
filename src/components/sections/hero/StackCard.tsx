@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState, type RefObject } from 'react';
 import { marquee } from '../../../data/content';
-import { cn } from '../../../lib/utils';
+import { gsap, ScrollTrigger, useGSAP } from '../../../lib/gsap';
+import { cn, prefersReducedMotion } from '../../../lib/utils';
 import { BentoCard } from '../../ui/BentoCard';
 import { Chip } from '../../ui/Chip';
 import { IconButton } from '../../ui/IconButton';
@@ -26,6 +27,35 @@ function MarqueeRow({ items, reverse = false }: { items: readonly string[]; reve
   );
 }
 
+/** Sahifa tez aylantirilsa, lentalar ham tezlashadi va asta o'z tezligiga qaytadi */
+function useScrollBoost(ref: RefObject<HTMLDivElement | null>) {
+  useGSAP(() => {
+    const rows = ref.current!;
+    if (prefersReducedMotion()) return;
+    const state = { speed: 1 };
+    let animations: Animation[] = [];
+    const slowDown = gsap.to(state, {
+      speed: 1,
+      duration: 1.2,
+      ease: 'power2.out',
+      paused: true,
+      onUpdate: () => animations.forEach((animation) => animation.updatePlaybackRate(state.speed)),
+    });
+    ScrollTrigger.create({
+      trigger: rows,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: (self) => {
+        const speed = Math.min(1 + Math.abs(self.getVelocity()) / 250, 9);
+        if (speed <= state.speed) return;
+        state.speed = speed;
+        if (animations.length === 0) animations = rows.getAnimations({ subtree: true });
+        slowDown.invalidate().restart();
+      },
+    });
+  });
+}
+
 /**
  * Texnologiyalar kartasi (2×1): ikki qator marquee qarama-qarshi yo'nalishda (40s / 46s).
  * Hover, focus-within va pauza tugmasi bilan to'xtaydi; reduced-motion'da statik chiplar.
@@ -33,6 +63,8 @@ function MarqueeRow({ items, reverse = false }: { items: readonly string[]; reve
  */
 export function StackCard() {
   const [paused, setPaused] = useState(false);
+  const rowsRef = useRef<HTMLDivElement>(null);
+  useScrollBoost(rowsRef);
   const split = Math.min(5, marquee.items.length);
   const first = marquee.items.slice(0, split);
   const second = marquee.items.slice(split);
@@ -61,7 +93,7 @@ export function StackCard() {
         ))}
       </ul>
 
-      <div aria-hidden="true" className="-mx-1 flex flex-col gap-2">
+      <div ref={rowsRef} aria-hidden="true" className="-mx-1 flex flex-col gap-2">
         <MarqueeRow items={first} />
         {second.length > 0 && <MarqueeRow items={second} reverse />}
       </div>

@@ -1,4 +1,5 @@
 import { useLayoutEffect } from 'react';
+import { holdScroll } from '../lib/scroll';
 
 let locks = 0;
 const waiting = new Set<() => void>();
@@ -38,17 +39,18 @@ export function useScrollLock(locked: boolean) {
     body.style.overflow = 'hidden';
     if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
     locks += 1;
+    holdScroll(true);
 
     return () => {
       html.style.overflow = prev.htmlOverflow;
       body.style.overflow = prev.bodyOverflow;
       body.style.paddingRight = prev.bodyPadding;
       locks -= 1;
-      if (locks === 0 && waiting.size > 0) {
-        const callbacks = Array.from(waiting);
-        waiting.clear();
-        callbacks.forEach((callback) => callback());
-      }
+      if (locks > 0) return;
+      holdScroll(false);
+      const callbacks = Array.from(waiting);
+      waiting.clear();
+      callbacks.forEach((callback) => callback());
     };
   }, [locked]);
 }

@@ -11,6 +11,7 @@ export function PhotoCard() {
           asset={about.portrait}
           fill
           priority
+          parallax
           objectPosition="50% 25%"
           caption={about.portraitCaption}
           sizes="(min-width: 1024px) 30vw, 50vw"

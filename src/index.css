@@ -201,12 +201,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
     background-color: var(--c-bg);
     color: var(--c-text);
@@ -636,7 +630,7 @@
   }
 
   /* Interaktiv karta (butunligicha havola). Ko'tarilish CSS `translate` bilan —
-     Framer'ning tilt transform'i bilan to'qnashmaydi. */
+     tashqi o'ramdagi GSAP transform'i (tilt, reveal) bilan to'qnashmaydi. */
   .card-link {
     cursor: pointer;
     text-decoration: none;
@@ -1519,7 +1513,7 @@
 /* ===========================================================================
    Ochilish animatsiyalari
    - .bento-mount, .fade-in, .name-word — sahifa ochilganda (faqat CSS, JavaScript'ni kutmaydi);
-   - [data-reveal] — scroll qilinganda, src/hooks/useReveal.ts qo'yadi. Usiz element oddiy holda ko'rinadi.
+   - scroll qilinganda — GSAP (src/hooks/useReveal.ts). U yashirgan elementda [data-reveal] turadi.
    =========================================================================== */
 @keyframes card-in {
   from {
@@ -1541,6 +1535,29 @@
   }
 }
 
+/* Soat raqami almashganda (Digit, Status.tsx) */
+@keyframes digit-in {
+  from {
+    opacity: 0;
+    translate: 0 40%;
+  }
+}
+
+@keyframes digit-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 -40%;
+  }
+}
+
+.digit-out {
+  opacity: 0;
+}
+
 .fade-in {
   animation: fade-in 0.4s var(--ease-out-expo) backwards;
 }
@@ -1559,39 +1576,29 @@
   .name-word {
     animation: name-up 0.8s var(--ease-out-expo) calc(0.15s + var(--i, 0) * 0.08s) backwards;
   }
+
+  .digit-in {
+    animation: digit-in 0.25s var(--ease-out-expo);
+  }
+
+  .digit-out {
+    animation: digit-out 0.25s var(--ease-out-expo);
+  }
 }
 
-[data-reveal="pending"] {
-  opacity: 0;
-  translate: 0 16px;
-  scale: 0.98;
+/* Sarlavha qatori niqobi: harflarning pastki dumi (g, q, y) ham sig'sin */
+.split-line-mask {
+  margin-bottom: -0.15em;
+  padding-bottom: 0.15em;
 }
 
-[data-reveal="in"] {
-  transition:
-    opacity 0.6s var(--ease-out-expo) var(--reveal-delay, 0s),
-    translate 0.6s var(--ease-out-expo) var(--reveal-delay, 0s),
-    scale 0.6s var(--ease-out-expo) var(--reveal-delay, 0s);
-}
-
-[data-reveal="pending"] .chip-stagger > li {
-  opacity: 0;
-  translate: 0 8px;
-}
-
-[data-reveal="in"] .chip-stagger > li {
-  transition:
-    opacity 0.4s,
-    translate 0.4s;
-  transition-delay: calc(0.15s + var(--i, 0) * 0.03s);
-}
-
+/* Hali scroll qilib yetilmagan joylar ham qog'ozga to'liq tushadi */
 @media print {
-  [data-reveal="pending"],
-  [data-reveal="pending"] .chip-stagger > li {
-    opacity: 1;
-    translate: none;
-    scale: none;
+  [data-reveal],
+  .light-word,
+  [data-bar] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -1660,6 +1667,7 @@
   z-index: 60;
   height: 2px;
   background: var(--c-accent);
+  transform: scaleX(0);
   transform-origin: 0 50%;
   pointer-events: none;
 }

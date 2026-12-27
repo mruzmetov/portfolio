@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { projectPage, projectPath, projects, projectsUi, sections, type Project } from '../../data/content';
-import { useReveal } from '../../hooks/useReveal';
+import { useReveal, useTitleReveal } from '../../hooks/useReveal';
 import { useSpotlight } from '../../hooks/useSpotlight';
 import { cn, pad2 } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
@@ -94,13 +94,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 /** Namunalar (to'qima brendlar): haqiqiy loyihalardan pastda, ixcham kartalar */
 function DemoProjects() {
   const ref = useRef<HTMLUListElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   useReveal(ref);
+  useTitleReveal(titleRef);
   useSpotlight(ref);
 
   return (
     <section aria-labelledby="namunalar-sarlavha" className="mt-10 md:mt-12">
       <div className="mb-5 flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-        <h3 id="namunalar-sarlavha" className="text-h2-card">
+        <h3 ref={titleRef} id="namunalar-sarlavha" className="text-h2-card">
           {projectsUi.demoTitle}
         </h3>
         <p className="text-small max-w-[60ch] text-muted">{projectsUi.demoIntro}</p>

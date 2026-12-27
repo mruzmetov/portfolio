@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { about, hero, now, profile, sections } from '../../data/content';
+import { useTextLight } from '../../hooks/useReveal';
 import { joinTitle } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
@@ -15,12 +17,17 @@ const NOW_ICONS: Record<(typeof now)[number]['id'], { Icon: IconType; className:
 
 /** "Men haqimda": bio (urg'u kartasi) + "Hozir" (section#hozir) */
 export function About() {
+  const bioRef = useRef<HTMLParagraphElement>(null);
+  useTextLight(bioRef);
+
   return (
     <BlockSection meta={sections.about}>
       <BentoGrid className="bento-about">
         <BentoCard area="bio" tone="accent" className="justify-between gap-8">
-          <p className="text-body-lg text-text">{about.bio}</p>
-          <ul aria-label={hero.factsLabel} className="flex flex-wrap gap-2">
+          <p ref={bioRef} className="text-body-lg text-text">
+            {about.bio}
+          </p>
+          <ul data-stagger="" aria-label={hero.factsLabel} className="flex flex-wrap gap-2">
             {hero.facts.map((fact) => (
               <li key={fact} className="chip chip-md">
                 <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-muted" />
@@ -41,7 +48,7 @@ export function About() {
             </h2>
             <EyebrowChip>{sections.now.note}</EyebrowChip>
           </div>
-          <ul className="grid gap-3 md:grid-cols-3 lg:grid-cols-1">
+          <ul data-stagger="" className="grid gap-3 md:grid-cols-3 lg:grid-cols-1">
             {now.map((item) => {
               const { Icon, className } = NOW_ICONS[item.id];
               return (

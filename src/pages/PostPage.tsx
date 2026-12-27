@@ -1,4 +1,4 @@
-import type { ClipboardEvent } from 'react';
+import { useRef, type ClipboardEvent } from 'react';
 import { useParams } from 'react-router-dom';
 import { BackLink } from '../components/ui/BackLink';
 import { BentoCard } from '../components/ui/BentoCard';
@@ -9,6 +9,7 @@ import { PostMeta } from '../components/ui/PostMeta';
 import { ShareButtons } from '../components/ui/ShareButtons';
 import { blog, BLOG_PATH, postPath, posts, seo, type Post } from '../data/content';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useReveal, useTitleReveal } from '../hooks/useReveal';
 import { useViews } from '../hooks/useViews';
 import { pageUrl } from '../lib/locale';
 import { usePostBody } from '../lib/postBody';
@@ -30,6 +31,11 @@ function PostDetail({ post }: { post: Post }) {
   const body = usePostBody(slug);
   const others = posts.filter((item) => item !== post).slice(0, 2);
   const views = useViews(slug);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLHeadingElement>(null);
+  // Matnning o'zi animatsiyasiz: o'qiyotganga xalal bermaydi, faqat orasidagi rasmlar ko'tarilib chiqadi
+  useReveal(bodyRef, ':scope > figure');
+  useTitleReveal(moreRef);
   useDocumentMeta(fillTemplate(seo.postTitleTemplate, { title, author }), description, path);
 
   return (
@@ -56,7 +62,7 @@ function PostDetail({ post }: { post: Post }) {
               {cover && (
                 <figure className="mt-6 lg:mt-8">
                   <div className="relative aspect-[16/9]">
-                    <Media asset={cover} fill priority className="rounded-(--r-media)" sizes="(min-width: 960px) 704px, 90vw" />
+                    <Media asset={cover} fill priority parallax className="rounded-(--r-media)" sizes="(min-width: 960px) 704px, 90vw" />
                   </div>
                   {photoCredit && (
                     <figcaption className="text-small mt-3 text-muted">
@@ -68,6 +74,7 @@ function PostDetail({ post }: { post: Post }) {
 
               {/* Matn repodagi .md fayldan, build vaqtida tayyorlanadi (scripts/posts.ts) */}
               <div
+                ref={bodyRef}
                 className="article mt-7"
                 onCopy={copyWithoutSoftHyphens}
                 dangerouslySetInnerHTML={{ __html: body }}
@@ -91,7 +98,7 @@ function PostDetail({ post }: { post: Post }) {
 
         {others.length > 0 && (
           <section aria-labelledby="boshqa-maqolalar" className="pt-(--block-space)">
-            <h2 id="boshqa-maqolalar" className="text-h2 mb-(--block-head-gap)">
+            <h2 ref={moreRef} id="boshqa-maqolalar" className="text-h2 mb-(--block-head-gap)">
               {blog.more}
             </h2>
             <PostGrid posts={others} views={views} heading="h3" />

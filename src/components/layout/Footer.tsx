@@ -1,6 +1,9 @@
+import { useRef } from 'react';
 import { contacts, footer, nav, profile, ui } from '../../data/content';
 import { TABLET_UP_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
-import { isExternal, prefersReducedMotion } from '../../lib/utils';
+import { useReveal, useTitleReveal } from '../../hooks/useReveal';
+import { scrollToTarget } from '../../lib/scroll';
+import { isExternal } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { ConstellationCanvas } from '../ui/ConstellationCanvas';
 import { contactIcons } from '../ui/contactIcons';
@@ -10,7 +13,7 @@ import { SectionLink } from '../ui/SectionLink';
 import { OnlineDot } from '../ui/Status';
 
 function backToTop() {
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+  scrollToTarget(null, true);
   document.getElementById('main')?.focus({ preventScroll: true });
 }
 
@@ -54,17 +57,23 @@ function ContactRow({ link, showHandle = false }: { link: ContactLink; showHandl
 /** Footer: bitta shisha karta — lead, CTA va kontaktlar, ijtimoiy tarmoqlar, sahifalar, pastki qator */
 export function Footer() {
   const tabletUp = useMediaQuery(TABLET_UP_QUERY);
+  const ref = useRef<HTMLDivElement>(null);
+  const leadRef = useRef<HTMLParagraphElement>(null);
+  useReveal(ref);
+  useTitleReveal(leadRef);
 
   return (
     <footer className="relative isolate pb-4 pt-(--block-space) md:pb-8">
       {/* Constellation: faqat ≥768, 50% zichlik, footer ko'ringandagina ishlaydi */}
       {tabletUp && <ConstellationCanvas density={0.5} className="constellation-footer" />}
 
-      <div className="shell">
+      <div ref={ref} className="shell">
         <BentoCard tone="glass" size="lg" className="p-7 md:p-8 lg:p-10">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div data-stagger="" className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
             <div className="flex flex-col items-start gap-6 md:col-span-2 lg:col-span-6">
-              <p className="text-title-lg max-w-[20ch]">{footer.lead}</p>
+              <p ref={leadRef} className="text-title-lg max-w-[20ch]">
+                {footer.lead}
+              </p>
               <PillButton to={{ pathname: '/', hash: `#${nav.ctaTarget}` }} fullWidthMobile>
                 {nav.cta}
               </PillButton>

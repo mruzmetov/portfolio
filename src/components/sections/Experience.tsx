@@ -1,20 +1,18 @@
-import { motion, useInView, useMotionValueEvent, useScroll, type MotionValue } from 'framer-motion';
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { experience, experienceUi, processSteps, processUi, sections, ui } from '../../data/content';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { useReveal } from '../../hooks/useReveal';
-import { EASE } from '../../lib/motion';
-import { cn, joinTitle } from '../../lib/utils';
+import { canReveal, useReveal } from '../../hooks/useReveal';
+import { gsap, reaches, ScrollTrigger, useGSAP } from '../../lib/gsap';
+import { cn, joinTitle, prefersReducedMotion } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
 import { BlockSection } from '../ui/BlockSection';
 import { EyebrowChip } from '../ui/Chip';
 import { Briefcase } from '../ui/Icons';
 
-type NodeProps = { reached: boolean; current: boolean; pulse: boolean };
+type NodeProps = { reached: boolean; current: boolean };
 
 /** Timeline tuguni: oddiy → "yetib kelgan" (urg'u chegarasi, accent-ink ikonka); joriy element — urg'u foni */
-function TimelineNode({ reached, current, pulse }: NodeProps) {
+function TimelineNode({ reached, current }: NodeProps) {
   return (
     <span aria-hidden="true" className="relative grid size-8 place-items-center rounded-full md:size-10">
       <span
@@ -25,7 +23,7 @@ function TimelineNode({ reached, current, pulse }: NodeProps) {
       />
       {current && (
         <>
-          {pulse && (
+          {reached && (
             <span className="pulse-ring absolute inset-0 rounded-full bg-accent" style={{ animationIterationCount: 2 }} />
           )}
           <span className="absolute inset-0 rounded-full bg-accent" />
@@ -48,7 +46,10 @@ function PeriodChip({ period, current, className }: { period: string; current: b
 
 type Geometry = { top: number; height: number; fractions: number[] };
 
-/** Chiziq geometriyasi: birinchi tugun markazidan oxirgisigacha; har bir tugunning chiziqdagi ulushi */
+/**
+ * Chiziq geometriyasi: birinchi tugun markazidan oxirgisigacha; har bir tugunning chiziqdagi ulushi.
+ * offsetTop bilan o'lchanadi: karta shu payt ochilish animatsiyasida (kichraygan) bo'lsa ham o'lcham to'g'ri chiqadi.
+ */
 function useTimelineGeometry(
   listRef: RefObject<HTMLOListElement | null>,
   nodeRefs: RefObject<(HTMLSpanElement | null)[]>,
@@ -59,13 +60,9 @@ function useTimelineGeometry(
     const list = listRef.current;
     if (!list) return;
     const measure = () => {
-      const listTop = list.getBoundingClientRect().top;
       const centers = (nodeRefs.current ?? [])
         .filter((node): node is HTMLSpanElement => Boolean(node))
-        .map((node) => {
-          const rect = node.getBoundingClientRect();
-          return rect.top - listTop + rect.height / 2;
-        });
+        .map((node) => (node.offsetParent as HTMLElement).offsetTop + node.offsetTop + node.offsetHeight / 2);
       if (centers.length === 0) return;
       const top = centers[0];
       const height = Math.max(1, centers[centers.length - 1] - top);
@@ -80,31 +77,44 @@ function useTimelineGeometry(
   return geometry;
 }
 
-/** Scroll progress tugun ulushidan o'tgan sari "yetib kelgan" tugunlar soni */
-function useReachedCount(progress: MotionValue<number>, fractions: number[] | undefined, reduce: boolean) {
-  const [count, setCount] = useState(0);
-  const compute = (value: number) => {
-    if (!fractions) return;
-    const next = fractions.filter((f) => value >= f - 0.001).length;
-    setCount((prev) => (prev === next ? prev : next));
-  };
-  useMotionValueEvent(progress, 'change', compute);
-  useEffect(() => {
-    compute(progress.get());
-  }, [fractions]); // compute har renderda yangi — faqat geometriya o'zgarganda qayta hisoblaymiz
-  return reduce ? (fractions?.length ?? experience.length) : count;
-}
-
 /** Zigzag timeline (≥768) / chap chiziqli ro'yxat (≤767). Urg'u chizig'i scroll bilan chiziladi. */
 function Timeline() {
   const listRef = useRef<HTMLOListElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const reduce = useReducedMotion();
-  useReveal(listRef, '[data-timeline-card]');
-  const inView = useInView(listRef, { once: true, amount: 0.2 });
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 55%'] });
   const geometry = useTimelineGeometry(listRef, nodeRefs);
-  const reached = useReachedCount(scrollYProgress, geometry?.fractions, reduce);
+  /** Chiziq yetib borgan tugunlar soni */
+  const [reached, setReached] = useState(0);
+  useReveal(listRef, '[data-timeline-card]');
+
+  useGSAP(
+    () => {
+      if (!geometry) return;
+      const reach = ({ progress }: { progress: number }) =>
+        setReached(progress > 0 ? geometry.fractions.filter((f) => progress >= f - 0.001).length : 0);
+      if (prefersReducedMotion()) {
+        reach({ progress: 1 });
+        return;
+      }
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: listRef.current,
+            start: reaches(0.75),
+            end: reaches(0.55, 'bottom'),
+            scrub: true,
+            onUpdate: reach,
+            onRefresh: reach,
+          },
+        },
+      );
+    },
+    { dependencies: [geometry], revertOnUpdate: true },
+  );
 
   return (
     <ol ref={listRef} className="relative flex flex-col gap-6 md:gap-8">
@@ -115,14 +125,11 @@ function Timeline() {
             className="absolute left-[19px] w-[2px] rounded-full bg-border md:left-[calc(50%-1px)]"
             style={{ top: geometry.top, height: geometry.height }}
           />
-          <motion.span
+          <span
+            ref={lineRef}
             aria-hidden="true"
             className="absolute left-[19px] w-[2px] origin-top rounded-full bg-accent md:left-[calc(50%-1px)]"
-            style={{
-              top: geometry.top,
-              height: geometry.height,
-              scaleY: reduce ? 1 : scrollYProgress,
-            }}
+            style={{ top: geometry.top, height: geometry.height }}
           />
         </>
       )}
@@ -131,7 +138,6 @@ function Timeline() {
         // Birinchi element — joriy ish
         const current = i === 0;
         const cardLeft = i % 2 === 0;
-        const isReached = i < reached;
 
         return (
           <li
@@ -144,7 +150,7 @@ function Timeline() {
               }}
               className="col-start-1 row-start-1 mt-4 justify-self-center self-start md:col-start-2 md:mt-0 md:self-center"
             >
-              <TimelineNode reached={isReached} current={current} pulse={inView && !reduce} />
+              <TimelineNode reached={i < reached} current={current} />
             </span>
 
             <div
@@ -187,17 +193,25 @@ function Timeline() {
 
 /** Ish jarayoni kartasi: 4 bosqich, har birida umumiy o'qdagi o'z bo'lagi */
 function ProcessCard() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const lastRef = useRef<HTMLLIElement>(null);
-  const reduce = useReducedMotion();
-  const cardInView = useInView(wrapRef, { once: true, amount: 0.6 });
-  // Juda past ekranlarda karta 60% ko'rinmasligi mumkin — oxirgi qadam to'liq ko'ringanda ham boshlanadi
-  const lastInView = useInView(lastRef, { once: true, amount: 1 });
-  const play = cardInView || lastInView;
+  const listRef = useRef<HTMLOListElement>(null);
+
+  // Bosqich chiziqlari ko'ringanda navbat bilan chapdan o'ngga chiziladi
+  useGSAP((_, contextSafe) => {
+    const bars = Array.from(listRef.current!.querySelectorAll<HTMLElement>('[data-bar]')).filter(canReveal);
+    if (bars.length === 0) return;
+    gsap.set(bars, { scaleX: 0 });
+    ScrollTrigger.batch(bars, {
+      start: reaches(0.88),
+      once: true,
+      onEnter: contextSafe!((entered: Element[]) => {
+        gsap.to(entered, { scaleX: 1, duration: 1.2, stagger: 0.12, delay: 0.2, clearProps: 'transform' });
+      }),
+    });
+  });
 
   return (
     <BentoCard as="section" area="proc" id={sections.process.id} aria-labelledby="jarayon-sarlavha">
-      <div ref={wrapRef} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="jarayon-sarlavha" className="text-h2-card">
@@ -213,24 +227,21 @@ function ProcessCard() {
           <span>{processUi.scaleEnd}</span>
         </div>
 
-        <ol className="flex flex-col gap-5">
-          {processSteps.map((step, i) => {
+        <ol ref={listRef} className="flex flex-col gap-5">
+          {processSteps.map((step) => {
             const length = Math.max(1, Math.min(100, step.length));
-            const segment: CSSProperties = { left: `${step.start}%`, width: `${length}%` };
             return (
-              <li key={step.index} ref={i === processSteps.length - 1 ? lastRef : undefined} className="flex flex-col gap-1.5">
+              <li key={step.index} className="flex flex-col gap-1.5">
                 <div className="flex items-baseline gap-3">
                   <span className="label-mono text-accent-ink">{step.index}</span>
                   <h3 className="text-body font-semibold">{step.title}</h3>
                 </div>
                 <p className="text-small text-muted">{step.description}</p>
                 <div aria-hidden="true" className="relative mt-1.5 h-2.5 rounded-full bg-surface-2">
-                  <motion.span
+                  <span
+                    data-bar=""
                     className="absolute inset-y-0 origin-left rounded-full bg-accent"
-                    style={segment}
-                    initial={reduce ? false : { scaleX: 0 }}
-                    animate={reduce || play ? { scaleX: 1 } : { scaleX: 0 }}
-                    transition={{ duration: 0.9, ease: EASE, delay: i * 0.1 }}
+                    style={{ left: `${step.start}%`, width: `${length}%` }}
                   />
                 </div>
               </li>

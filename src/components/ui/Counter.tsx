@@ -1,40 +1,36 @@
-import { animate } from 'framer-motion';
-import { useEffect, useState } from 'react';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { EASE_COUNT } from '../../lib/motion';
+import { useRef } from 'react';
+import { gsap, useGSAP } from '../../lib/gsap';
+import { prefersReducedMotion } from '../../lib/utils';
 
-type CounterProps = {
-  value: number;
-  suffix?: string;
-  /** true bo'lganda (bir marta) 0 dan qiymatgacha sanaydi */
-  start: boolean;
-  className?: string;
-};
+type CounterProps = { value: number; suffix?: string; className?: string };
 
-/** 0 → qiymat (1.4s); tayyor HTML'da va reduced-motion'da — yakuniy qiymat. Suffiks urg'u rangida. */
-export function Counter({ value, suffix = '', start, className }: CounterProps) {
-  const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(value);
+/** Ko'rinishga kirganda bir marta 0 dan qiymatgacha sanaydi. Tayyor HTML'da yakuniy qiymat. Suffiks urg'u rangida. */
+export function Counter({ value, suffix = '', className }: CounterProps) {
+  const ref = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    if (reduce || !start) {
-      setDisplay(value);
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: 1.4,
-      ease: EASE_COUNT,
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [start, reduce, value]);
+  useGSAP(
+    () => {
+      const number = ref.current;
+      if (!number || prefersReducedMotion()) return;
+      // Sahifa ochilganda ekranda turgan son scroll'ni kutmaydi: aks holda "0" bo'lib qotib turadi
+      const onScreen = number.getBoundingClientRect().top < window.innerHeight;
+      gsap.from(number, {
+        textContent: 0,
+        snap: { textContent: 1 },
+        duration: 1.8,
+        ease: 'expo.out',
+        scrollTrigger: onScreen ? undefined : { trigger: number, start: 'top 92%', once: true },
+      });
+    },
+    { dependencies: [value], revertOnUpdate: true },
+  );
 
   return (
     <span className={className}>
       {/* Ekran o'quvchilar uchun yakuniy qiymat; animatsiyali raqam vizual */}
       <span className="sr-only">{`${value}${suffix}`}</span>
       <span aria-hidden="true" className="tabular-nums">
-        {display}
+        <span ref={ref}>{value}</span>
         {suffix && <span className="text-accent-ink">{suffix}</span>}
       </span>
     </span>

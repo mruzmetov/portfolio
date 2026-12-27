@@ -1,12 +1,11 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { ImageAsset } from '../../data/content';
 import { projectPage } from '../../data/content';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { usePresence } from '../../hooks/usePresence';
 import { useScrollLock } from '../../hooks/useScrollLock';
-import { EASE } from '../../lib/motion';
-import { pad2 } from '../../lib/utils';
+import { gsap, useGSAP } from '../../lib/gsap';
+import { pad2, prefersReducedMotion } from '../../lib/utils';
 import { IconButton } from './IconButton';
 import { ArrowLeft, ArrowRight, Close } from './Icons';
 
@@ -24,13 +23,36 @@ type LightboxProps = {
  */
 export function Lightbox({ images, index, onIndex, onClose }: LightboxProps) {
   const open = index !== null;
-  const reduce = useReducedMotion();
+  const { shown, leaving, remove } = usePresence(index);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const figureRef = useRef<HTMLElement>(null);
   const t = projectPage.lightbox;
   const many = images.length > 1;
 
   useScrollLock(open);
+
+  const mounted = shown !== null;
+
+  // Oynaning o'zi: ochilish va yopilish
+  useGSAP(
+    () => {
+      if (!mounted) return;
+      if (leaving) gsap.to(dialogRef.current, { opacity: 0, duration: 0.25, ease: 'power2.in', onComplete: remove });
+      else gsap.from(dialogRef.current, { opacity: 0, duration: 0.3, ease: 'none' });
+    },
+    { dependencies: [mounted, leaving], revertOnUpdate: true },
+  );
+
+  // Rasm: varaqlanganda ham har safar yengil kattalashib chiqadi
+  useGSAP(
+    () => {
+      if (shown === null) return;
+      const from = prefersReducedMotion() ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 24 };
+      gsap.from(figureRef.current, { ...from, duration: 0.6, clearProps: 'transform' });
+    },
+    { dependencies: [shown], revertOnUpdate: true },
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -67,67 +89,36 @@ export function Lightbox({ images, index, onIndex, onClose }: LightboxProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [index, images.length, many, onClose, onIndex]);
 
-  const image = index === null ? null : images[index];
-
-  // Tayyor HTML yasalayotganda (serverda) document yo'q; portal hydration'ga ta'sir qilmaydi
-  if (typeof document === 'undefined') return null;
+  if (shown === null) return null;
+  const image = images[shown];
 
   return createPortal(
-    <AnimatePresence>
-      {image && index !== null && (
-        <motion.div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.label}
-          className="lightbox"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25, ease: EASE }}
-          onClick={onClose}
-        >
-          <div className="lightbox-bar" onClick={(event) => event.stopPropagation()}>
-            <p className="label-mono" aria-live="polite">
-              {pad2(index + 1)} {projectPage.counterSeparator} {pad2(images.length)}
-            </p>
-            <IconButton label={t.close} surface="card" buttonRef={closeRef} onClick={onClose}>
-              <Close size={18} />
-            </IconButton>
-          </div>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t.label} className="lightbox" onClick={onClose}>
+      <div className="lightbox-bar" onClick={(event) => event.stopPropagation()}>
+        <p className="label-mono" aria-live="polite">
+          {pad2(shown + 1)} {projectPage.counterSeparator} {pad2(images.length)}
+        </p>
+        <IconButton label={t.close} surface="card" buttonRef={closeRef} onClick={onClose}>
+          <Close size={18} />
+        </IconButton>
+      </div>
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.figure
-              key={image.src ?? image.alt}
-              className="lightbox-figure"
-              initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: EASE }}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <img src={image.src} alt={image.alt} width={image.width} height={image.height} className="lightbox-img" />
-              <figcaption className="text-small mt-3 text-center">{image.alt}</figcaption>
-            </motion.figure>
-          </AnimatePresence>
+      <figure ref={figureRef} key={image.src ?? image.alt} className="lightbox-figure" onClick={(event) => event.stopPropagation()}>
+        <img src={image.src} alt={image.alt} width={image.width} height={image.height} className="lightbox-img" />
+        <figcaption className="text-small mt-3 text-center">{image.alt}</figcaption>
+      </figure>
 
-          {many && (
-            <div className="lightbox-nav" onClick={(event) => event.stopPropagation()}>
-              <IconButton
-                label={t.prev}
-                surface="card"
-                onClick={() => onIndex((index - 1 + images.length) % images.length)}
-              >
-                <ArrowLeft size={18} />
-              </IconButton>
-              <IconButton label={t.next} surface="card" onClick={() => onIndex((index + 1) % images.length)}>
-                <ArrowRight size={18} />
-              </IconButton>
-            </div>
-          )}
-        </motion.div>
+      {many && (
+        <div className="lightbox-nav" onClick={(event) => event.stopPropagation()}>
+          <IconButton label={t.prev} surface="card" onClick={() => onIndex((shown - 1 + images.length) % images.length)}>
+            <ArrowLeft size={18} />
+          </IconButton>
+          <IconButton label={t.next} surface="card" onClick={() => onIndex((shown + 1) % images.length)}>
+            <ArrowRight size={18} />
+          </IconButton>
+        </div>
       )}
-    </AnimatePresence>,
+    </div>,
     document.body,
   );
 }

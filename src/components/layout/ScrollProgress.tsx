@@ -1,9 +1,13 @@
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useRef } from 'react';
+import { gsap, useGSAP } from '../../lib/gsap';
 
 /** Sahifa tepasidagi ingichka chiziq: qancha o'qilganini ko'rsatadi (bezak, ekran o'quvchidan yashirin) */
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
+  const ref = useRef<HTMLDivElement>(null);
 
-  return <motion.div aria-hidden="true" className="scroll-progress" style={{ scaleX }} />;
+  useGSAP(() => {
+    gsap.to(ref.current, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  });
+
+  return <div ref={ref} aria-hidden="true" className="scroll-progress" />;
 }

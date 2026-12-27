@@ -1,6 +1,7 @@
-import { Fragment } from 'react';
+import { Fragment, useRef } from 'react';
 import { contact, contacts, profile, sections, ui } from '../../data/content';
 import { useCopy } from '../../hooks/useCopy';
+import { useTitleReveal } from '../../hooks/useReveal';
 import { joinTitle } from '../../lib/utils';
 import { BentoCard } from '../ui/BentoCard';
 import { BentoGrid } from '../ui/BentoGrid';
@@ -36,6 +37,8 @@ function breakAfterSlash(handle: string) {
 export function Contact() {
   const { copy, copied, toast } = useCopy(contacts.email, contact);
   const socials = contacts.links.filter((link) => link.id !== 'email');
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useTitleReveal(titleRef);
 
   return (
     <BlockSection meta={sections.contact} header={false}>
@@ -47,7 +50,7 @@ export function Contact() {
         >
           <div className="flex flex-col items-start gap-5">
             <EyebrowChip>{sections.contact.note}</EyebrowChip>
-            <h2 id={`${sections.contact.id}-sarlavha`} className="text-h-contact text-accent-ink">
+            <h2 ref={titleRef} id={`${sections.contact.id}-sarlavha`} className="text-h-contact text-accent-ink">
               {joinTitle(sections.contact.title)}
             </h2>
             <p className="text-body-lg max-w-[46ch] text-muted">{contact.intro}</p>
@@ -76,7 +79,7 @@ export function Contact() {
         <BentoCard area="soc" className="gap-4">
           <p className="label-mono text-muted">{contact.socialsLabel}</p>
           {/* lg dan kichikda ro'yxat, lg+ da to'liq kenglikdagi kartada 3 ustun */}
-          <ul className="grid gap-2 lg:grid-cols-3">
+          <ul data-stagger="" className="grid gap-2 lg:grid-cols-3">
             {socials.map((link) => {
               const Icon = contactIcons[link.id];
               return (
