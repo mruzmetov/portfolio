@@ -10,13 +10,16 @@ export function Counter({ value, suffix = '', className }: CounterProps) {
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) return;
-      gsap.from(ref.current, {
+      const number = ref.current;
+      if (!number || prefersReducedMotion()) return;
+      // Sahifa ochilganda ekranda turgan son scroll'ni kutmaydi: aks holda "0" bo'lib qotib turadi
+      const onScreen = number.getBoundingClientRect().top < window.innerHeight;
+      gsap.from(number, {
         textContent: 0,
         snap: { textContent: 1 },
         duration: 1.8,
         ease: 'expo.out',
-        scrollTrigger: { trigger: ref.current, start: 'top 92%', once: true },
+        scrollTrigger: onScreen ? undefined : { trigger: number, start: 'top 92%', once: true },
       });
     },
     { dependencies: [value], revertOnUpdate: true },
